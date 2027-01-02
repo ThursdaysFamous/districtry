@@ -2883,6 +2883,19 @@
     "wecCode": "69126",
     "wecMunicipality": "VILLAGE OF FREMONT"
   },
+  "5527890": {
+    "clerk": "Michelle Stahl",
+    "county": "La Crosse County",
+    "deputyClerk": "Libby Leis",
+    "municipality": "French Island",
+    "phone": "608-783-0050",
+    "recordUpdated": "2026-07-13",
+    "source": "Wisconsin Elections Commission",
+    "sourceFile": "WI Municipal Clerks Updated 8-4-2026.pdf",
+    "sourceUrl": "https://elections.wi.gov/clerks/directory",
+    "wecCode": "32125",
+    "wecMunicipality": "VILLAGE OF FRENCH ISLAND"
+  },
   "5527950": {
     "clerk": "Rebecca Schaetzka-Reuter",
     "county": "Adams County",

@@ -976,9 +976,25 @@ INTERIM_EXEC_RE = re.compile(
     r"(?:Waukesha\s+)?County\s+Executive")
 
 
+# Adam Neylon won the 15 Dec 2026 special election and was sworn in on 22 Dec;
+# the page now welcomes an elected executive instead of naming an interim one.
+ELECTED_EXEC_RE = re.compile(
+    r"Welcome to the office of\s+(?:Waukesha\s+)?County\s+Executive\s+"
+    r"([A-Z][\w'.-]+(?:\s+[A-Z][\w'.-]+){1,2}?)[.,]")
+
+
 def scrape_interim_exec(county, url):
     text = to_text(fetch(url))
     m = INTERIM_EXEC_RE.search(text)
+    elected = ELECTED_EXEC_RE.search(text) if not m else None
+    if elected:
+        entry = {"url": url,
+                 "supersede": {"name": elected.group(1), "title": "County Executive"}}
+        window = witness_window(text, elected.group(1))
+        phone = PHONE_RE.search(window) if window else None
+        if phone:
+            entry["phone"] = phone.group(0).strip()
+        return entry
     if not m:
         print("%s/executive: interim-executive extraction failed — the page "
               "reshaped; the builder will withhold rather than ship the "

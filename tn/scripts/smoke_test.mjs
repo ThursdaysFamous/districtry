@@ -24,21 +24,21 @@ import { stubBasemap } from "../../scripts/basemap_stub.mjs";
 // use the agent HTTPS proxy, so the request resets and the app never boots
 // ("L is not defined"). scripts/vendor_leaflet.sh populates this dir via curl,
 // which *can* reach the CDN through the proxy; when present we serve Leaflet
-// same-origin below so the app boots. Absent (production, GitHub Actions CI)
+// same-origin below so the app boots. CI runs that script too. Absent,
 // the browser loads Leaflet straight from the CDN exactly as before.
 const VENDOR_DIR = join(dirname(fileURLToPath(import.meta.url)), "vendor", "leaflet");
 const VENDORED_LEAFLET =
   existsSync(join(VENDOR_DIR, "leaflet.js")) && existsSync(join(VENDOR_DIR, "leaflet.css"))
     ? { js: readFileSync(join(VENDOR_DIR, "leaflet.js")), css: readFileSync(join(VENDOR_DIR, "leaflet.css")) }
     : null;
-if (VENDORED_LEAFLET) console.log("  (serving Leaflet from scripts/vendor/leaflet — CDN unreachable in this env)");
+if (VENDORED_LEAFLET) console.log("  (serving Leaflet from scripts/vendor/leaflet, not the CDN)");
 // MapLibre GL (the vector-basemap renderer) rides the same vendor dir: absent,
 // the app's own raster fallback keeps the boot alive, so this one is optional
 // where Leaflet's pair is required.
 const VENDORED_MAPLIBRE = existsSync(join(VENDOR_DIR, "maplibre-gl.min.js"))
   ? { js: readFileSync(join(VENDOR_DIR, "maplibre-gl.min.js")) }
   : null;
-if (VENDORED_MAPLIBRE) console.log("  (serving MapLibre GL from scripts/vendor/leaflet — CDN unreachable in this env)");
+if (VENDORED_MAPLIBRE) console.log("  (serving MapLibre GL from scripts/vendor/leaflet, not the CDN)");
 
 // Every same-origin file this test reads resolves against the INSTANCE, not
 // the process CWD — smoke-test.yml runs all four instances from the repo
@@ -1189,7 +1189,8 @@ try {
   // label, and the county's own name for a district the state numbers
   // (Dyer letters its districts), beside the state's number. The second half
   // stubs an empty roster and requires the not-named
-  // sentence, because a card that names nobody must still say why.
+  // sentence, because a card that names nobody must still say why, and a
+  // third stubs a seat the county counts filled without naming its holder.
   {
     const roster = {
       "47037": {
@@ -1215,7 +1216,15 @@ try {
         /District S\. The state's map numbers it District 19\./],
        /Not named here yet/],
       ["says it names nobody where the roster has not reached the county",
-       {}, [/Not named here yet/], /Fixture/]
+       {}, [/Not named here yet/], /Fixture/],
+      // a seat the county counts as filled without naming its holder (Henry,
+      // 2026-12-18) is "Not listed", never "Vacant"
+      ["prints a seat the county counts filled but does not name as not listed",
+       { "47037": Object.assign({}, roster["47037"], { districts: { "19": [
+         { name: "Fixture Member" }, { unnamed: true }] } }) },
+       [/Fixture Member/, /Not listed\. The county's own page counts this seat as filled/,
+        /elects 2 members: 1 named above and 1 seat not listed\./],
+       /Vacant/]
     ]) {
       const context = await browser.newContext({ serviceWorkers: "block" });
       const page = await booted(context, `${BASE}#point=${POINT}&layers=county-commissioner`, async (p) => {

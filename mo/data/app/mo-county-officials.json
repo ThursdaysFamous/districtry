@@ -69,6 +69,7 @@
     "name": "Martha Cole",
     "party": "Republican",
     "phone": "(660) 665-2552",
+    "fax": "(660) 665-3420",
     "email": "martha.cole@courts.mo.gov"
    },
    {
@@ -76,6 +77,7 @@
     "name": "David Goring",
     "party": "Republican",
     "phone": "(660) 627-3625",
+    "fax": "(660) 627-3835",
     "email": "david.goring@prosecutors.mo.gov"
    },
    {
@@ -83,19 +85,22 @@
     "name": "Jason D. Lene",
     "party": "Republican",
     "phone": "(660) 665-4644",
+    "fax": "(660) 785-3224",
     "email": "jlene@adairsomo.gov"
    },
    {
     "office": "Coroner",
     "name": "Brian C. Noe",
     "party": "Republican",
-    "phone": "(660) 665-1300"
+    "phone": "(660) 665-1300",
+    "fax": "(660) 665-3223"
    },
    {
     "office": "Public Administrator",
     "name": "Rhonda Noe",
     "party": "Republican",
     "phone": "(660) 785-3211",
+    "fax": "(660) 785-3229",
     "email": "rnoe@adaircomo.gov"
    },
    {
@@ -108,7 +113,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29003": {
   "county": "Andrew County",
@@ -116,6 +121,7 @@
   "kind": "commission",
   "boardAddress": "Andrew County Courthouse, PO Box 206, Savannah 64485",
   "boardPhone": "(816) 324-5716",
+  "boardFax": "(816) 324-6154",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -179,6 +185,7 @@
     "party": "Republican",
     "appointed": true,
     "phone": "(816) 324-3921",
+    "fax": "(816) 324-3191",
     "email": "tannah.buhman@courts.mo.gov"
    },
    {
@@ -186,6 +193,7 @@
     "name": "Monica Morrey",
     "party": "Republican",
     "phone": "(816) 324-3535",
+    "fax": "(816) 324-6015",
     "email": "prosecutor@andrewcountymo.gov"
    },
    {
@@ -193,6 +201,7 @@
     "name": "Grant Gillett",
     "party": "Republican",
     "phone": "(816) 324-4114",
+    "fax": "(816) 324-5110",
     "email": "sheriff@andrewcountymo.gov"
    },
    {
@@ -217,7 +226,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29005": {
   "county": "Atchison County",
@@ -225,6 +234,7 @@
   "kind": "commission",
   "boardAddress": "Atchison County Courthouse, PO Box 280, Rock Port 64482",
   "boardPhone": "(660) 744-6214, ext. 1300",
+  "boardFax": "(660) 744-5499",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -295,6 +305,7 @@
     "name": "Dan Smith",
     "party": "Independent",
     "phone": "(660) 744-6214, ext. 1600",
+    "fax": "(660) 744-5480",
     "email": "atchisonpa@atchisoncountymo.gov"
    },
    {
@@ -302,6 +313,7 @@
     "name": "Andy Riley",
     "party": "Republican",
     "phone": "(660) 744-6271",
+    "fax": "(660) 744-6274",
     "email": "ariley@atchisoncountymo.gov"
    },
    {
@@ -321,7 +333,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29007": {
   "county": "Audrain County",
@@ -329,6 +341,7 @@
   "kind": "commission",
   "boardAddress": "Audrain County Courthouse, 101 N. Jefferson, Rm. 102, Mexico 65265",
   "boardPhone": "(573) 473-5822",
+  "boardFax": "(573) 581-2380",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -365,6 +378,7 @@
     "name": "Melissa Maupin",
     "party": "Republican",
     "phone": "(573) 473-5827",
+    "fax": "(573) 975-4521",
     "email": "mmaupin@audraincounty.org"
    },
    {
@@ -372,6 +386,7 @@
     "name": "Amy K. LeCount",
     "party": "Republican",
     "phone": "(573) 473-5824",
+    "fax": "(573) 582-7221",
     "email": "alecount@audraincounty.org"
    },
    {
@@ -386,6 +401,7 @@
     "name": "Teresa L. Allen",
     "party": "Republican",
     "phone": "(573) 473-5830",
+    "fax": "(573) 581-8087",
     "email": "tallen@audraincounty.org"
    },
    {
@@ -393,6 +409,7 @@
     "name": "Meagan D. Miller",
     "party": "Republican",
     "phone": "(573) 473-5840",
+    "fax": "(573) 581-3237",
     "email": "meagan.miller@courts.mo.gov"
    },
    {
@@ -400,6 +417,7 @@
     "name": "Jacob Shellabarger",
     "party": "Republican",
     "phone": "(573) 473-5860",
+    "fax": "(573) 473-5865",
     "email": "jshellabarger@audraincounty.org"
    },
    {
@@ -407,6 +425,7 @@
     "name": "Matt Oller",
     "party": "Republican",
     "phone": "(573) 473-5801",
+    "fax": "(573) 581-2924",
     "email": "moller@audrainsheriff.org"
    },
    {
@@ -425,7 +444,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29009": {
   "county": "Barry County",
@@ -433,6 +452,7 @@
   "kind": "commission",
   "boardAddress": "Barry County Courthouse, 700 Main St., Ste. 2, Cassville 65625",
   "boardPhone": "(417) 847-4628",
+  "boardFax": "(417) 847-5311",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -462,13 +482,15 @@
     "office": "Assessor",
     "name": "Sherry Smith",
     "party": "Republican",
-    "phone": "(417) 847-4589"
+    "phone": "(417) 847-4589",
+    "fax": "(417) 847-2377"
    },
    {
     "office": "Collector of Revenue",
     "name": "Skyler Bowman",
     "party": "Republican",
-    "phone": "(417) 847-2113"
+    "phone": "(417) 847-2113",
+    "fax": "(417) 847-5045"
    },
    {
     "office": "Treasurer",
@@ -480,23 +502,27 @@
     "office": "Recorder of Deeds",
     "name": "Danielle Still",
     "party": "Republican",
-    "phone": "(417) 847-2914"
+    "phone": "(417) 847-2914",
+    "fax": "(417) 847-8740"
    },
    {
     "office": "Circuit Clerk",
     "name": "Craig Williams",
-    "party": "Republican"
+    "party": "Republican",
+    "fax": "(417) 847-6298"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Amy Boxx",
-    "party": "Republican"
+    "party": "Republican",
+    "fax": "(417) 847-5760"
    },
    {
     "office": "Sheriff",
     "name": "Danny Boyd",
     "party": "Republican",
-    "phone": "(417) 847-6556"
+    "phone": "(417) 847-6556",
+    "fax": "(417) 847-6422"
    },
    {
     "office": "Coroner",
@@ -509,7 +535,8 @@
     "office": "Public Administrator",
     "name": "Sam Madsen",
     "party": "Republican",
-    "phone": "(417) 847-0541"
+    "phone": "(417) 847-0541",
+    "fax": "(417) 847-0543"
    },
    {
     "office": "Surveyor",
@@ -518,7 +545,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29011": {
   "county": "Barton County",
@@ -527,6 +554,7 @@
   "boardAddress": "Barton County Courthouse, 1004 Gulf, Rm. 102, Lamar 64759",
   "boardPhone": "(417) 682-4110",
   "boardEmail": "commission@countyofbarton.com",
+  "boardFax": "(417) 682-4100",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -558,6 +586,7 @@
     "name": "Richard A. Johnson",
     "party": "Republican",
     "phone": "(417) 682-3553",
+    "fax": "(417) 681-0176",
     "email": "assessor@countyofbarton.com"
    },
    {
@@ -565,6 +594,7 @@
     "name": "Brittanica Born",
     "party": "Republican",
     "phone": "(417) 682-5881",
+    "fax": "(417) 682-4136",
     "email": "colltreas@countyofbarton.com"
    },
    {
@@ -572,6 +602,7 @@
     "name": "Lisa Cunningham",
     "party": "Republican",
     "phone": "(417) 682-2110",
+    "fax": "(417) 682-4102",
     "email": "bartonco.recorder@gmail.com"
    },
    {
@@ -579,6 +610,7 @@
     "name": "Melinda Maberry",
     "party": "Republican",
     "phone": "(417) 682-2444",
+    "fax": "(417) 682-2960",
     "email": "melinda.maberry@courts.mo.gov"
    },
    {
@@ -586,6 +618,7 @@
     "name": "Mike Smalley",
     "party": "Republican",
     "phone": "(417) 682-5000",
+    "fax": "(417) 682-5005",
     "email": "smalleylawoffice@gmail.com"
    },
    {
@@ -593,6 +626,7 @@
     "name": "John Simpson",
     "party": "Republican",
     "phone": "(417) 682-5541",
+    "fax": "(417) 682-5805",
     "email": "jsimpson@countyofbarton.com"
    },
    {
@@ -607,18 +641,20 @@
     "name": "Julie Hagen",
     "party": "Republican",
     "phone": "(417) 682-5060",
+    "fax": "(417) 682-4109",
     "email": "publicadmin@countyofbarton.com"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29013": {
   "county": "Bates County",
   "body": "Bates County Commission",
   "kind": "commission",
   "boardAddress": "Bates County Administration Bldg., 103 W. Dakota, Rm. 5, Butler 64730",
+  "boardFax": "(660) 679-9922",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -670,19 +706,22 @@
     "office": "Circuit Clerk",
     "name": "Shelli White",
     "party": "Republican",
-    "phone": "(660) 679-5171"
+    "phone": "(660) 679-5171",
+    "fax": "(660) 679-4446"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Hugh C. Jenkins",
     "party": "Republican",
-    "phone": "(660) 679-4030"
+    "phone": "(660) 679-4030",
+    "fax": "(660) 679-4246"
    },
    {
     "office": "Sheriff",
     "name": "Chad Anderson",
     "party": "Republican",
-    "phone": "(660) 679-3232"
+    "phone": "(660) 679-3232",
+    "fax": "(660) 679-4147"
    },
    {
     "office": "Coroner",
@@ -706,7 +745,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29015": {
   "county": "Benton County",
@@ -714,6 +753,7 @@
   "kind": "commission",
   "boardAddress": "Benton County Courthouse, PO Box 1238, Warsaw 65355",
   "boardPhone": "(660) 438-7406",
+  "boardFax": "(660) 438-3275",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -755,6 +795,7 @@
     "name": "David Brodersen",
     "party": "Republican",
     "phone": "(660) 438-7721",
+    "fax": "(660) 438-2062",
     "email": "david.brodersen@bentoncomo.com"
    },
    {
@@ -769,6 +810,7 @@
     "name": "Carla J. Brown",
     "party": "Republican",
     "phone": "(660) 438-5732",
+    "fax": "(660) 438-3652",
     "email": "carla.brown@bentoncomo.com"
    },
    {
@@ -776,6 +818,7 @@
     "name": "Shanda R. Schultz",
     "party": "Republican",
     "phone": "(660) 438-7712",
+    "fax": "(660) 438-5755",
     "email": "shanda.schultz@mo.courts.gov"
    },
    {
@@ -783,6 +826,7 @@
     "name": "Rod Richardson",
     "party": "Republican",
     "phone": "(660) 438-5022",
+    "fax": "(660) 438-9506",
     "email": "rod.richardson@bentoncomo.com"
    },
    {
@@ -790,6 +834,7 @@
     "name": "Eric Knox",
     "party": "Republican",
     "phone": "(660) 438-6135",
+    "fax": "(660) 438-3053",
     "email": "eric.knox@bentoncomo.com"
    },
    {
@@ -802,6 +847,7 @@
     "name": "Lori Schroder",
     "party": "Republican",
     "phone": "(660) 547-3041",
+    "fax": "(660) 547-3719",
     "email": "lori.schroder@bentoncomo.com"
    },
    {
@@ -812,7 +858,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29017": {
   "county": "Bollinger County",
@@ -877,6 +923,7 @@
     "office": "Circuit Clerk",
     "name": "Dana Mayfield",
     "party": "Republican",
+    "fax": "(573) 238-2773",
     "email": "dana.mayfield@courts.mo.gov"
    },
    {
@@ -884,6 +931,7 @@
     "name": "Stephen Gray",
     "party": "Republican",
     "phone": "(573) 238-2641",
+    "fax": "(573) 238-0433",
     "email": "stephen.gray@prosecutors.mo.gov"
    },
    {
@@ -891,6 +939,7 @@
     "name": "Casey Graham",
     "party": "Republican",
     "phone": "(573) 238-2633",
+    "fax": "(573) 238-3095",
     "email": "sheriffcaseyagraham@gmail.com"
    },
    {
@@ -914,7 +963,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29019": {
   "county": "Boone County",
@@ -922,6 +971,7 @@
   "kind": "commission",
   "boardAddress": "Boone County Government Center, 801 E. Walnut, Rm. 333, Columbia 65201",
   "boardPhone": "(573) 886-4307",
+  "boardFax": "(573) 886-4311",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -949,6 +999,7 @@
     "name": "Brianna Lennon",
     "party": "Democratic",
     "phone": "(573) 886-4295",
+    "fax": "(573) 886-4300",
     "email": "blennon@boonecountymo.org"
    },
    {
@@ -956,6 +1007,7 @@
     "name": "Kenny Mohr",
     "party": "Democratic",
     "phone": "(573) 886-4270",
+    "fax": "(573) 886-4254",
     "email": "kmohr@boonecountymo.org"
    },
    {
@@ -963,6 +1015,7 @@
     "name": "Kyle Rieman",
     "party": "Democratic",
     "phone": "(573) 886-4275",
+    "fax": "(573) 886-4280",
     "email": "krieman@boonecountymo.org"
    },
    {
@@ -970,6 +1023,7 @@
     "name": "Brian C. McCollum",
     "party": "Democratic",
     "phone": "(573) 886-4285",
+    "fax": "(573) 886-4294",
     "email": "bmccollum@boonecountymo.org"
    },
    {
@@ -977,6 +1031,7 @@
     "name": "Jenna Redel",
     "party": "Democratic",
     "phone": "(573) 886-4365",
+    "fax": "(573) 886-4369",
     "email": "jredel@boonecountymo.org"
    },
    {
@@ -984,6 +1039,7 @@
     "name": "Bob Nolte",
     "party": "Democratic",
     "phone": "(573) 886-4345",
+    "fax": "(573) 886-4359",
     "email": "bnolte@boonecountymo.org"
    },
    {
@@ -991,6 +1047,7 @@
     "name": "Sherry Terrell",
     "party": "Democratic",
     "phone": "(573) 886-4000",
+    "fax": "(573) 886-4044",
     "email": "sherry.terrell@courts.mo.gov"
    },
    {
@@ -998,6 +1055,7 @@
     "name": "Roger Johnson",
     "party": "Democratic",
     "phone": "(573) 886-4100",
+    "fax": "(573) 886-4148",
     "email": "rjohnson@boonecountymo.org"
    },
    {
@@ -1005,6 +1063,7 @@
     "name": "Robert Dwayne Carey",
     "party": "Democratic",
     "phone": "(573) 875-1111",
+    "fax": "(573) 874-8953",
     "email": "dcarey@boonecountymo.org"
    },
    {
@@ -1012,12 +1071,13 @@
     "name": "Chimene Schwach",
     "party": "Democratic",
     "phone": "(573) 886-4190",
+    "fax": "(573) 886-4193",
     "email": "CSchwach@boonecountymo.org"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29021": {
   "county": "Buchanan County",
@@ -1025,6 +1085,7 @@
   "kind": "commission",
   "boardAddress": "Buchanan County Courthouse, 411 Jules, Rm. 101, St. Joseph 64501",
   "boardPhone": "(816) 271-1501",
+  "boardFax": "(816) 271-1569",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -1053,6 +1114,7 @@
     "name": "Mary Baack-Garvey",
     "party": "Republican",
     "phone": "(816) 271-1411",
+    "fax": "(816) 271-1535",
     "email": "mgarvey@buchmo.gov"
    },
    {
@@ -1060,6 +1122,7 @@
     "name": "Dean Wilson",
     "party": "Republican",
     "phone": "(816) 271-1469",
+    "fax": "(816) 271-1410",
     "email": "dwilson@buchmo.gov"
    },
    {
@@ -1067,6 +1130,7 @@
     "name": "Tara Horn",
     "party": "Republican",
     "phone": "(816) 271-1408",
+    "fax": "(816) 271-1434",
     "email": "thorn@buchmo.gov"
    },
    {
@@ -1074,6 +1138,7 @@
     "name": "Peggy Campbell",
     "party": "Democratic",
     "phone": "(816) 271-1401",
+    "fax": "(816) 271-1584",
     "email": "pcampbell@buchmo.gov"
    },
    {
@@ -1081,6 +1146,7 @@
     "name": "David Gall",
     "party": "Republican",
     "phone": "(816) 271-1432",
+    "fax": "(816) 271-1543",
     "email": "dgall@buchmo.gov"
    },
    {
@@ -1088,6 +1154,7 @@
     "name": "Becky Dunlap",
     "party": "Republican",
     "phone": "(816) 271-1437",
+    "fax": "(816) 271-1582",
     "email": "bdunlap@buchmo.gov"
    },
    {
@@ -1095,6 +1162,7 @@
     "name": "Ashley Thrasher",
     "party": "Republican",
     "phone": "(816) 271-1462",
+    "fax": "(816) 271-1538",
     "email": "ashley.thrasher@courts.mo.gov"
    },
    {
@@ -1102,6 +1170,7 @@
     "name": "Michelle Davidson",
     "party": "Republican",
     "phone": "(816) 271-1480",
+    "fax": "(816) 271-1521",
     "email": "mdavidson@buchmo.gov"
    },
    {
@@ -1109,18 +1178,20 @@
     "name": "Bill Puett",
     "party": "Republican",
     "phone": "(816) 236-8812",
+    "fax": "(816) 901-1758",
     "email": "wpuett@buchmo.gov"
    },
    {
     "office": "Public Administrator",
     "name": "Brad Haggard",
     "party": "Republican",
-    "phone": "(816) 271-1442"
+    "phone": "(816) 271-1442",
+    "fax": "(816) 271-1563"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29023": {
   "county": "Butler County",
@@ -1128,6 +1199,7 @@
   "kind": "commission",
   "boardAddress": "Butler County Courthouse, 100 N. Main, Rm. 203, Poplar Bluff 63901",
   "boardPhone": "(573) 686-8081",
+  "boardFax": "(573) 686-8066",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -1184,13 +1256,15 @@
     "name": "Cindi Bowman",
     "party": "Republican",
     "appointed": true,
-    "phone": "(573) 686-8082"
+    "phone": "(573) 686-8082",
+    "fax": "(573) 686-8094"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Kacey Proctor",
     "party": "Republican",
-    "phone": "(573) 686-8060"
+    "phone": "(573) 686-8060",
+    "fax": "(573) 686-8077"
    },
    {
     "office": "Sheriff",
@@ -1213,7 +1287,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29025": {
   "county": "Caldwell County",
@@ -1221,6 +1295,7 @@
   "kind": "commission",
   "boardAddress": "Caldwell County Courthouse, 49 E. Main St., PO Box 67, Kingston 64650",
   "boardPhone": "(816) 586-2571",
+  "boardFax": "(816) 586-3001",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -1254,6 +1329,7 @@
     "name": "Beverly Alden",
     "party": "Republican",
     "phone": "(816) 586-5261",
+    "fax": "(816) 586-3600",
     "email": "assessor@caldwellco.missouri.org"
    },
    {
@@ -1261,6 +1337,7 @@
     "name": "Beth Larkins",
     "party": "Republican",
     "phone": "(816) 586-2781",
+    "fax": "(816) 586-1260",
     "email": "treasurer@caldwellco.missouri.org"
    },
    {
@@ -1268,6 +1345,7 @@
     "name": "Julie Hill",
     "party": "Republican",
     "phone": "(816) 586-3080",
+    "fax": "(816) 586-1252",
     "email": "recorder@caldwellco.missouri.org"
    },
    {
@@ -1275,19 +1353,22 @@
     "name": "Carrie Miller",
     "party": "Democratic",
     "phone": "(816) 586-2581",
+    "fax": "(816) 586-2333",
     "email": "carrie.miller@courts.mo.gov"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Brady C. Kopek",
     "party": "Republican",
-    "phone": "(816) 586-2511"
+    "phone": "(816) 586-2511",
+    "fax": "(816) 586-3084"
    },
    {
     "office": "Sheriff",
     "name": "Mitch Allen",
     "party": "Republican",
     "phone": "(816) 586-2681",
+    "fax": "(816) 586-2103",
     "email": "caldwellsheriff@caldwellco.missouri.org"
    },
    {
@@ -1305,7 +1386,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29027": {
   "county": "Callaway County",
@@ -1314,6 +1395,7 @@
   "boardAddress": "Callaway County Courthouse, 10 E. Fifth St., Fulton 65251",
   "boardPhone": "(573) 642-0737",
   "boardEmail": "comish@callawaycounty.org",
+  "boardFax": "(573) 642-1032",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -1338,6 +1420,7 @@
     "name": "Ronda Miller",
     "party": "Republican",
     "phone": "(573) 642-0730",
+    "fax": "(573) 642-7181",
     "email": "rmiller@callawaycounty.org"
    },
    {
@@ -1352,6 +1435,7 @@
     "name": "Rylee Page",
     "party": "Republican",
     "phone": "(573) 642-0727",
+    "fax": "(573) 642-0744",
     "email": "rpage@callawaycounty.org"
    },
    {
@@ -1373,6 +1457,7 @@
     "name": "Christine Kleindienst",
     "party": "Republican",
     "phone": "(573) 642-0787",
+    "fax": "(573) 642-1491",
     "email": "christinek@callawaycounty.org"
    },
    {
@@ -1380,6 +1465,7 @@
     "name": "Megan Morse",
     "party": "Republican",
     "phone": "(573) 642-0780",
+    "fax": "(573) 642-0700",
     "email": "megan.morse@courts.mo.gov"
    },
    {
@@ -1388,6 +1474,7 @@
     "party": "Republican",
     "appointed": true,
     "phone": "(573) 642-0714",
+    "fax": "(573) 642-5725",
     "email": "sandra.colhour@prosecutors.mo.gov"
    },
    {
@@ -1395,6 +1482,7 @@
     "name": "Darryl Maylee",
     "party": "Republican",
     "phone": "(573) 592-2454",
+    "fax": "(573) 592-2440",
     "email": "dmaylee@callawayso.org"
    },
    {
@@ -1406,7 +1494,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29029": {
   "county": "Camden County",
@@ -1414,6 +1502,7 @@
   "kind": "commission",
   "boardAddress": "1 Court Circle NW, Ste. 1, Camdenton 65020",
   "boardPhone": "(573) 317-3850",
+  "boardFax": "(573) 346-5181",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -1441,6 +1530,7 @@
     "name": "Rowland Todd",
     "party": "Republican",
     "phone": "(573) 317-3890",
+    "fax": "(573) 346-8445",
     "email": "rowland_todd@camdenmo.org"
    },
    {
@@ -1448,6 +1538,7 @@
     "name": "James M. McGuire",
     "party": "Republican",
     "phone": "(573) 317-3820",
+    "fax": "(573) 317-3964",
     "email": "marty_mcguire@camdenmo.org"
    },
    {
@@ -1462,6 +1553,7 @@
     "name": "Teresa Murray",
     "party": "Republican",
     "phone": "(573) 317-3800",
+    "fax": "(573) 346-4263",
     "email": "teresa_murray@camdenmo.org"
    },
    {
@@ -1469,6 +1561,7 @@
     "name": "Kendra Hicks",
     "party": "Republican",
     "phone": "(573) 317-3870",
+    "fax": "(573) 346-2399",
     "email": "kendra_hicks@camdenmo.org"
    },
    {
@@ -1476,6 +1569,7 @@
     "name": "Donnie Snelling",
     "party": "Republican",
     "phone": "(573) 317-3880",
+    "fax": "(573) 346-8367",
     "email": "donnie_snelling@camdenmo.org"
    },
    {
@@ -1483,6 +1577,7 @@
     "name": "Kayla Henry",
     "party": "Republican",
     "phone": "(573) 317-3900",
+    "fax": "(573) 346-5422",
     "email": "kayla.henry@courts.mo.gov"
    },
    {
@@ -1491,6 +1586,7 @@
     "party": "Republican",
     "appointed": true,
     "phone": "(573) 317-3910",
+    "fax": "(573) 346-0823",
     "email": "richelle_grosvenor@camdenmo.org"
    },
    {
@@ -1498,6 +1594,7 @@
     "name": "Tony Helms",
     "party": "Republican",
     "phone": "(573) 346-2243",
+    "fax": "(573) 346-2513",
     "email": "t.helms@camdenso-mo.us"
    },
    {
@@ -1505,12 +1602,13 @@
     "name": "Tom Gorsline",
     "party": "Republican",
     "phone": "(573) 317-3930",
+    "fax": "(573) 346-6029",
     "email": "tom_gorsline@camdenmo.org"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29031": {
   "county": "Cape Girardeau County",
@@ -1518,6 +1616,7 @@
   "kind": "commission",
   "boardAddress": "100 Court St., Ste. 302, Jackson 63755",
   "boardEmail": "commish@capecounty.us",
+  "boardFax": "(573) 204-2493",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -1552,6 +1651,7 @@
     "name": "Bob Adams",
     "party": "Republican",
     "phone": "(573) 243-2468",
+    "fax": "(573) 204-2525",
     "email": "badams@capecounty.us"
    },
    {
@@ -1559,6 +1659,7 @@
     "name": "Eugene (Pete) Frazier III",
     "party": "Republican",
     "phone": "(573) 243-2184",
+    "fax": "(573) 204-2465",
     "email": "pfrazier@capecounty.us"
    },
    {
@@ -1566,6 +1667,7 @@
     "name": "Barbara Gholson",
     "party": "Republican",
     "phone": "(573) 243-4476",
+    "fax": "(573) 204-2444",
     "email": "collector@capecounty.us"
    },
    {
@@ -1573,6 +1675,7 @@
     "name": "Ronnie Maxwell",
     "party": "Republican",
     "phone": "(573) 243-3720",
+    "fax": "(573) 204-2449",
     "email": "rmaxwell@capecounty.us"
    },
    {
@@ -1580,25 +1683,29 @@
     "name": "Andrew David (Drew) Blattner",
     "party": "Republican",
     "phone": "(573) 243-8123",
+    "fax": "(573) 204-2477",
     "email": "ddblattner@capecounty.us"
    },
    {
     "office": "Circuit Clerk",
     "name": "Ashley Schuessler",
     "party": "Republican",
-    "phone": "(573) 243-1755"
+    "phone": "(573) 243-1755",
+    "fax": "(573) 204-2405"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Mark J. Welker",
     "party": "Republican",
-    "phone": "(573) 243-2430"
+    "phone": "(573) 243-2430",
+    "fax": "(573) 204-2318"
    },
    {
     "office": "Sheriff",
     "name": "Ruth Ann Dickerson",
     "party": "Republican",
     "phone": "(573) 243-3551",
+    "fax": "(573) 204-2927",
     "email": "contactus@capecountysheriff.org"
    },
    {
@@ -1606,6 +1713,7 @@
     "name": "Craig D. Williams",
     "party": "Republican",
     "phone": "(573) 987-5050",
+    "fax": "(573) 339-0797",
     "email": "cwilliams@capecounty.us"
    },
    {
@@ -1613,12 +1721,13 @@
     "name": "Kyla Biester",
     "party": "Republican",
     "phone": "(573) 204-2340",
+    "fax": "(573) 204-2424",
     "email": "kbiester@capecounty.us"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29033": {
   "county": "Carroll County",
@@ -1626,6 +1735,7 @@
   "kind": "commission",
   "boardAddress": "Carroll County Courthouse, 8 S. Main, Ste. 6, Carrollton 64633",
   "boardPhone": "(660) 542-0615, ext. 4",
+  "boardFax": "(660) 542-0621",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -1660,6 +1770,7 @@
     "name": "Devin Ford Frazier",
     "party": "Republican",
     "phone": "(660) 542-0615, ext. 2",
+    "fax": "(660) 542-3491",
     "email": "assessor1@carrollcountymo.gov"
    },
    {
@@ -1667,6 +1778,7 @@
     "name": "Megan Endicott",
     "party": "Democratic",
     "phone": "(660) 542-0615, ext. 5",
+    "fax": "(660) 542-0895",
     "email": "collector@carrollcountymo.gov"
    },
    {
@@ -1674,6 +1786,7 @@
     "name": "Janet Horine",
     "party": "Republican",
     "phone": "(660) 542-0615, ext. 1",
+    "fax": "(660) 542-1444",
     "email": "janet.horine@courts.mo.gov"
    },
    {
@@ -1681,6 +1794,7 @@
     "name": "Cassandra Brown",
     "party": "Democratic",
     "phone": "(660) 542-0615, ext. 7",
+    "fax": "(660) 542-0464",
     "email": "ccpa@carrollcountymo.gov"
    },
    {
@@ -1688,6 +1802,7 @@
     "name": "William McCoy",
     "party": "Republican",
     "phone": "(660) 542-2828",
+    "fax": "(660) 542-1539",
     "email": "sheriff@carrollcountymo.gov"
    },
    {
@@ -1695,6 +1810,7 @@
     "name": "Steven W. Bittiker",
     "party": "Republican",
     "phone": "(660) 542-2011",
+    "fax": "(660) 542-2014",
     "email": "bittikerfuneralhomes@mediacombb.net"
    },
    {
@@ -1714,13 +1830,14 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29035": {
   "county": "Carter County",
   "body": "Carter County Commission",
   "kind": "commission",
   "boardAddress": "Carter County Courthouse, PO Box 517, Van Buren 63965",
+  "boardFax": "(573) 323-0356",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -1770,7 +1887,8 @@
     "office": "Recorder of Deeds",
     "name": "Pauline Peterman",
     "party": "Democratic",
-    "phone": "(573) 323-9656"
+    "phone": "(573) 323-9656",
+    "fax": "(573) 323-4885"
    },
    {
     "office": "Circuit Clerk",
@@ -1788,7 +1906,8 @@
     "office": "Sheriff",
     "name": "Alonzo Bradwell",
     "party": "Republican",
-    "phone": "(573) 323-4510"
+    "phone": "(573) 323-4510",
+    "fax": "(573) 323-4182"
    },
    {
     "office": "Coroner",
@@ -1800,18 +1919,20 @@
     "office": "Public Administrator",
     "name": "Heidi Truncone",
     "party": "Republican",
-    "phone": "(573) 944-2566"
+    "phone": "(573) 944-2566",
+    "fax": "(573) 323-0196"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29037": {
   "county": "Cass County",
   "body": "Cass County Commission",
   "kind": "commission",
   "boardAddress": "Cass County Historic Courthouse, 102 E. Wall St., Harrisonville 64701",
+  "boardFax": "(816) 380-8156",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -1850,6 +1971,7 @@
     "name": "Roger Raffety",
     "party": "Republican",
     "phone": "(816) 380-8148",
+    "fax": "(816) 380-8186",
     "email": "rogerr@casscounty.com"
    },
    {
@@ -1857,6 +1979,7 @@
     "name": "Jack Bondon",
     "party": "Republican",
     "phone": "(816) 380-8213",
+    "fax": "(816) 380-8191",
     "email": "jackb@casscounty.com"
    },
    {
@@ -1864,6 +1987,7 @@
     "name": "Chris Molendorp",
     "party": "Republican",
     "phone": "(816) 380-8376",
+    "fax": "(816) 380-8375",
     "email": "chrism@casscounty.com"
    },
    {
@@ -1878,6 +2002,7 @@
     "name": "Mike Medsker",
     "party": "Republican",
     "phone": "(816) 380-8120",
+    "fax": "(816) 380-4086",
     "email": "mikem@casscounty.com"
    },
    {
@@ -1885,6 +2010,7 @@
     "name": "Kim York",
     "party": "Republican",
     "phone": "(816) 380-8234",
+    "fax": "(816) 380-8225",
     "email": "kim.york@courts.mo.gov"
    },
    {
@@ -1892,6 +2018,7 @@
     "name": "Ben Butler",
     "party": "Republican",
     "phone": "(816) 380-8260",
+    "fax": "(816) 380-8252",
     "email": "benb@casscounty.com"
    },
    {
@@ -1899,6 +2026,7 @@
     "name": "Jeff Weber",
     "party": "Republican",
     "phone": "(816) 380-8305",
+    "fax": "(816) 380-8558",
     "email": "600@cassmosheriff.org"
    },
    {
@@ -1906,12 +2034,13 @@
     "name": "Randy Jones",
     "party": "Republican",
     "phone": "(816) 380-8787",
+    "fax": "(816) 380-8785",
     "email": "randyj@casscounty.com"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29039": {
   "county": "Cedar County",
@@ -1920,6 +2049,7 @@
   "boardAddress": "Cedar County Courthouse, 113 South St., Stockton 65785",
   "boardPhone": "(417) 276-6700, ext. 221",
   "boardEmail": "commission@cedarcountymo.gov",
+  "boardFax": "(417) 276-3461",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -1951,6 +2081,7 @@
     "name": "Leah L. Morton",
     "party": "Republican",
     "phone": "(417) 276-6700, ext. 259",
+    "fax": "(417) 276-2207",
     "email": "assessor@cedarcountymo.gov"
    },
    {
@@ -1958,6 +2089,7 @@
     "name": "Lisa Nelson",
     "party": "Republican",
     "phone": "(417) 276-6700, ext. 224",
+    "fax": "(417) 276-4658",
     "email": "collector@cedarcountymo.gov"
    },
    {
@@ -1973,6 +2105,7 @@
     "name": "Melissa Heskett",
     "party": "Republican",
     "phone": "(417) 276-6700, ext. 246",
+    "fax": "(417) 276-5499",
     "email": "recorder@cedarcountymo.gov"
    },
    {
@@ -1987,6 +2120,7 @@
     "name": "Ty Gaither",
     "party": "Republican",
     "phone": "(417) 276-6700, ext. 236",
+    "fax": "(417) 276-7739",
     "email": "prosecutor@cedarcountymo.gov"
    },
    {
@@ -1994,6 +2128,7 @@
     "name": "James McCrary",
     "party": "Republican",
     "phone": "(417) 276-5133",
+    "fax": "(417) 276-5135",
     "email": "jmccrary@cedarcountysheriff.com"
    },
    {
@@ -2001,6 +2136,7 @@
     "name": "Danny Leo Green",
     "party": "Republican",
     "phone": "(417) 955-4378",
+    "fax": "(417) 955-4861",
     "email": "coroner@cedarcountymo.gov"
    },
    {
@@ -2008,6 +2144,7 @@
     "name": "Charlotte Haden",
     "party": "Republican",
     "phone": "(417) 276-6700, ext. 265",
+    "fax": "(417) 276-4588",
     "email": "publicadmin@cedarcountymo.gov"
    },
    {
@@ -2019,7 +2156,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29041": {
   "county": "Chariton County",
@@ -2027,6 +2164,7 @@
   "kind": "commission",
   "boardAddress": "Chariton County Courthouse, 306 S. Cherry St., Keytesville 65261",
   "boardPhone": "(660) 288-3200",
+  "boardFax": "(660) 288-3403",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -2061,6 +2199,7 @@
     "name": "Darrin E. Gladbach",
     "party": "Democratic",
     "phone": "(660) 288-3873",
+    "fax": "(660) 288-1503",
     "email": "assessor@charitonco.com"
    },
    {
@@ -2068,6 +2207,7 @@
     "name": "Darlene Shipp",
     "party": "Democratic",
     "phone": "(660) 288-3789",
+    "fax": "(660) 288-2041",
     "email": "colltreas@charitonco.com"
    },
    {
@@ -2075,6 +2215,7 @@
     "name": "Eric Stallo",
     "party": "Democratic",
     "phone": "(660) 288-3602",
+    "fax": "(660) 288-3763",
     "email": "eric.stallo@courts.mo.gov"
    },
    {
@@ -2082,6 +2223,7 @@
     "name": "Cliff Thornburg",
     "party": "Democratic",
     "phone": "(660) 288-3275",
+    "fax": "(660) 288-1415",
     "email": "cliff.thornburg@prosecutors.mo.gov"
    },
    {
@@ -2089,6 +2231,7 @@
     "name": "Erick Billups",
     "party": "Republican",
     "phone": "(660) 288-3277",
+    "fax": "(660) 288-3612",
     "email": "sheriff@charitonco.com"
    },
    {
@@ -2096,6 +2239,7 @@
     "name": "Nyle Bowyer",
     "party": "Republican",
     "phone": "(660) 998-3625",
+    "fax": "(660) 202-4087",
     "email": "coroner@charitonco.com"
    },
    {
@@ -2103,12 +2247,13 @@
     "name": "Brenda Bennett",
     "party": "Republican",
     "phone": "(660) 288-3336",
+    "fax": "(660) 288-4836",
     "email": "publicadministrator@charitonco.com"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29043": {
   "county": "Christian County",
@@ -2117,6 +2262,7 @@
   "boardAddress": "Christian County Courthouse, 100 W. Church, Rm. 100, Ozark 65721",
   "boardPhone": "(417) 582-4300",
   "boardEmail": "countycommission@christiancountymo.gov",
+  "boardFax": "(417) 581-5924",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -2141,6 +2287,7 @@
     "name": "Paula Brumfield",
     "party": "Republican",
     "phone": "(417) 582-4340",
+    "fax": "(417) 581-8331",
     "email": "pbrumfield@christiancountymo.gov"
    },
    {
@@ -2148,6 +2295,7 @@
     "name": "Jeremy Burns",
     "party": "Republican",
     "phone": "(417) 582-4310",
+    "fax": "(417) 581-3029",
     "email": "assessor@christiancountymo.gov"
    },
    {
@@ -2155,6 +2303,7 @@
     "name": "Amy Dent",
     "party": "Republican",
     "phone": "(417) 582-4368",
+    "fax": "(417) 581-9948",
     "email": "adent@christiancountymo.gov"
    },
    {
@@ -2162,6 +2311,7 @@
     "name": "Ted Nichols",
     "party": "Republican",
     "phone": "(417) 582-4330",
+    "fax": "(417) 582-1463",
     "email": "tnichols@christiancountymo.gov"
    },
    {
@@ -2169,6 +2319,7 @@
     "name": "Melissa Bilyeu",
     "party": "Republican",
     "phone": "(417) 582-4348",
+    "fax": "(417) 581-1191",
     "email": "mbilyeu@christiancountymo.gov"
    },
    {
@@ -2176,6 +2327,7 @@
     "name": "Kelly Hall",
     "party": "Republican",
     "phone": "(417) 582-4360",
+    "fax": "(417) 581-9943",
     "email": "khallrecorder@christiancountymo.gov"
    },
    {
@@ -2183,6 +2335,7 @@
     "name": "Barb Stillings",
     "party": "Republican",
     "phone": "(417) 582-5120",
+    "fax": "(417) 581-0391",
     "email": "barb.stillings@courts.mo.gov"
    },
    {
@@ -2190,12 +2343,14 @@
     "name": "Kristen Tuohy Avila",
     "party": "Republican",
     "phone": "(417) 581-7915",
+    "fax": "(417) 581-7918",
     "email": "kristen.tuohy@prosecutors.mo.gov"
    },
    {
     "office": "Sheriff",
     "name": "Brad Cole",
     "phone": "(417) 582-5330",
+    "fax": "(417) 581-1641",
     "email": "sheriff@christiancountysheriff.net"
    },
    {
@@ -2203,6 +2358,7 @@
     "name": "Amanda M. Armitage",
     "party": "Republican",
     "phone": "(417) 788-1294",
+    "fax": "(417) 955-4465",
     "email": "marmitage@christiancountymo.gov"
    },
    {
@@ -2210,18 +2366,20 @@
     "name": "Susan Pathkiller",
     "party": "Republican",
     "phone": "(417) 582-4370",
+    "fax": "(417) 581-3254",
     "email": "susanpathkiller@christiancountymo.gov"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29045": {
   "county": "Clark County",
   "body": "Clark County Commission",
   "kind": "commission",
   "boardAddress": "111 E. Court St., Ste. 110, Kahoka 63445",
+  "boardFax": "(660) 727-1088",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -2256,13 +2414,15 @@
     "office": "Assessor",
     "name": "John Campbell",
     "party": "Republican",
-    "phone": "(660) 727-3023"
+    "phone": "(660) 727-3023",
+    "fax": "(660) 727-2544"
    },
    {
     "office": "Collector of Revenue",
     "name": "Michelle Allen",
     "party": "Republican",
-    "phone": "(660) 727-3787"
+    "phone": "(660) 727-3787",
+    "fax": "(660) 727-3788"
    },
    {
     "office": "Treasurer",
@@ -2274,41 +2434,47 @@
     "office": "Recorder of Deeds",
     "name": "Melissa Bevans",
     "party": "Republican",
-    "phone": "(660) 727-8261"
+    "phone": "(660) 727-8261",
+    "fax": "(660) 727-8279"
    },
    {
     "office": "Circuit Clerk",
     "name": "Kimberly A. Smith",
     "party": "Republican",
-    "phone": "(660) 727-3292"
+    "phone": "(660) 727-3292",
+    "fax": "(660) 727-1051"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Lindsay Gravett",
     "party": "Republican",
-    "appointed": true
+    "appointed": true,
+    "fax": "(660) 727-2617"
    },
    {
     "office": "Sheriff",
     "name": "Shawn Webster",
     "party": "Republican",
-    "phone": "(660) 727-2911"
+    "phone": "(660) 727-2911",
+    "fax": "(660) 727-2445"
    },
    {
     "office": "Coroner",
     "name": "Edwin Wilson",
     "party": "Republican",
-    "phone": "(660) 727-2117"
+    "phone": "(660) 727-2117",
+    "fax": "(660) 727-3743"
    },
    {
     "office": "Public Administrator",
     "name": "Melissa Vigen",
-    "party": "Democratic"
+    "party": "Democratic",
+    "fax": "(660) 727-8276"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29047": {
   "county": "Clay County",
@@ -2316,6 +2482,7 @@
   "kind": "commission",
   "boardAddress": "1 Courthouse Sq., Liberty 64068",
   "boardPhone": "(816) 407-3600",
+  "boardFax": "(816) 407-3601",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -2365,12 +2532,14 @@
     "party": "Democratic",
     "appointed": true,
     "phone": "(816) 407-3575",
+    "fax": "(816) 407-3581",
     "email": "stingle@claycountymo.gov"
    },
    {
     "office": "Assessor",
     "name": "Tracy Baldwin",
     "phone": "(816) 407-3502",
+    "fax": "(816) 407-3501",
     "email": "tbaldwin@claycountymo.gov"
    },
    {
@@ -2378,6 +2547,7 @@
     "name": "Victor Hurlbert",
     "party": "Republican",
     "phone": "(816) 407-3590",
+    "fax": "(816) 407-3591",
     "email": "auditor@claycountymo.gov"
    },
    {
@@ -2386,6 +2556,7 @@
     "party": "Republican",
     "appointed": true,
     "phone": "(816) 407-3202",
+    "fax": "(816) 407-3200",
     "email": "boriley@claycountymo.gov"
    },
    {
@@ -2393,6 +2564,7 @@
     "name": "Dawn Yurkovich",
     "appointed": true,
     "phone": "(816) 407-3540",
+    "fax": "(816) 407-3541",
     "email": "treasurer@claycountymo.gov"
    },
    {
@@ -2400,18 +2572,21 @@
     "name": "Sandra Brock",
     "appointed": true,
     "phone": "(816) 407-3550",
+    "fax": "(816) 407-3551",
     "email": "recorder@claycountymo.gov"
    },
    {
     "office": "Circuit Clerk",
     "name": "Lee Bucksath",
     "phone": "(816) 407-3901",
+    "fax": "(816) 407-3888",
     "email": "lbucksath@claycountymo.gov"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Zachary Thompson",
     "phone": "(816) 407-8302",
+    "fax": "(816) 407-8301",
     "email": "zachary.thompson@claycopa.com"
    },
    {
@@ -2419,18 +2594,20 @@
     "name": "Will Akin",
     "party": "Republican",
     "phone": "(816) 407-3735",
+    "fax": "(816) 407-3751",
     "email": "wakin@sheriffclayco.com"
    },
    {
     "office": "Public Administrator",
     "name": "Sarah Mills",
     "phone": "(816) 407-3250",
+    "fax": "(816) 407-3251",
     "email": "smills@circuit7.net"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29049": {
   "county": "Clinton County",
@@ -2438,6 +2615,7 @@
   "kind": "commission",
   "boardAddress": "Clinton County Courthouse, 207 N. Main, Rm. 102, Plattsburg 64477",
   "boardPhone": "(816) 539-2536",
+  "boardFax": "(816) 539-3072",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -2472,6 +2650,7 @@
     "name": "Cindy Carter",
     "party": "Republican",
     "phone": "(816) 539-3716",
+    "fax": "(816) 539-3097",
     "email": "cindy.carter@clintoncomo.gov"
    },
    {
@@ -2479,6 +2658,7 @@
     "name": "Michele Wells",
     "party": "Republican",
     "phone": "(816) 539-3726",
+    "fax": "(816) 539-2240",
     "email": "michele.wells@clintoncomo.gov"
    },
    {
@@ -2493,6 +2673,7 @@
     "name": "Misty Dean",
     "party": "Republican",
     "phone": "(816) 539-3731",
+    "fax": "(816) 539-3893",
     "email": "misty.dean@courts.mo.gov"
    },
    {
@@ -2500,6 +2681,7 @@
     "name": "Brandi McClain",
     "party": "Republican",
     "phone": "(816) 539-3711",
+    "fax": "(816) 539-3026",
     "email": "brandi.mcclain@prosecutors.mo.gov"
    },
    {
@@ -2507,6 +2689,7 @@
     "name": "Addam J. Carrel",
     "party": "Republican",
     "phone": "(816) 539-3777",
+    "fax": "(816) 539-2346",
     "email": "acarrel@clintoncosheriff.org"
    },
    {
@@ -2526,13 +2709,14 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29051": {
   "county": "Cole County",
   "body": "Cole County Commission",
   "kind": "commission",
   "boardAddress": "Cole County Courthouse Annex, 311 E. High St., Rm. 200, Jefferson City 65101",
+  "boardFax": "(573) 634-8031",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -2559,13 +2743,15 @@
     "office": "County Clerk",
     "name": "Steve Korsmeyer",
     "party": "Republican",
-    "phone": "(573) 634-9101"
+    "phone": "(573) 634-9101",
+    "fax": "(573) 681-9678"
    },
    {
     "office": "Assessor",
     "name": "Chris Estes",
     "party": "Republican",
-    "phone": "(573) 634-9131"
+    "phone": "(573) 634-9131",
+    "fax": "(573) 634-9139"
    },
    {
     "office": "Auditor",
@@ -2577,25 +2763,29 @@
     "office": "Collector of Revenue",
     "name": "Larry Vincent",
     "party": "Republican",
-    "phone": "(573) 634-9124"
+    "phone": "(573) 634-9124",
+    "fax": "(573) 634-9060"
    },
    {
     "office": "Treasurer",
     "name": "Eric Peters",
     "party": "Republican",
-    "phone": "(573) 634-9121"
+    "phone": "(573) 634-9121",
+    "fax": "(573) 634-8257"
    },
    {
     "office": "Recorder of Deeds",
     "name": "Judy Ridgeway",
     "party": "Republican",
-    "phone": "(573) 634-1780"
+    "phone": "(573) 634-1780",
+    "fax": "(573) 634-4631"
    },
    {
     "office": "Circuit Clerk",
     "name": "Mark Eichholz",
     "party": "Republican",
-    "phone": "(573) 634-9150"
+    "phone": "(573) 634-9150",
+    "fax": "(573) 635-0796"
    },
    {
     "office": "Prosecuting Attorney",
@@ -2607,7 +2797,8 @@
     "office": "Sheriff",
     "name": "John Wheeler",
     "party": "Republican",
-    "phone": "(573) 634-9160"
+    "phone": "(573) 634-9160",
+    "fax": "(573) 634-2336"
    },
    {
     "office": "Coroner",
@@ -2618,12 +2809,13 @@
     "office": "Public Administrator",
     "name": "Ralph Jobe",
     "party": "Republican",
-    "phone": "(573) 634-9199"
+    "phone": "(573) 634-9199",
+    "fax": "(573) 634-6275"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29053": {
   "county": "Cooper County",
@@ -2631,6 +2823,7 @@
   "kind": "commission",
   "boardAddress": "527 High St., Boonville 65233",
   "boardPhone": "(660) 882-2228",
+  "boardFax": "(660) 882-5645",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -2665,6 +2858,7 @@
     "name": "Gayle Linneman",
     "party": "Republican",
     "phone": "(660) 882-2646",
+    "fax": "(660) 882-2640",
     "email": "assessor@coopercountymo.gov"
    },
    {
@@ -2672,6 +2866,7 @@
     "name": "Diana L. Thomas",
     "party": "Republican",
     "phone": "(660) 882-2584",
+    "fax": "(660) 882-9058",
     "email": "collector@coopercountymo.gov"
    },
    {
@@ -2693,6 +2888,7 @@
     "name": "Nancy Fisher",
     "party": "Republican",
     "phone": "(660) 882-2232",
+    "fax": "(660) 882-2043",
     "email": "nancy.fisher@courts.mo.gov"
    },
    {
@@ -2700,6 +2896,7 @@
     "name": "Eric Phelps",
     "party": "Republican",
     "phone": "(660) 882-7577",
+    "fax": "(660) 882-6621",
     "email": "eric.phelps@coopercountymo.gov"
    },
    {
@@ -2707,6 +2904,7 @@
     "name": "Chris Class",
     "party": "Republican",
     "phone": "(660) 882-2771",
+    "fax": "(660) 882-7075",
     "email": "chris.class@coopercountymo.gov"
    },
    {
@@ -2721,12 +2919,13 @@
     "name": "Paula Sims",
     "party": "Republican",
     "phone": "(660) 882-5022",
+    "fax": "(660) 882-6675",
     "email": "publicadministrator@coopercountymo.gov"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29055": {
   "county": "Crawford County",
@@ -2735,6 +2934,7 @@
   "boardAddress": "Crawford County Courthouse, 302 W. Main St., PO Box AS, Steelville 65565",
   "boardPhone": "(573) 775-3539",
   "boardEmail": "crawford@sos.mo.gov",
+  "boardFax": "(573) 775-3066",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -2772,6 +2972,7 @@
     "name": "Pat Schwent",
     "party": "Republican",
     "phone": "(573) 775-2845",
+    "fax": "(573) 775-4295",
     "email": "collector@misn.com"
    },
    {
@@ -2786,13 +2987,15 @@
     "name": "Kimberly A. Cook",
     "party": "Republican",
     "phone": "(573) 775-5048",
+    "fax": "(573) 775-3365",
     "email": "recorder@misn.com"
    },
    {
     "office": "Circuit Clerk",
     "name": "Karen R. Harlan",
     "party": "Republican",
-    "phone": "(573) 775-2866"
+    "phone": "(573) 775-2866",
+    "fax": "(573) 775-2452"
    },
    {
     "office": "Prosecuting Attorney",
@@ -2806,19 +3009,22 @@
     "name": "Darin Layman",
     "party": "Republican",
     "phone": "(573) 775-2125",
+    "fax": "(573) 775-2126",
     "email": "ccsd@misn.com"
    },
    {
     "office": "Coroner",
     "name": "Darren Dake",
     "party": "Republican",
-    "phone": "(573) 775-4250"
+    "phone": "(573) 775-4250",
+    "fax": "(573) 775-3339"
    },
    {
     "office": "Public Administrator",
     "name": "Franky Todd",
     "party": "Republican",
     "phone": "(573) 775-3440",
+    "fax": "(573) 775-4177",
     "email": "crawfordcopa@hotmail.com"
    },
    {
@@ -2826,12 +3032,13 @@
     "name": "Mark Schroyer",
     "party": "Republican",
     "phone": "(573) 885-6811",
+    "fax": "(573) 885-2593",
     "email": "mueller01@centurytel.net"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29057": {
   "county": "Dade County",
@@ -2924,7 +3131,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29059": {
   "county": "Dallas County",
@@ -2964,6 +3171,7 @@
     "name": "Shelly Jasper",
     "party": "Republican",
     "phone": "(417) 345-8774",
+    "fax": "(417) 345-1752",
     "email": "shelly@dcassessor.net"
    },
    {
@@ -2971,6 +3179,7 @@
     "name": "Amy Faulkner",
     "party": "Republican",
     "phone": "(417) 345-7836",
+    "fax": "(417) 345-4997",
     "email": "amy@dccollector.net"
    },
    {
@@ -2992,6 +3201,7 @@
     "name": "Susan Faulkner",
     "party": "Republican",
     "phone": "(417) 345-2243",
+    "fax": "(417) 345-5539",
     "email": "susan.faulkner@courts.mo.gov"
    },
    {
@@ -2999,6 +3209,7 @@
     "name": "Jonathan Barker",
     "party": "Republican",
     "phone": "(417) 345-5644",
+    "fax": "(417) 345-5561",
     "email": "dallas.county.pa@prosecutors.mo.gov"
    },
    {
@@ -3013,6 +3224,7 @@
     "name": "Matt Wisdom",
     "party": "Republican",
     "phone": "(417) 298-1218",
+    "fax": "(417) 383-5102",
     "email": "mattwisdom1218@gmail.com"
    },
    {
@@ -3020,6 +3232,7 @@
     "name": "Carol Johnson",
     "party": "Republican",
     "phone": "(417) 345-5899",
+    "fax": "(417) 345-5898",
     "email": "dallascopubad@yahoo.com"
    },
    {
@@ -3029,7 +3242,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29061": {
   "county": "Daviess County",
@@ -3037,6 +3250,7 @@
   "kind": "commission",
   "boardAddress": "Daviess County Courthouse, 102 N. Main, Second Fl., Gallatin 64640",
   "boardEmail": "commission@daviesscountymo.gov",
+  "boardFax": "(660) 605-5674",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -3082,12 +3296,14 @@
     "name": "Lacey Corwin",
     "party": "Republican",
     "phone": "(660) 663-3300, ext. 3",
+    "fax": "(660) 663-9270",
     "email": "colltreas@daviesscountymo.gov"
    },
    {
     "office": "Recorder of Deeds",
     "name": "Tiffany Tadlock",
     "phone": "(660) 663-3300, ext. 8",
+    "fax": "(660) 663-3376",
     "email": "recorder@daviesscountymo.gov"
    },
    {
@@ -3096,6 +3312,7 @@
     "party": "Republican",
     "appointed": true,
     "phone": "(660) 663-3300, ext. 2",
+    "fax": "(660) 663-2532",
     "email": "sandy.dustman@courts.mo.gov"
    },
    {
@@ -3103,6 +3320,7 @@
     "name": "Andrea (Annie) Gibson",
     "party": "Democratic",
     "phone": "(660) 663-3300, ext. 6",
+    "fax": "(660) 663-3374",
     "email": "daviesscountypa@gmail.com"
    },
    {
@@ -3110,6 +3328,7 @@
     "name": "Larry Adams",
     "party": "Republican",
     "phone": "(660) 663-2031",
+    "fax": "(660) 663-2149",
     "email": "sheriff@daviessmosheriff.gov"
    },
    {
@@ -3129,7 +3348,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29063": {
   "county": "DeKalb County",
@@ -3220,7 +3439,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29065": {
   "county": "Dent County",
@@ -3235,6 +3454,7 @@
     "name": "Gary Larson",
     "party": "Republican",
     "appointed": true,
+    "fax": "(573) 729-3044",
     "email": "garymlarson@hotmail.com"
    },
    {
@@ -3256,6 +3476,7 @@
     "name": "Angie Curley",
     "party": "Republican",
     "phone": "(573) 729-4144",
+    "fax": "(573) 729-3350",
     "email": "dent@sos.mo.gov"
    },
    {
@@ -3270,6 +3491,7 @@
     "name": "Shannon Vankirk",
     "party": "Republican",
     "phone": "(573) 729-3911",
+    "fax": "(573) 729-5278",
     "email": "dentcounty1@embarqmail.com"
    },
    {
@@ -3298,12 +3520,14 @@
     "name": "Andrew M. Curley",
     "party": "Republican",
     "phone": "(573) 729-3406",
+    "fax": "(573) 729-3728",
     "email": "pa@dentcountypa.com"
    },
    {
     "office": "Sheriff",
     "name": "Bob Wells",
     "party": "Republican",
+    "fax": "(573) 729-3058",
     "email": "bwells@dentcountysheriff.org"
    },
    {
@@ -3311,6 +3535,7 @@
     "name": "Benjamin Pursifull",
     "party": "Republican",
     "phone": "(573) 729-2381",
+    "fax": "(573) 729-2391",
     "email": "coroner_dc617@live.com"
    },
    {
@@ -3330,7 +3555,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29067": {
   "county": "Douglas County",
@@ -3339,6 +3564,7 @@
   "boardAddress": "Douglas County Courthouse, 203 E. Lincoln Ave., PO Box 398, Ava 65608",
   "boardPhone": "(417) 683-6080",
   "boardEmail": "douglas.cnty@gmail.com",
+  "boardFax": "(417) 683-1017",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -3369,13 +3595,15 @@
     "office": "Assessor",
     "name": "Alicia Degase",
     "party": "Republican",
-    "phone": "(417) 683-2829"
+    "phone": "(417) 683-2829",
+    "fax": "(417) 683-4003"
    },
    {
     "office": "Collector of Revenue",
     "name": "Laura Stillings",
     "party": "Republican",
     "phone": "(417) 683-4314",
+    "fax": "(417) 683-4246",
     "email": "dccollectr@gmail.com"
    },
    {
@@ -3383,6 +3611,7 @@
     "name": "Theresa Miller",
     "party": "Republican",
     "phone": "(417) 683-2183",
+    "fax": "(417) 683-2092",
     "email": "theresamiller63@yahoo.com"
    },
    {
@@ -3390,6 +3619,7 @@
     "name": "Jacinda Sheppard",
     "party": "Republican",
     "phone": "(417) 683-1219",
+    "fax": "(417) 683-1275",
     "email": "docorecorder@gmail.com"
    },
    {
@@ -3397,6 +3627,7 @@
     "name": "Kim Hathcock",
     "party": "Republican",
     "phone": "(417) 683-4713",
+    "fax": "(417) 683-2794",
     "email": "kim.hathcock@courts.mo.gov"
    },
    {
@@ -3404,6 +3635,7 @@
     "name": "Matthew Thomas Weatherman",
     "party": "Republican",
     "phone": "(417) 683-2919",
+    "fax": "(417) 683-0138",
     "email": "douglascountypa@centurylink.net"
    },
    {
@@ -3411,12 +3643,14 @@
     "name": "Chris Degase",
     "party": "Republican",
     "phone": "(417) 683-1020",
+    "fax": "(417) 683-3100",
     "email": "chris@dcsosheriff.com"
    },
    {
     "office": "Coroner",
     "name": "Rick Miller",
     "party": "Republican",
+    "fax": "(417) 543-0208",
     "email": "rickmiller5061@yahoo.com"
    },
    {
@@ -3436,7 +3670,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29069": {
   "county": "Dunklin County",
@@ -3444,6 +3678,7 @@
   "kind": "commission",
   "boardAddress": "Dunklin County Courthouse, PO Box 188, Kennett 63857",
   "boardPhone": "(573) 888-4460",
+  "boardFax": "(573) 888-2832",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -3476,7 +3711,8 @@
     "name": "Rena Ingram",
     "party": "Republican",
     "appointed": true,
-    "phone": "(573) 888-1409"
+    "phone": "(573) 888-1409",
+    "fax": "(573) 888-4711"
    },
    {
     "office": "Collector and Treasurer",
@@ -3489,19 +3725,22 @@
     "name": "Angela Casey",
     "party": "Republican",
     "phone": "(573) 888-3468",
+    "fax": "(573) 888-8956",
     "email": "angdcasey@yahoo.com"
    },
    {
     "office": "Circuit Clerk",
     "name": "Paula Gargus",
     "party": "Republican",
-    "phone": "(573) 888-2456"
+    "phone": "(573) 888-2456",
+    "fax": "(573) 888-0754"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Nicholas D. Jain",
     "party": "Republican",
-    "phone": "(573) 888-6676"
+    "phone": "(573) 888-6676",
+    "fax": "(573) 888-6677"
    },
    {
     "office": "Sheriff",
@@ -3520,12 +3759,13 @@
     "office": "Public Administrator",
     "name": "Matthew W. Jackson",
     "party": "Republican",
-    "phone": "(573) 888-1433"
+    "phone": "(573) 888-1433",
+    "fax": "(573) 888-6781"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29071": {
   "county": "Franklin County",
@@ -3533,6 +3773,7 @@
   "kind": "commission",
   "boardAddress": "Franklin County Administration Bldg., 400 E. Locust, Rm. 206, Union 63084",
   "boardPhone": "(636) 583-6358",
+  "boardFax": "(636) 583-6399",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -3560,6 +3801,7 @@
     "name": "Tim Baker",
     "party": "Republican",
     "phone": "(636) 583-6355",
+    "fax": "(636) 583-7320",
     "email": "tbaker@franklinmo.gov"
    },
    {
@@ -3567,6 +3809,7 @@
     "name": "Dawn Mentz",
     "party": "Republican",
     "phone": "(636) 583-6346",
+    "fax": "(636) 583-6383",
     "email": "dmentz@franklinmo.gov"
    },
    {
@@ -3574,6 +3817,7 @@
     "name": "Angela M. Gibson",
     "party": "Republican",
     "phone": "(636) 583-6350",
+    "fax": "(636) 583-7355",
     "email": "agibson@franklinmo.gov"
    },
    {
@@ -3581,6 +3825,7 @@
     "name": "Doug Trentmann",
     "party": "Republican",
     "phone": "(636) 583-6353",
+    "fax": "(636) 583-6398",
     "email": "collector@franklinmo.gov"
    },
    {
@@ -3595,6 +3840,7 @@
     "name": "Lisa Smart",
     "party": "Republican",
     "phone": "(636) 583-6367",
+    "fax": "(636) 583-7330",
     "email": "recorder@franklinmo.gov"
    },
    {
@@ -3609,6 +3855,7 @@
     "name": "Matthew Becker",
     "party": "Republican",
     "phone": "(636) 583-6370",
+    "fax": "(636) 583-7343",
     "email": "mbecker@franklinmo.gov"
    },
    {
@@ -3616,6 +3863,7 @@
     "name": "Steve Pelton",
     "party": "Republican",
     "phone": "(636) 583-2560",
+    "fax": "(636) 584-6877",
     "email": "smpelton@franklinmo.gov"
    },
    {
@@ -3623,12 +3871,13 @@
     "name": "Mary Jo Straatmann",
     "party": "Democratic",
     "phone": "(636) 583-7377",
+    "fax": "(636) 583-7386",
     "email": "publicadmin@franklinmo.gov"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29073": {
   "county": "Gasconade County",
@@ -3636,6 +3885,7 @@
   "kind": "commission",
   "boardAddress": "Gasconade County Courthouse, 119 E. First St., Ste. 2, Hermann 65041",
   "boardPhone": "(573) 486-5427",
+  "boardFax": "(573) 486-8893",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -3675,7 +3925,8 @@
     "office": "Collector of Revenue",
     "name": "Shawn Schlottach",
     "party": "Republican",
-    "phone": "(573) 486-2711"
+    "phone": "(573) 486-2711",
+    "fax": "(573) 486-4052"
    },
    {
     "office": "Treasurer",
@@ -3689,6 +3940,7 @@
     "name": "Jenny Schneider",
     "party": "Republican",
     "phone": "(573) 486-2632",
+    "fax": "(573) 486-5812",
     "email": "jenny.schneider@courts.mo.gov"
    },
    {
@@ -3696,6 +3948,7 @@
     "name": "Mary E. Weston",
     "party": "Republican",
     "phone": "(573) 486-2173",
+    "fax": "(573) 486-1426",
     "email": "prosecutor@gasconadecountymo.org"
    },
    {
@@ -3716,6 +3969,7 @@
     "name": "Kelly Brehe Thomas",
     "party": "Republican",
     "phone": "(573) 486-2656",
+    "fax": "(573) 486-2346",
     "email": "kellythomasgcpa@gmail.com"
    },
    {
@@ -3727,7 +3981,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29075": {
   "county": "Gentry County",
@@ -3735,6 +3989,7 @@
   "kind": "commission",
   "boardAddress": "Gentry County Courthouse, 200 W. Clay, Albany 64402",
   "boardPhone": "(660) 726-3525",
+  "boardFax": "(660) 726-4478",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -3765,19 +4020,22 @@
     "name": "Penny Woods",
     "party": "Republican",
     "phone": "(660) 726-5289",
+    "fax": "(660) 726-5810",
     "email": "p.woods@gentrycountymo.gov"
    },
    {
     "office": "Collector and Treasurer",
     "name": "Linda Combs",
     "party": "Democratic",
-    "phone": "(660) 726-3319"
+    "phone": "(660) 726-3319",
+    "fax": "(660) 726-5769"
    },
    {
     "office": "Circuit Clerk and Recorder of Deeds",
     "name": "Janet Parsons",
     "party": "Republican",
     "phone": "(660) 726-3618",
+    "fax": "(660) 726-4102",
     "email": "janet.parsons@courts.mo.gov"
    },
    {
@@ -3785,6 +4043,7 @@
     "name": "Jessica J. Jones",
     "party": "Republican",
     "phone": "(660) 726-3844",
+    "fax": "(660) 726-3323",
     "email": "gencopa@windstream.net"
    },
    {
@@ -3792,6 +4051,7 @@
     "name": "Nicholas J. Tompkins",
     "party": "Republican",
     "phone": "(660) 726-3721",
+    "fax": "(660) 726-3665",
     "email": "n.tompkins@gentrycountymo.gov"
    },
    {
@@ -3811,7 +4071,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29077": {
   "county": "Greene County",
@@ -3846,6 +4106,7 @@
     "name": "Shane Schoeller",
     "party": "Republican",
     "phone": "(417) 868-4055",
+    "fax": "(417) 868-4170",
     "email": "sschoeller@greenecountymo.gov"
    },
    {
@@ -3853,6 +4114,7 @@
     "name": "Brent Johnson",
     "party": "Republican",
     "phone": "(417) 868-4101",
+    "fax": "(417) 868-4844",
     "email": "bjohnson@greenecountymo.gov"
    },
    {
@@ -3860,6 +4122,7 @@
     "name": "Cindy S. Stein",
     "party": "Republican",
     "phone": "(417) 868-4120",
+    "fax": "(417) 829-6667",
     "email": "cstein@greenecountymo.gov"
    },
    {
@@ -3867,6 +4130,7 @@
     "name": "Allen Icet",
     "party": "Republican",
     "phone": "(417) 868-4036",
+    "fax": "(417) 868-4854",
     "email": "aicet@greenecountymo.gov"
    },
    {
@@ -3881,6 +4145,7 @@
     "name": "Cheryl Dawson-Spaulding",
     "party": "Republican",
     "phone": "(417) 868-4068",
+    "fax": "(417) 868-4807",
     "email": "cdawson@greenecountymo.gov"
    },
    {
@@ -3902,6 +4167,7 @@
     "name": "Jim Arnott",
     "party": "Republican",
     "phone": "(417) 868-4040",
+    "fax": "(417) 868-4830",
     "email": "jarnott@greenecountymo.gov"
    },
    {
@@ -3909,12 +4175,13 @@
     "name": "Sherri Eagon Martin",
     "party": "Republican",
     "phone": "(417) 868-4022",
+    "fax": "(417) 868-4855",
     "email": "seagon@greenecountymo.gov"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29079": {
   "county": "Grundy County",
@@ -3954,6 +4221,7 @@
     "name": "Nathanial Curtis",
     "party": "Republican",
     "phone": "(660) 359-4040, ext. 2",
+    "fax": "(660) 339-7637",
     "email": "assessor@grundycountymo.com"
    },
    {
@@ -3961,6 +4229,7 @@
     "name": "Michele Geib",
     "party": "Republican",
     "phone": "(660) 359-4040, ext. 3",
+    "fax": "(660) 339-7180",
     "email": "treasurer@grundycountymo.com"
    },
    {
@@ -3968,6 +4237,7 @@
     "name": "Becky Stanturf",
     "party": "Republican",
     "phone": "(660) 359-4040, ext. 1",
+    "fax": "(660) 359-6604",
     "email": "recorder@grundycountymo.com"
    },
    {
@@ -3981,6 +4251,7 @@
     "name": "Rodney W. Herring",
     "party": "Republican",
     "phone": "(660) 359-2828",
+    "fax": "(660) 359-3761",
     "email": "grucoso@grundycountymo.com"
    },
    {
@@ -3999,7 +4270,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29081": {
   "county": "Harrison County",
@@ -4008,6 +4279,7 @@
   "boardAddress": "Harrison County Courthouse, 1505 Main St., PO Box 525, Bethany 64424",
   "boardPhone": "(660) 425-6424",
   "boardEmail": "harrisoncounty@ymail.com",
+  "boardFax": "(660) 425-3772",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -4038,6 +4310,7 @@
     "name": "Christina Chamberlin",
     "party": "Republican",
     "phone": "(660) 425-2313",
+    "fax": "(660) 425-0127",
     "email": "hcassessor@grm.net"
    },
    {
@@ -4045,13 +4318,15 @@
     "name": "Cheryl Coleman",
     "party": "Republican",
     "phone": "(660) 425-6442",
+    "fax": "(660) 425-0125",
     "email": "hctreas@grm.net"
    },
    {
     "office": "Circuit Clerk and Recorder of Deeds",
     "name": "C. Sherece Eivins",
     "party": "Republican",
-    "phone": "(660) 425-6425"
+    "phone": "(660) 425-6425",
+    "fax": "(660) 425-6390"
    },
    {
     "office": "Prosecuting Attorney",
@@ -4059,12 +4334,14 @@
     "party": "Republican",
     "appointed": true,
     "phone": "(660) 425-6423",
+    "fax": "(660) 425-7765",
     "email": "hcpa@grm.net"
    },
    {
     "office": "Sheriff",
     "name": "Trevor Place",
     "phone": "(660) 425-3199",
+    "fax": "(660) 425-7906",
     "email": "harco780@grm.net"
    },
    {
@@ -4082,7 +4359,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29083": {
   "county": "Henry County",
@@ -4090,6 +4367,7 @@
   "kind": "commission",
   "boardAddress": "Henry County Courthouse, 100 W. Franklin, Clinton 64735",
   "boardPhone": "(660) 885-7202",
+  "boardFax": "(660) 890-2963",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -4122,13 +4400,15 @@
     "name": "Scott Largent",
     "party": "Republican",
     "phone": "(660) 885-7214",
+    "fax": "(844) 734-2232",
     "email": "henrycoassessor@gmail.com"
    },
    {
     "office": "Collector and Treasurer",
     "name": "Ann Julian",
     "party": "Republican",
-    "phone": "(660) 885-7207"
+    "phone": "(660) 885-7207",
+    "fax": "(660) 885-7259"
    },
    {
     "office": "Recorder of Deeds",
@@ -4142,19 +4422,22 @@
     "name": "Wendi McGhee",
     "party": "Republican",
     "phone": "(660) 885-7230",
+    "fax": "(660) 885-8247",
     "email": "wmcghee@courts.mo.gov"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "LaChrisha Gray",
     "party": "Republican",
-    "phone": "(660) 885-7221"
+    "phone": "(660) 885-7221",
+    "fax": "(660) 885-2027"
    },
    {
     "office": "Sheriff",
     "name": "Aaron Brown",
     "party": "Republican",
     "phone": "(660) 885-7300",
+    "fax": "(660) 885-3173",
     "email": "abrown@hcsomo.com"
    },
    {
@@ -4166,18 +4449,20 @@
     "office": "Public Administrator",
     "name": "Allen Huff",
     "party": "Republican",
-    "phone": "(660) 885-7245"
+    "phone": "(660) 885-7245",
+    "fax": "(660) 885-7258"
    },
    {
     "office": "Surveyor",
     "name": "Jacob Hann",
     "party": "Republican",
-    "phone": "(660) 885-8311"
+    "phone": "(660) 885-8311",
+    "fax": "(660) 885-8447"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29085": {
   "county": "Hickory County",
@@ -4185,6 +4470,7 @@
   "kind": "commission",
   "boardAddress": "Hickory County Courthouse, 23645 Polk St., PO Box 3, Hermitage 65668",
   "boardPhone": "(417) 745-6450",
+  "boardFax": "(417) 557-8552",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -4215,6 +4501,7 @@
     "name": "Clint D. Baker",
     "party": "Republican",
     "phone": "(417) 745-6346",
+    "fax": "(417) 745-6715",
     "email": "assessor@hickorycountymo.org"
    },
    {
@@ -4240,7 +4527,8 @@
     "office": "Circuit Clerk",
     "name": "Cee Cee Smith",
     "party": "Republican",
-    "phone": "(417) 745-6421"
+    "phone": "(417) 745-6421",
+    "fax": "(417) 745-6670"
    },
    {
     "office": "Prosecuting Attorney",
@@ -4248,6 +4536,7 @@
     "party": "Republican",
     "appointed": true,
     "phone": "(417) 745-6413",
+    "fax": "(417) 745-6732",
     "email": "hickorycopa@hotmail.com"
    },
    {
@@ -4255,6 +4544,7 @@
     "name": "Greg Burke",
     "party": "Republican",
     "phone": "(417) 745-6415",
+    "fax": "(417) 745-6205",
     "email": "hhickory@centurytel.net"
    },
    {
@@ -4262,6 +4552,7 @@
     "name": "Connie Boller",
     "party": "Republican",
     "phone": "(417) 745-6682",
+    "fax": "(417) 745-2327",
     "email": "connie@hctitle.com"
    },
    {
@@ -4269,12 +4560,13 @@
     "name": "Kimberly Phillips",
     "party": "Republican",
     "phone": "(417) 745-6626",
+    "fax": "(417) 745-6160",
     "email": "kphillips@hickorycomo.com"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29087": {
   "county": "Holt County",
@@ -4311,13 +4603,15 @@
     "office": "Assessor",
     "name": "LaDonna Jones",
     "party": "Republican",
-    "phone": "(660) 446-3329"
+    "phone": "(660) 446-3329",
+    "fax": "(660) 446-3092"
    },
    {
     "office": "Collector of Revenue",
     "name": "Cindy Wohlford",
     "party": "Republican",
-    "phone": "(660) 446-3384"
+    "phone": "(660) 446-3384",
+    "fax": "(660) 446-3346"
    },
    {
     "office": "Treasurer",
@@ -4336,13 +4630,15 @@
     "name": "Robert Shepherd",
     "party": "Republican",
     "phone": "(660) 446-3326",
+    "fax": "(660) 446-3588",
     "email": "holtcountypa@ofmlive.net"
    },
    {
     "office": "Sheriff",
     "name": "Tiger Parsons",
     "party": "Republican",
-    "phone": "(660) 822-3001"
+    "phone": "(660) 822-3001",
+    "fax": "(660) 822-3005"
    },
    {
     "office": "Coroner",
@@ -4360,7 +4656,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29089": {
   "county": "Howard County",
@@ -4395,6 +4691,7 @@
     "name": "Shelly R. Howell",
     "party": "Republican",
     "phone": "(660) 248-2284",
+    "fax": "(660) 248-9810",
     "email": "howard@sos.mo.gov"
    },
    {
@@ -4402,6 +4699,7 @@
     "name": "John (Woody) McCutcheon",
     "party": "Democratic",
     "phone": "(660) 248-3400",
+    "fax": "(660) 248-1765",
     "email": "hocoass@yahoo.com"
    },
    {
@@ -4460,7 +4758,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29091": {
   "county": "Howell County",
@@ -4468,6 +4766,7 @@
   "kind": "commission",
   "boardAddress": "35 Court Sq., Rm. 302, West Plains 65775",
   "boardPhone": "(417) 256-3872",
+  "boardFax": "(417) 256-2512",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -4499,13 +4798,15 @@
     "office": "Assessor",
     "name": "Daniel Franks",
     "party": "Republican",
-    "phone": "(417) 256-8284"
+    "phone": "(417) 256-8284",
+    "fax": "(417) 256-8266"
    },
    {
     "office": "Collector of Revenue",
     "name": "Janet Crow",
     "party": "Independent",
-    "phone": "(417) 256-4001"
+    "phone": "(417) 256-4001",
+    "fax": "(417) 257-0589"
    },
    {
     "office": "Treasurer",
@@ -4524,13 +4825,15 @@
     "name": "Cynthia Lee",
     "party": "Republican",
     "appointed": true,
-    "phone": "(417) 256-3741"
+    "phone": "(417) 256-3741",
+    "fax": "(417) 256-4650"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Michael P. Hutchings",
     "party": "Republican",
-    "phone": "(417) 256-2317"
+    "phone": "(417) 256-2317",
+    "fax": "(417) 256-6756"
    },
    {
     "office": "Sheriff",
@@ -4541,25 +4844,28 @@
     "office": "Coroner",
     "name": "James T. (Tim) Cherry",
     "party": "Republican",
-    "phone": "(417) 293-1701"
+    "phone": "(417) 293-1701",
+    "fax": "(417) 256-0498"
    },
    {
     "office": "Public Administrator",
     "name": "John Pruett",
     "party": "Republican",
-    "phone": "(417) 255-0350"
+    "phone": "(417) 255-0350",
+    "fax": "(417) 255-0352"
    },
    {
     "office": "Surveyor",
     "name": "Ray Riggs",
     "party": "Republican",
     "appointed": true,
-    "phone": "(417) 256-8125"
+    "phone": "(417) 256-8125",
+    "fax": "(417) 256-2899"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29093": {
   "county": "Iron County",
@@ -4567,6 +4873,7 @@
   "kind": "commission",
   "boardAddress": "250 S. Main St., PO Box 42, Ironton 63650",
   "boardPhone": "(573) 546-2915",
+  "boardFax": "(573) 546-6499",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -4622,6 +4929,7 @@
     "name": "Connie Reed",
     "party": "Republican",
     "phone": "(573) 546-2811",
+    "fax": "(573) 546-2166",
     "email": "icrecorder@ironcountymo.gov"
    },
    {
@@ -4629,6 +4937,7 @@
     "name": "Sammye Gail White",
     "party": "Republican",
     "phone": "(573) 546-2511",
+    "fax": "(573) 546-6006",
     "email": "sammye.white@courts.mo.gov"
    },
    {
@@ -4636,6 +4945,7 @@
     "name": "Brian Parker",
     "party": "Democratic",
     "phone": "(573) 546-2333",
+    "fax": "(573) 546-7499",
     "email": "ironcomopa@prosecutors.mo.gov"
    },
    {
@@ -4643,6 +4953,7 @@
     "name": "Chuck Helton",
     "party": "Republican",
     "phone": "(573) 546-7051",
+    "fax": "(573) 546-7139",
     "email": "chuck.helton@ironcountymo.gov"
    },
    {
@@ -4662,13 +4973,14 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29095": {
   "county": "Jackson County",
   "body": "Jackson County Legislature",
   "kind": "legislature",
   "boardAddress": "Jackson County Courthouse, 415 E. 12th St., Ste. 201, Kansas City 64106",
+  "boardFax": "(816) 881-3340",
   "seats": [
    {
     "seat": "First District at Large",
@@ -4742,6 +5054,7 @@
     "name": "Diana M. Smith",
     "appointed": true,
     "phone": "(816) 881-3191",
+    "fax": "(816) 881-3719",
     "email": "records@jacksongov.org"
    },
    {
@@ -4749,6 +5062,7 @@
     "name": "Melesa Johnson",
     "party": "Democratic",
     "phone": "(816) 881-3555",
+    "fax": "(816) 881-3821",
     "email": "Melesa.Johnson@jacksongov.org"
    },
    {
@@ -4756,6 +5070,7 @@
     "name": "Darryl Forté",
     "party": "Democratic",
     "phone": "(816) 524-4302",
+    "fax": "(816) 795-1969",
     "email": "dforte@jacksongov.org"
    },
    {
@@ -4763,15 +5078,16 @@
     "name": "John Killian",
     "appointed": true,
     "phone": "(816) 881-3775",
+    "fax": "(816) 881-3783",
     "email": "jkillian@jacksongov.org"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10",
+  "read": "2026-12-30",
   "seatsSource": "Jackson County's own website (jacksongov.org)",
   "seatsSourceUrl": "https://www.jacksongov.org/Government/County-Legislature",
-  "seatsRead": "2026-12-10"
+  "seatsRead": "2026-12-30"
  },
  "29097": {
   "county": "Jasper County",
@@ -4779,6 +5095,7 @@
   "kind": "commission",
   "boardAddress": "Jasper County Courthouse, 302 S. Main St., Rm. 101, Carthage 64836",
   "boardPhone": "(417) 358-0421",
+  "boardFax": "(417) 358-0483",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -4806,6 +5123,7 @@
     "name": "Charlie Davis",
     "party": "Republican",
     "phone": "(417) 358-0416",
+    "fax": "(417) 358-0415",
     "email": "cdavis@jaspercountymo.gov"
    },
    {
@@ -4813,6 +5131,7 @@
     "name": "Lisa Perry",
     "party": "Republican",
     "phone": "(417) 358-0440",
+    "fax": "(417) 237-0036",
     "email": "lperry@jaspercountymo.gov"
    },
    {
@@ -4820,6 +5139,7 @@
     "name": "Sarah D. Hoover",
     "party": "Republican",
     "phone": "(417) 358-0406",
+    "fax": "(417) 237-1097",
     "email": "shoover@jaspercountymo.gov"
    },
    {
@@ -4827,6 +5147,7 @@
     "name": "Steven E. McIntosh",
     "party": "Republican",
     "phone": "(417) 358-0409",
+    "fax": "(417) 358-0495",
     "email": "smcintosh@jaspercountymo.gov"
    },
    {
@@ -4834,6 +5155,7 @@
     "name": "Shannon Karraker",
     "party": "Republican",
     "phone": "(417) 358-0484",
+    "fax": "(417) 359-1105",
     "email": "skarraker@jaspercountymo.gov"
    },
    {
@@ -4841,6 +5163,7 @@
     "name": "Charlotte Pickering",
     "party": "Republican",
     "phone": "(417) 358-0431",
+    "fax": "(417) 359-1200",
     "email": "cpickering@jaspercountymo.gov"
    },
    {
@@ -4849,6 +5172,7 @@
     "party": "Republican",
     "appointed": true,
     "phone": "(417) 358-0441",
+    "fax": "(417) 358-0460",
     "email": "kimberly.clinton@courts.mo.gov"
    },
    {
@@ -4856,6 +5180,7 @@
     "name": "Theresa Kenney",
     "party": "Republican",
     "phone": "(417) 625-4314",
+    "fax": "(417) 625-4315",
     "email": "theresa.kenney@prosecutors.mo.gov"
    },
    {
@@ -4863,6 +5188,7 @@
     "name": "Randee Kaiser",
     "party": "Republican",
     "phone": "(417) 358-8177",
+    "fax": "(417) 359-8620",
     "email": "rkaiser@jaspercountysheriff.org"
    },
    {
@@ -4870,6 +5196,7 @@
     "name": "James Harrison",
     "party": "Republican",
     "phone": "(417) 434-8988",
+    "fax": "(417) 627-5337",
     "email": "coroner@jaspercountymo.gov"
    },
    {
@@ -4877,17 +5204,19 @@
     "name": "Angela Casavecchia",
     "party": "Republican",
     "phone": "(417) 358-4271",
+    "fax": "(417) 358-4349",
     "email": "angiec@jaspercountymo.gov"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29099": {
   "county": "Jefferson County",
   "body": "Jefferson County Council",
   "kind": "council",
+  "boardFax": "(636) 797-5542",
   "seats": [
    {
     "seat": "First District",
@@ -5017,10 +5346,10 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10",
+  "read": "2026-12-30",
   "seatsSource": "Jefferson County's own website (jeffcomo.gov)",
   "seatsSourceUrl": "https://www.jeffcomo.gov/399/County-Council",
-  "seatsRead": "2026-12-10"
+  "seatsRead": "2026-12-30"
  },
  "29101": {
   "county": "Johnson County",
@@ -5028,6 +5357,7 @@
   "kind": "commission",
   "boardAddress": "Johnson County Courthouse, 300 N. Holden, Warrensburg 64093",
   "boardPhone": "(660) 747-2112",
+  "boardFax": "(660) 747-9332",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -5069,6 +5399,7 @@
     "name": "Chad Davis",
     "party": "Republican",
     "phone": "(660) 747-2633",
+    "fax": "(660) 747-9355",
     "email": "cdavis@jocoauditor.com"
    },
    {
@@ -5090,38 +5421,44 @@
     "name": "Stormy Taylor",
     "party": "Republican",
     "phone": "(660) 747-6811",
+    "fax": "(660) 747-0062",
     "email": "staylor@jocorecorder.com"
    },
    {
     "office": "Circuit Clerk",
     "name": "Marcy Anderson",
     "party": "Republican",
-    "phone": "(660) 422-7413"
+    "phone": "(660) 422-7413",
+    "fax": "(660) 422-7417"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Rob Russell",
     "party": "Republican",
-    "phone": "(660) 422-7400"
+    "phone": "(660) 422-7400",
+    "fax": "(660) 422-7404"
    },
    {
     "office": "Sheriff",
     "name": "Scott Munsterman",
     "party": "Republican",
     "phone": "(660) 747-6469",
+    "fax": "(816) 732-6382",
     "email": "info@jocomosheriff.org"
    },
    {
     "office": "Coroner",
     "name": "Clark Holdren",
     "party": "Republican",
-    "phone": "(660) 747-9114"
+    "phone": "(660) 747-9114",
+    "fax": "(660) 429-2245"
    },
    {
     "office": "Public Administrator",
     "name": "Nancy Jo Jennings",
     "party": "Republican",
     "phone": "(660) 747-5327",
+    "fax": "(660) 747-5361",
     "email": "njennings@jocopublicadmin.com"
    },
    {
@@ -5134,7 +5471,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29103": {
   "county": "Knox County",
@@ -5142,6 +5479,7 @@
   "kind": "commission",
   "boardAddress": "Knox County Courthouse, 107 N. Fourth St., Ste. F, Edina 63537",
   "boardPhone": "(660) 397-2688",
+  "boardFax": "(660) 397-2642",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -5176,6 +5514,7 @@
     "name": "Anita James",
     "party": "Republican",
     "phone": "(660) 397-4002",
+    "fax": "(660) 397-2672",
     "email": "assessor@marktwain.net"
    },
    {
@@ -5183,6 +5522,7 @@
     "name": "Linda J. Woods",
     "party": "Republican",
     "phone": "(660) 397-2349",
+    "fax": "(660) 310-1080",
     "email": "knoxcoll@marktwain.net"
    },
    {
@@ -5197,6 +5537,7 @@
     "name": "Audrey Hamlin",
     "party": "Republican",
     "phone": "(660) 397-4005",
+    "fax": "(660) 397-2671",
     "email": "kcrecorder@marktwain.net"
    },
    {
@@ -5204,6 +5545,7 @@
     "name": "Kimberly Hatfield",
     "party": "Republican",
     "phone": "(660) 397-2305",
+    "fax": "(660) 397-3331",
     "email": "kimberly.hatfield@courts.mo.gov"
    },
    {
@@ -5212,6 +5554,7 @@
     "party": "Republican",
     "appointed": true,
     "phone": "(660) 397-2658",
+    "fax": "(660) 397-2666",
     "email": "knox.county.pa@prosecutors.mo.gov"
    },
    {
@@ -5219,6 +5562,7 @@
     "name": "Carl K. Knoche",
     "party": "Republican",
     "phone": "(660) 397-2186",
+    "fax": "(660) 397-3432",
     "email": "cknoche@knoxmosheriff.com"
    },
    {
@@ -5238,7 +5582,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29105": {
   "county": "Laclede County",
@@ -5247,6 +5591,7 @@
   "boardAddress": "Laclede County Government Center, 200 N. Adams Ave., Lebanon 65536",
   "boardPhone": "(417) 532-4897",
   "boardEmail": "commission@lacledecountymissouri.org",
+  "boardFax": "(417) 588-9288",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -5278,6 +5623,7 @@
     "name": "Julie Rayl-Gilstrap",
     "party": "Republican",
     "phone": "(417) 532-7163",
+    "fax": "(417) 533-7417",
     "email": "assessor@lacledecountymissouri.org"
    },
    {
@@ -5285,6 +5631,7 @@
     "name": "Toni Morris",
     "party": "Republican",
     "phone": "(417) 532-4301",
+    "fax": "(417) 533-7420",
     "email": "collector@lacledecountymissouri.org"
    },
    {
@@ -5299,6 +5646,7 @@
     "name": "Jennifer Raef",
     "party": "Republican",
     "phone": "(417) 532-4011",
+    "fax": "(417) 532-3852",
     "email": "recorder@lacledecountymissouri.org"
    },
    {
@@ -5313,6 +5661,7 @@
     "name": "Amy Folsom",
     "party": "Republican",
     "phone": "(417) 532-3149",
+    "fax": "(417) 532-3140",
     "email": "prosecutor@lacledecountymissouri.org"
    },
    {
@@ -5320,6 +5669,7 @@
     "name": "Mathew Frederick",
     "party": "Republican",
     "phone": "(417) 532-2311",
+    "fax": "(417) 532-6719",
     "email": "sheriff265@lacledecountymissouri.org"
    },
    {
@@ -5327,6 +5677,7 @@
     "name": "Steve Murrell",
     "party": "Republican",
     "phone": "(417) 532-9086",
+    "fax": "(417) 520-8795",
     "email": "coroner@lacledecountymissouri.org"
    },
    {
@@ -5334,6 +5685,7 @@
     "name": "Annette Charles",
     "party": "Republican",
     "phone": "(417) 532-2416",
+    "fax": "(417) 532-7886",
     "email": "publicadmin@lacledecountymissouri.org"
    },
    {
@@ -5346,7 +5698,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29107": {
   "county": "Lafayette County",
@@ -5354,6 +5706,7 @@
   "kind": "commission",
   "boardAddress": "Lafayette County Courthouse, 1001 Main St., Rm. 104, Lexington 64067",
   "boardPhone": "(660) 259-4315",
+  "boardFax": "(660) 259-6109",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -5387,6 +5740,7 @@
     "name": "Craig Williams",
     "party": "Republican",
     "phone": "(660) 259-6158",
+    "fax": "(660) 259-4482",
     "email": "c.williams@lafayettecountymo.gov"
    },
    {
@@ -5401,6 +5755,7 @@
     "name": "Lori Fiegenbaum",
     "party": "Democratic",
     "phone": "(660) 259-6171",
+    "fax": "(660) 259-4268",
     "email": "l.fiegenbaum@lafayettecountymo.gov"
    },
    {
@@ -5415,6 +5770,7 @@
     "name": "JoAnn Swartz",
     "party": "Republican",
     "phone": "(660) 259-6178",
+    "fax": "(660) 259-2918",
     "email": "j.swartz@lafayettecountymo.gov"
    },
    {
@@ -5422,6 +5778,7 @@
     "name": "Kim Mason",
     "party": "Republican",
     "phone": "(660) 259-6101",
+    "fax": "(660) 259-6148",
     "email": "kim.mason@courts.mo.gov"
    },
    {
@@ -5429,6 +5786,7 @@
     "name": "Kristen Hilbrenner",
     "party": "Democratic",
     "phone": "(660) 259-6181",
+    "fax": "(660) 259-2884",
     "email": "kellis@lafayettecountymo.net"
    },
    {
@@ -5436,6 +5794,7 @@
     "name": "Aaron Dye",
     "party": "Republican",
     "phone": "(660) 259-7724",
+    "fax": "(660) 259-2545",
     "email": "adye@lcsheriff.com"
    },
    {
@@ -5449,6 +5808,7 @@
     "name": "Linda Niendick",
     "party": "Republican",
     "phone": "(660) 259-4520",
+    "fax": "(660) 259-2159",
     "email": "l.niendick@lafayettecountymo.gov"
    },
    {
@@ -5458,7 +5818,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29109": {
   "county": "Lawrence County",
@@ -5467,6 +5827,7 @@
   "boardAddress": "Lawrence County Courthouse, 1 E. Courthouse Sq., Ste. 101, Mt. Vernon 65712",
   "boardPhone": "(417) 466-3666",
   "boardEmail": "countycommission@lawrencecountymo.gov",
+  "boardFax": "(417) 466-4348",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -5498,6 +5859,7 @@
     "name": "Doug Bowerman",
     "party": "Republican",
     "phone": "(417) 466-2831",
+    "fax": "(417) 466-3931",
     "email": "lcmoassessor@sofnet.com"
    },
    {
@@ -5505,6 +5867,7 @@
     "name": "Kelli McVey",
     "party": "Republican",
     "phone": "(417) 466-2410",
+    "fax": "(417) 466-2065",
     "email": "collector@lawrenecountymo.gov"
    },
    {
@@ -5519,6 +5882,7 @@
     "name": "Denise Massie",
     "party": "Republican",
     "phone": "(417) 466-2670",
+    "fax": "(417) 466-4995",
     "email": "recorder@lawrencecountymo.gov"
    },
    {
@@ -5526,6 +5890,7 @@
     "name": "Pamela Fobair",
     "party": "Republican",
     "phone": "(417) 466-2471",
+    "fax": "(417) 466-7899",
     "email": "pamela.fobair@courts.mo.gov"
    },
    {
@@ -5533,6 +5898,7 @@
     "name": "Darlene Parrigon",
     "party": "Republican",
     "phone": "(417) 466-2846",
+    "fax": "(417) 466-3697",
     "email": "darlene.parrigon@prosecutors.mo.gov"
    },
    {
@@ -5540,6 +5906,7 @@
     "name": "Brad DeLay",
     "party": "Republican",
     "phone": "(417) 466-2131",
+    "fax": "(417) 466-4222",
     "email": "info@lawrencemosheriff.gov"
    },
    {
@@ -5553,6 +5920,7 @@
     "name": "Teresa Pace",
     "party": "Republican",
     "phone": "(417) 466-2273",
+    "fax": "(417) 461-1108",
     "email": "tppublicadmin@lawrencecountymo.gov"
    },
    {
@@ -5565,7 +5933,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29111": {
   "county": "Lewis County",
@@ -5574,6 +5942,7 @@
   "boardAddress": "Lewis County Courthouse, PO Box 67, Monticello 63457",
   "boardPhone": "(573) 767-5476",
   "boardEmail": "lewis@sos.mo.gov",
+  "boardFax": "(573) 767-8245",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -5607,6 +5976,7 @@
     "name": "Tammy Logsdon",
     "party": "Republican",
     "phone": "(573) 767-5209",
+    "fax": "(573) 767-8305",
     "email": "lca@marktwain.net"
    },
    {
@@ -5614,6 +5984,7 @@
     "name": "Lindsey Lay",
     "party": "Republican",
     "phone": "(573) 767-5438",
+    "fax": "(573) 767-5392",
     "email": "lewiscol@marktwain.net"
    },
    {
@@ -5628,6 +5999,7 @@
     "name": "Amy Parrish",
     "party": "Republican",
     "phone": "(573) 767-5440",
+    "fax": "(573) 767-5378",
     "email": "aparrish@marktwain.net"
    },
    {
@@ -5635,6 +6007,7 @@
     "name": "Julie George",
     "party": "Republican",
     "phone": "(573) 767-5352",
+    "fax": "(573) 767-5342",
     "email": "julie.george@courts.mo.gov"
    },
    {
@@ -5642,6 +6015,7 @@
     "name": "Chelsea Fellinger",
     "party": "Republican",
     "phone": "(573) 767-5478",
+    "fax": "(573) 767-5470",
     "email": "lcpa@marktwain.net"
    },
    {
@@ -5649,6 +6023,7 @@
     "name": "David T. Parrish",
     "party": "Democratic",
     "phone": "(573) 767-5287",
+    "fax": "(573) 767-5412",
     "email": "lcso@marktwain.net"
    },
    {
@@ -5661,7 +6036,8 @@
     "office": "Public Administrator",
     "name": "Luke Barton",
     "party": "Republican",
-    "phone": "(573) 288-1111"
+    "phone": "(573) 288-1111",
+    "fax": "(573) 288-1110"
    },
    {
     "office": "Surveyor",
@@ -5673,7 +6049,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29113": {
   "county": "Lincoln County",
@@ -5710,6 +6086,7 @@
     "name": "Kenneth Schulte",
     "party": "Republican",
     "phone": "(636) 528-0311, ext. 7956",
+    "fax": "(636) 528-5528",
     "email": "kschulte@lincolncomo.gov"
    },
    {
@@ -5759,6 +6136,7 @@
     "name": "Mike Wood",
     "party": "Republican",
     "phone": "(636) 528-8571, ext. 4238",
+    "fax": "(636) 528-2152",
     "email": "mwood@lincolncomo.gov"
    },
    {
@@ -5766,6 +6144,7 @@
     "name": "Rick Harrell",
     "party": "Republican",
     "phone": "(636) 528-8546, ext. 3231",
+    "fax": "(636) 528-8564",
     "email": "rharrell@lincolncomo.gov"
    },
    {
@@ -5786,12 +6165,13 @@
     "office": "Surveyor",
     "name": "Dennis Kallash",
     "party": "Republican",
-    "phone": "(636) 528-7110"
+    "phone": "(636) 528-7110",
+    "fax": "(636) 528-8796"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29115": {
   "county": "Linn County",
@@ -5823,6 +6203,7 @@
     "name": "Suzan Stephenson",
     "party": "Republican",
     "phone": "(660) 895-5417",
+    "fax": "(660) 895-5527",
     "email": "linn@sos.mo.gov"
    },
    {
@@ -5876,7 +6257,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29117": {
   "county": "Livingston County",
@@ -5884,6 +6265,7 @@
   "kind": "commission",
   "boardAddress": "Livingston County Courthouse, 700 Webster St., Chillicothe 64601",
   "boardEmail": "countycommission@livingstoncountymo.com",
+  "boardFax": "(660) 646-8010",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -5918,6 +6300,7 @@
     "name": "Steve Ripley",
     "party": "Democratic",
     "phone": "(660) 646-8000, ext. 2",
+    "fax": "(660) 646-8005",
     "email": "assessor@livingstoncountymo.com"
    },
    {
@@ -5925,6 +6308,7 @@
     "name": "Diana Havens",
     "party": "Republican",
     "phone": "(660) 646-8000, ext. 7",
+    "fax": "(660) 646-8015",
     "email": "treasurer@livingstoncountymo.com"
    },
    {
@@ -5932,6 +6316,7 @@
     "name": "Amy Baker",
     "party": "Republican",
     "phone": "(660) 646-8000, ext. 6",
+    "fax": "(660) 646-5402",
     "email": "recorder@livingstoncountymo.com"
    },
    {
@@ -5939,6 +6324,7 @@
     "name": "Jane Gann",
     "party": "Republican",
     "phone": "(660) 646-8000",
+    "fax": "(660) 646-2734",
     "email": "jane.gann@courts.mo.gov"
    },
    {
@@ -5946,6 +6332,7 @@
     "name": "Adam L. Warren",
     "party": "Republican",
     "phone": "(660) 646-8000, ext. 5",
+    "fax": "(660) 646-1819",
     "email": "prosecutor2@livingstoncountymo.com"
    },
    {
@@ -5953,6 +6340,7 @@
     "name": "Dustin Woelfle",
     "party": "Republican",
     "phone": "(660) 646-0515",
+    "fax": "(660) 646-0520",
     "email": "dwoelfle@livcoso.org"
    },
    {
@@ -5967,12 +6355,13 @@
     "name": "Geri Curtis",
     "party": "Republican",
     "phone": "(660) 646-8000, ext. 8",
+    "fax": "(660) 646-8021",
     "email": "publicadministrator@livingstoncountymo.com"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29119": {
   "county": "McDonald County",
@@ -6083,7 +6472,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29121": {
   "county": "Macon County",
@@ -6091,6 +6480,7 @@
   "kind": "commission",
   "boardAddress": "Macon County Courthouse, 101 E. Washington, Ste. B, Macon 63552",
   "boardPhone": "(660) 395-9053",
+  "boardFax": "(660) 385-7203",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -6125,6 +6515,7 @@
     "name": "Jonathan D. Kerns",
     "party": "Republican",
     "phone": "(660) 385-2416",
+    "fax": "(660) 385-3140",
     "email": "assessor@cvalley.net"
    },
    {
@@ -6132,6 +6523,7 @@
     "name": "Rhonda Anno",
     "party": "Republican",
     "phone": "(660) 385-3214",
+    "fax": "(660) 385-4085",
     "email": "collector@cvalley.net"
    },
    {
@@ -6146,6 +6538,7 @@
     "name": "Sherry Muncy",
     "party": "Republican",
     "phone": "(660) 385-2732",
+    "fax": "(660) 395-4022",
     "email": "maconrecorder@cvalley.net"
    },
    {
@@ -6153,6 +6546,7 @@
     "name": "Twila Halley",
     "party": "Republican",
     "phone": "(660) 385-4631",
+    "fax": "(660) 385-4235",
     "email": "twila.halley@courts.mo.gov"
    },
    {
@@ -6160,6 +6554,7 @@
     "name": "Josh Meisner",
     "party": "Democratic",
     "phone": "(660) 385-2175",
+    "fax": "(660) 385-6800",
     "email": "mcpa@cvalley.net"
    },
    {
@@ -6167,6 +6562,7 @@
     "name": "Kevin Shoemaker",
     "party": "Democratic",
     "phone": "(660) 385-2062",
+    "fax": "(660) 385-5308",
     "email": "mcso@cvalley.net"
    },
    {
@@ -6180,6 +6576,7 @@
     "name": "Craig Fuller",
     "party": "Republican",
     "phone": "(660) 385-6173",
+    "fax": "(660) 385-1720",
     "email": "fuller.macon.pa@gmail.com"
    },
    {
@@ -6192,7 +6589,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29123": {
   "county": "Madison County",
@@ -6232,13 +6629,15 @@
     "office": "Assessor",
     "name": "Paula K. Francis",
     "party": "Republican",
-    "phone": "(573) 783-3325"
+    "phone": "(573) 783-3325",
+    "fax": "(573) 783-8482"
    },
    {
     "office": "Collector of Revenue",
     "name": "Sarah Darnell Stephens",
     "party": "Republican",
     "phone": "(573) 783-6544",
+    "fax": "(573) 783-2274",
     "email": "collector@madisoncountymo.us"
    },
    {
@@ -6253,6 +6652,7 @@
     "name": "Saundra K. Ivison",
     "party": "Republican",
     "phone": "(573) 783-3410",
+    "fax": "(573) 783-2715",
     "email": "skivison@yahoo.com"
    },
    {
@@ -6260,13 +6660,15 @@
     "name": "Tenia L. Hermann",
     "party": "Republican",
     "phone": "(573) 783-2102",
+    "fax": "(573) 783-5920",
     "email": "tenia.hermann@courts.mo.gov"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Michael Ligons",
     "party": "Republican",
-    "phone": "(573) 783-7212"
+    "phone": "(573) 783-7212",
+    "fax": "(573) 783-2473"
    },
    {
     "office": "Sheriff",
@@ -6278,7 +6680,8 @@
     "office": "Coroner",
     "name": "Collin L. Follis",
     "party": "Democratic",
-    "phone": "(573) 783-8336"
+    "phone": "(573) 783-8336",
+    "fax": "(573) 783-7729"
    },
    {
     "office": "Public Administrator",
@@ -6293,7 +6696,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29125": {
   "county": "Maries County",
@@ -6302,12 +6705,14 @@
   "boardAddress": "Maries County Courthouse, PO Box 205, Vienna 65582",
   "boardPhone": "(573) 422-3388",
   "boardEmail": "commission@mariescountymo.gov",
+  "boardFax": "(888) 280-1159",
   "seats": [
    {
     "seat": "Presiding Commissioner",
     "countywide": true,
     "name": "Vic Stratman",
-    "party": "Republican"
+    "party": "Republican",
+    "fax": "(888) 280-1129"
    },
    {
     "seat": "Eastern District",
@@ -6332,6 +6737,7 @@
     "name": "Dana Simmons",
     "party": "Democratic",
     "phone": "(573) 422-3540",
+    "fax": "(573) 422-3859",
     "email": "assessor@mariescountymo.gov"
    },
    {
@@ -6339,6 +6745,7 @@
     "name": "Jayne Williams",
     "party": "Democratic",
     "phone": "(573) 422-3343",
+    "fax": "(573) 422-6884",
     "email": "jwilliams@mariescountymo.gov"
    },
    {
@@ -6353,6 +6760,7 @@
     "name": "Mark Buschmann",
     "party": "Democratic",
     "phone": "(573) 422-3338",
+    "fax": "(573) 422-3976",
     "email": "mark.buschmann@courts.mo.gov"
    },
    {
@@ -6360,6 +6768,7 @@
     "name": "Richard Skouby",
     "party": "Republican",
     "phone": "(573) 422-3396",
+    "fax": "(573) 422-3829",
     "email": "prosecutor@mariescountymo.gov"
    },
    {
@@ -6367,6 +6776,7 @@
     "name": "Mark Morgan",
     "party": "Republican",
     "phone": "(573) 422-3381",
+    "fax": "(573) 422-3100",
     "email": "mmorgan@mariescountymo.gov"
    },
    {
@@ -6375,6 +6785,7 @@
     "party": "Democratic",
     "appointed": true,
     "phone": "(573) 422-3331",
+    "fax": "(573) 422-3145",
     "email": "info@bmfuneralhome.com"
    },
    {
@@ -6382,12 +6793,13 @@
     "name": "Amanda Sandbothe",
     "party": "Republican",
     "phone": "(573) 690-4731",
+    "fax": "(573) 422-3269",
     "email": "asandbothe@mariescountymo.gov"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29127": {
   "county": "Marion County",
@@ -6427,6 +6839,7 @@
     "name": "Mark Novak",
     "party": "Republican",
     "phone": "(573) 221-0589",
+    "fax": "(573) 221-4250",
     "email": "mnovak@marioncounty-mo.gov"
    },
    {
@@ -6448,13 +6861,15 @@
     "name": "Harla Friesz",
     "party": "Democratic",
     "phone": "(573) 769-7001",
+    "fax": "(573) 769-6012",
     "email": "hfriesz@marioncounty-mo.gov"
    },
    {
     "office": "Circuit Clerk, Division I",
     "name": "Cheryl L. Damron",
     "party": "Republican",
-    "phone": "(573) 769-2550"
+    "phone": "(573) 769-2550",
+    "fax": "(573) 769-4558"
    },
    {
     "office": "Circuit Clerk, Division II",
@@ -6488,6 +6903,7 @@
     "name": "Wendy W. Howe",
     "party": "Republican",
     "phone": "(573) 221-9149",
+    "fax": "(573) 221-2645",
     "email": "whowe@marioncounty-mo.gov"
    },
    {
@@ -6500,7 +6916,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29129": {
   "county": "Mercer County",
@@ -6508,6 +6924,7 @@
   "kind": "commission",
   "boardAddress": "Mercer County Courthouse, 802 E. Main St., Princeton 64673",
   "boardPhone": "(660) 748-3425",
+  "boardFax": "(660) 748-3445",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -6541,6 +6958,7 @@
     "name": "Dana Widner",
     "party": "Republican",
     "phone": "(660) 748-3511",
+    "fax": "(660) 748-3007",
     "email": "assessor@grm.net"
    },
    {
@@ -6548,6 +6966,7 @@
     "name": "Susan Moore",
     "party": "Republican",
     "phone": "(660) 748-3435",
+    "fax": "(660) 748-3135",
     "email": "mercerco.coll.treas@gmail.com"
    },
    {
@@ -6555,6 +6974,7 @@
     "name": "Tammy Crouse",
     "party": "Republican",
     "phone": "(660) 748-4335",
+    "fax": "(660) 748-4539",
     "email": "tammy.crouse@courts.mo.gov"
    },
    {
@@ -6563,6 +6983,7 @@
     "party": "Republican",
     "appointed": true,
     "phone": "(660) 748-3332",
+    "fax": "(660) 748-3832",
     "email": "pam@pamblevinslaw.com"
    },
    {
@@ -6589,7 +7010,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29131": {
   "county": "Miller County",
@@ -6620,7 +7041,8 @@
     "office": "County Clerk",
     "name": "Clinton Jenkins",
     "party": "Republican",
-    "phone": "(573) 369-1910"
+    "phone": "(573) 369-1910",
+    "fax": "(573) 369-1905"
    },
    {
     "office": "Assessor",
@@ -6683,7 +7105,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29133": {
   "county": "Mississippi County",
@@ -6691,6 +7113,7 @@
   "kind": "commission",
   "boardAddress": "Mississippi County Courthouse, PO Box 369, Charleston 63834",
   "boardPhone": "(573) 683-2959",
+  "boardFax": "(573) 683-6071",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -6724,6 +7147,7 @@
     "name": "Lisa Finley-Norton",
     "party": "Republican",
     "phone": "(573) 683-2431",
+    "fax": "(573) 683-7548",
     "email": "lnorton@misscomo.net"
    },
    {
@@ -6731,6 +7155,7 @@
     "name": "Cyndi Hensley",
     "party": "Republican",
     "phone": "(573) 683-2401",
+    "fax": "(573) 683-6217",
     "email": "chensley@misscomo.net"
    },
    {
@@ -6759,6 +7184,7 @@
     "name": "Claire E. Poley",
     "party": "Republican",
     "phone": "(573) 683-2540",
+    "fax": "(573) 683-6228",
     "email": "cpoley@misscomo.net"
    },
    {
@@ -6766,6 +7192,7 @@
     "name": "Britton Ferrell",
     "party": "Republican",
     "phone": "(573) 683-2111",
+    "fax": "(573) 683-2113",
     "email": "britton.ferrell@misscomo.net"
    },
    {
@@ -6780,6 +7207,7 @@
     "name": "Melissa Davis",
     "party": "Republican",
     "phone": "(573) 683-2472",
+    "fax": "(573) 233-8345",
     "email": "mdavis@misscomo.net"
    },
    {
@@ -6789,7 +7217,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29135": {
   "county": "Moniteau County",
@@ -6797,6 +7225,7 @@
   "kind": "commission",
   "boardAddress": "Moniteau County Courthouse, 200 E. Main St., California 65018",
   "boardPhone": "(573) 796-2213",
+  "boardFax": "(573) 796-3082",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -6837,7 +7266,8 @@
     "office": "Collector of Revenue",
     "name": "Ellen Ash",
     "party": "Republican",
-    "phone": "(573) 796-4521"
+    "phone": "(573) 796-4521",
+    "fax": "(573) 796-3851"
    },
    {
     "office": "Treasurer",
@@ -6855,7 +7285,8 @@
     "office": "Prosecuting Attorney",
     "name": "Derik Kinde",
     "party": "Republican",
-    "phone": "(573) 796-3220"
+    "phone": "(573) 796-3220",
+    "fax": "(573) 796-2793"
    },
    {
     "office": "Sheriff",
@@ -6878,7 +7309,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29137": {
   "county": "Monroe County",
@@ -6917,6 +7348,7 @@
     "name": "Melinda James",
     "party": "Republican",
     "phone": "(877) 433-3061, ext. 415",
+    "fax": "(833) 568-4693",
     "email": "mocoassessor@centurytel.net"
    },
    {
@@ -6924,6 +7356,7 @@
     "name": "Chrissy Graupman",
     "party": "Republican",
     "phone": "(877) 433-3061, ext. 405",
+    "fax": "(833) 568-4691",
     "email": "monroecountycollector@centurytel.net"
    },
    {
@@ -6936,13 +7369,15 @@
     "office": "Recorder of Deeds",
     "name": "Lori Decker",
     "party": "Republican",
-    "phone": "(877) 433-3061, ext. 410"
+    "phone": "(877) 433-3061, ext. 410",
+    "fax": "(833) 568-4692"
    },
    {
     "office": "Circuit Clerk",
     "name": "Heather D. Wheeler",
     "party": "Democratic",
     "phone": "(877) 433-3061, ext. 425",
+    "fax": "(833) 568-4764",
     "email": "heather.wheeler@courts.mo.gov"
    },
    {
@@ -6950,30 +7385,34 @@
     "name": "Nicole Volkert",
     "party": "Republican",
     "appointed": true,
-    "phone": "(877) 433-3061, ext. 430"
+    "phone": "(877) 433-3061, ext. 430",
+    "fax": "(833) 568-4696"
    },
    {
     "office": "Sheriff",
     "name": "Joe Colston",
     "party": "Republican",
-    "phone": "(877) 433-3061, ext. 435"
+    "phone": "(877) 433-3061, ext. 435",
+    "fax": "(833) 568-4697"
    },
    {
     "office": "Coroner",
     "name": "James K. Reinhard",
     "party": "Democratic",
-    "phone": "(660) 327-4168"
+    "phone": "(660) 327-4168",
+    "fax": "(660) 327-4169"
    },
    {
     "office": "Public Administrator",
     "name": "Jessica Chase",
     "party": "Republican",
-    "phone": "(573) 881-8386"
+    "phone": "(573) 881-8386",
+    "fax": "(833) 568-4694"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29139": {
   "county": "Montgomery County",
@@ -6982,6 +7421,7 @@
   "boardAddress": "211 E. Third St., Ste. 205, Montgomery City 63361",
   "boardPhone": "(573) 564-8091",
   "boardEmail": "commission@mcmo.us",
+  "boardFax": "(573) 564-8088",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -7020,6 +7460,7 @@
     "name": "Anita L. Sullivan",
     "party": "Republican",
     "phone": "(573) 564-2389",
+    "fax": "(573) 564-1406",
     "email": "collector@mcmo.us"
    },
    {
@@ -7038,7 +7479,8 @@
     "office": "Circuit Clerk",
     "name": "Robyn Schmidt",
     "party": "Republican",
-    "phone": "(573) 564-3341"
+    "phone": "(573) 564-3341",
+    "fax": "(573) 564-3914"
    },
    {
     "office": "Prosecuting Attorney",
@@ -7051,7 +7493,8 @@
     "office": "Sheriff",
     "name": "Craig S. Allison",
     "party": "Republican",
-    "phone": "(573) 564-8084"
+    "phone": "(573) 564-8084",
+    "fax": "(573) 564-8083"
    },
    {
     "office": "Coroner",
@@ -7064,19 +7507,21 @@
     "office": "Public Administrator",
     "name": "Kaley Reagan",
     "party": "Republican",
-    "phone": "(573) 564-3362"
+    "phone": "(573) 564-3362",
+    "fax": "(573) 564-3141"
    },
    {
     "office": "Surveyor",
     "name": "Larry P. Bade",
     "party": "Republican",
     "phone": "(636) 456-2615",
+    "fax": "(636) 456-7252",
     "email": "lewis_bade@hotmail.com"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29141": {
   "county": "Morgan County",
@@ -7084,6 +7529,7 @@
   "kind": "commission",
   "boardAddress": "Morgan County Courthouse, 100 E. Newton St., Versailles 65084",
   "boardPhone": "(573) 378-4643",
+  "boardFax": "(573) 378-5790",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -7111,6 +7557,7 @@
     "name": "Aimee Worthley",
     "party": "Republican",
     "phone": "(573) 378-5436",
+    "fax": "(573) 378-5991",
     "email": "aworthley@morgancountymo.gov"
    },
    {
@@ -7118,6 +7565,7 @@
     "name": "Colleen Richey",
     "party": "Republican",
     "phone": "(573) 378-5459",
+    "fax": "(573) 378-5453",
     "email": "crichey@morgancountymo.gov"
    },
    {
@@ -7125,6 +7573,7 @@
     "name": "Kathy Francis",
     "party": "Democratic",
     "phone": "(573) 378-5370",
+    "fax": "(573) 378-1987",
     "email": "kfrancis@morgancountymo.gov"
    },
    {
@@ -7139,6 +7588,7 @@
     "name": "Nancy Boles",
     "party": "Republican",
     "phone": "(573) 378-4029",
+    "fax": "(573) 378-6431",
     "email": "nboles@morgancountymo.gov"
    },
    {
@@ -7146,6 +7596,7 @@
     "name": "Monica Cable",
     "party": "Republican",
     "phone": "(573) 378-4413",
+    "fax": "(573) 378-5356",
     "email": "monica.cable@courts.mo.gov"
    },
    {
@@ -7153,6 +7604,7 @@
     "name": "Dustin Dunklee",
     "party": "Democratic",
     "phone": "(573) 378-4694",
+    "fax": "(573) 378-5984",
     "email": "ddunklee@morgancountymo.gov"
    },
    {
@@ -7160,6 +7612,7 @@
     "name": "Norman Dills",
     "party": "Republican",
     "phone": "(573) 378-5481",
+    "fax": "(573) 378-7171",
     "email": "ndills@morgancountymo.gov"
    },
    {
@@ -7167,6 +7620,7 @@
     "name": "Jim Towles",
     "party": "Republican",
     "phone": "(573) 789-2231",
+    "fax": "(573) 378-4644",
     "email": "coroner@morgancountymo.gov"
    },
    {
@@ -7174,12 +7628,13 @@
     "name": "Amanda Huffman",
     "party": "Republican",
     "phone": "(573) 378-4011",
+    "fax": "(573) 378-0601",
     "email": "ahuffman@morgancountymo.gov"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29143": {
   "county": "New Madrid County",
@@ -7215,6 +7670,7 @@
     "name": "Jacob Johnson",
     "party": "Democratic",
     "phone": "(573) 748-5441",
+    "fax": "(573) 748-7219",
     "email": "jacobjohnson@newmadridcounty.net"
    },
    {
@@ -7222,6 +7678,7 @@
     "name": "Dewayne Nowlin",
     "party": "Republican",
     "phone": "(573) 748-2127",
+    "fax": "(573) 748-9271",
     "email": "dewaynenowlin@newmadridcounty.net"
    },
    {
@@ -7256,6 +7713,7 @@
     "name": "William (Bud) Cooper",
     "party": "Republican",
     "phone": "(573) 748-2516",
+    "fax": "(573) 748-2540",
     "email": "wcooper@nmcoso.org"
    },
    {
@@ -7275,7 +7733,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29145": {
   "county": "Newton County",
@@ -7283,6 +7741,7 @@
   "kind": "commission",
   "boardAddress": "Newton County Courthouse, 101 S. Wood St., Ste. 309, Neosho 64850",
   "boardPhone": "(417) 451-8223",
+  "boardFax": "(417) 451-8289",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -7310,6 +7769,7 @@
     "name": "Tami Owens",
     "party": "Republican",
     "phone": "(417) 451-8221",
+    "fax": "(417) 451-7434",
     "email": "newton@sos.mo.gov"
    },
    {
@@ -7317,6 +7777,7 @@
     "name": "Cheryle Perkins",
     "party": "Republican",
     "phone": "(417) 451-8228",
+    "fax": "(417) 451-8259",
     "email": "cperkins@newtoncountymo.gov"
    },
    {
@@ -7332,6 +7793,7 @@
     "party": "Republican",
     "appointed": true,
     "phone": "(417) 451-8217",
+    "fax": "(417) 451-8205",
     "email": "jcrawford@newtoncountymo.gov"
    },
    {
@@ -7339,6 +7801,7 @@
     "name": "Gina Rodriguez",
     "party": "Republican",
     "phone": "(417) 451-8226",
+    "fax": "(417) 451-8219",
     "email": "gina@nctmo.org"
    },
    {
@@ -7346,6 +7809,7 @@
     "name": "Jennifer Childers",
     "party": "Republican",
     "phone": "(417) 451-8224",
+    "fax": "(417) 451-8273",
     "email": "recorder@ncrecorder.org"
    },
    {
@@ -7353,6 +7817,7 @@
     "name": "Patty Krueger",
     "party": "Republican",
     "phone": "(417) 451-8210",
+    "fax": "(417) 451-8298",
     "email": "patty.krueger@courts.mo.gov"
    },
    {
@@ -7360,13 +7825,15 @@
     "name": "William Lynch",
     "party": "Republican",
     "appointed": true,
-    "phone": "(417) 451-8242"
+    "phone": "(417) 451-8242",
+    "fax": "(417) 451-8243"
    },
    {
     "office": "Sheriff",
     "name": "Matt Stewart",
     "party": "Republican",
     "phone": "(417) 451-8300",
+    "fax": "(417) 451-8352",
     "email": "matt.stewart@newtoncountymo.gov"
    },
    {
@@ -7382,6 +7849,7 @@
     "party": "Republican",
     "appointed": true,
     "phone": "(417) 451-8271",
+    "fax": "(417) 451-8371",
     "email": "publicadmin@newtoncountymo.gov"
    },
    {
@@ -7394,7 +7862,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29147": {
   "county": "Nodaway County",
@@ -7403,6 +7871,7 @@
   "boardAddress": "403 N. Market St., Maryville 64468",
   "boardPhone": "(660) 582-5541",
   "boardEmail": "nodawaycom@gmail.com",
+  "boardFax": "(660) 582-5282",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -7435,6 +7904,7 @@
     "name": "Rex Wallace",
     "party": "Democratic",
     "phone": "(660) 582-7633",
+    "fax": "(660) 562-8175",
     "email": "nodassessor@gmail.com"
    },
    {
@@ -7442,6 +7912,7 @@
     "name": "Sally Duff",
     "party": "Republican",
     "phone": "(660) 582-4302",
+    "fax": "(660) 582-4333",
     "email": "nodcollector.treasurer@gmail.com"
    },
    {
@@ -7456,6 +7927,7 @@
     "name": "Elaine Wilson",
     "party": "Republican",
     "phone": "(660) 582-5431",
+    "fax": "(660) 582-2047",
     "email": "elaine.wilson@courts.mo.gov"
    },
    {
@@ -7495,7 +7967,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29149": {
   "county": "Oregon County",
@@ -7533,6 +8005,7 @@
     "name": "Doug Bridges",
     "party": "Republican",
     "phone": "(417) 778-7471",
+    "fax": "(417) 778-7441",
     "email": "assessororco@gmail.com"
    },
    {
@@ -7540,6 +8013,7 @@
     "name": "Ila Smith",
     "party": "Republican",
     "phone": "(417) 778-7495",
+    "fax": "(417) 778-6700",
     "email": "oregoncountycollector@gmail.com"
    },
    {
@@ -7547,6 +8021,7 @@
     "name": "Linda Parrott",
     "party": "Republican",
     "phone": "(417) 778-6303",
+    "fax": "(417) 778-7488",
     "email": "oregoncountytreasurer@gmail.com"
    },
    {
@@ -7554,6 +8029,7 @@
     "name": "Dawn Holman",
     "party": "Democratic",
     "phone": "(417) 778-1827",
+    "fax": "(417) 778-2007",
     "email": "oregoncountyrecorder@aol.com"
    },
    {
@@ -7568,6 +8044,7 @@
     "name": "Justin Kelley",
     "party": "Republican",
     "phone": "(417) 778-7616",
+    "fax": "(417) 778-7615",
     "email": "oregon.county.pa@prosecutors.mo.gov"
    },
    {
@@ -7596,7 +8073,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29151": {
   "county": "Osage County",
@@ -7642,6 +8119,7 @@
     "name": "Denise Nolte",
     "party": "Republican",
     "phone": "(573) 897-2135, ext. 120",
+    "fax": "(573) 897-3706",
     "email": "denise@osagecollector.com"
    },
    {
@@ -7656,6 +8134,7 @@
     "name": "Cindy Hoffman",
     "party": "Democratic",
     "phone": "(573) 897-3095, ext. 145",
+    "fax": "(573) 897-2864",
     "email": "cindyhoffman2009@yahoo.com"
    },
    {
@@ -7670,6 +8149,7 @@
     "name": "Amanda L. Grellner",
     "party": "Republican",
     "phone": "(573) 897-3101",
+    "fax": "(573) 897-9951",
     "email": "amanda.grellner@prosecutors.mo.gov"
    },
    {
@@ -7677,6 +8157,7 @@
     "name": "Michael C. Bonham",
     "party": "Republican",
     "phone": "(573) 897-3927",
+    "fax": "(573) 897-4383",
     "email": "sheriff@osagesheriff.org"
    },
    {
@@ -7703,7 +8184,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29153": {
   "county": "Ozark County",
@@ -7735,6 +8216,7 @@
     "name": "Brian Wise",
     "party": "Republican",
     "phone": "(417) 679-3516",
+    "fax": "(417) 679-3209",
     "email": "ozark@sos.mo.gov"
    },
    {
@@ -7793,7 +8275,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29155": {
   "county": "Pemiscot County",
@@ -7801,6 +8283,7 @@
   "kind": "commission",
   "boardAddress": "Pemiscot County Courthouse, 610 Ward Ave., Ste. 1B, Caruthersville 63830",
   "boardPhone": "(573) 333-4203",
+  "boardFax": "(573) 333-0440",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -7841,6 +8324,7 @@
     "name": "Rhonda Parkinson Price",
     "party": "Republican",
     "phone": "(573) 333-0224",
+    "fax": "(573) 333-0225",
     "email": "pricerhonda.pccc@yahoo.com"
    },
    {
@@ -7862,6 +8346,7 @@
     "name": "Kelly Cagle Maners",
     "party": "Republican",
     "phone": "(573) 333-0182",
+    "fax": "(573) 333-1272",
     "email": "kelly.maners@courts.mo.gov"
    },
    {
@@ -7869,6 +8354,7 @@
     "name": "Steve Horton",
     "party": "Republican",
     "phone": "(573) 333-2738",
+    "fax": "(573) 333-2531",
     "email": "steve@pemcopa.com"
    },
    {
@@ -7895,7 +8381,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29157": {
   "county": "Perry County",
@@ -8004,12 +8490,13 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29159": {
   "county": "Pettis County",
   "body": "Pettis County Commission",
   "kind": "commission",
+  "boardFax": "(660) 829-4953",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -8017,6 +8504,7 @@
     "name": "Bill Taylor",
     "party": "Republican",
     "phone": "(660) 826-5000, ext. 405",
+    "fax": "(660) 826-4953",
     "email": "btaylor@pettiscomo.com"
    },
    {
@@ -8042,6 +8530,7 @@
     "party": "Republican",
     "appointed": true,
     "phone": "(660) 826-5000, ext. 400",
+    "fax": "(660) 829-0717",
     "email": "pagem@pettiscomo.com"
    },
    {
@@ -8049,6 +8538,7 @@
     "name": "Christopher Woolery",
     "party": "Republican",
     "phone": "(660) 826-5000, ext. 412",
+    "fax": "(660) 829-2492",
     "email": "wooleryc@pettiscomo.com"
    },
    {
@@ -8063,6 +8553,7 @@
     "name": "Marsha L. Boeschen",
     "party": "Republican",
     "phone": "(660) 826-5000, ext. 921",
+    "fax": "(660) 826-6254",
     "email": "boeschenm@pettiscomo.com"
    },
    {
@@ -8077,6 +8568,7 @@
     "name": "Barbara Clevenger",
     "party": "Republican",
     "phone": "(660) 826-5000, ext. 922",
+    "fax": "(660) 829-4479",
     "email": "clevengerb@pettiscomo.com"
    },
    {
@@ -8084,6 +8576,7 @@
     "name": "Susan Sadler",
     "party": "Republican",
     "phone": "(660) 826-5000, ext. 926",
+    "fax": "(660) 826-4520",
     "email": "susan.sadler@courts.mo.gov"
    },
    {
@@ -8091,12 +8584,14 @@
     "name": "R. Anthony Farkas",
     "party": "Republican",
     "phone": "(660) 826-5000, ext. 925",
+    "fax": "(660) 827-8633",
     "email": "farjasa@pettiscomo.com"
    },
    {
     "office": "Sheriff",
     "name": "Brad Anders",
     "party": "Republican",
+    "fax": "(660) 826-5254",
     "email": "andersb@pettiscomo.com"
    },
    {
@@ -8110,6 +8605,7 @@
     "name": "Brandy Arnett",
     "party": "Republican",
     "phone": "(660) 826-5000, ext. 923",
+    "fax": "(660) 829-4087",
     "email": "arnettb@pettiscomo.com"
    },
    {
@@ -8119,13 +8615,14 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29161": {
   "county": "Phelps County",
   "body": "Phelps County Commission",
   "kind": "commission",
   "boardAddress": "Phelps County Courthouse, 200 N. Main St., Ste. 105, Rolla 65401",
+  "boardFax": "(573) 458-6119",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -8163,6 +8660,7 @@
     "name": "Timothy Kean",
     "party": "Republican",
     "phone": "(573) 458-6136",
+    "fax": "(573) 458-6149",
     "email": "tim.kean@phelpscounty.org"
    },
    {
@@ -8170,6 +8668,7 @@
     "name": "Faith Ann Barnes",
     "party": "Republican",
     "phone": "(573) 458-6155",
+    "fax": "(573) 458-6159",
     "email": "faith.barnes@phelpscounty.org"
    },
    {
@@ -8177,6 +8676,7 @@
     "name": "Cathy Tipton",
     "party": "Republican",
     "phone": "(573) 458-6130",
+    "fax": "(573) 458-6134",
     "email": "cathy.tipton@phelpscounty.org"
    },
    {
@@ -8184,6 +8684,7 @@
     "name": "Robin Kordes",
     "party": "Republican",
     "phone": "(573) 458-6090",
+    "fax": "(573) 458-6098",
     "email": "robin.kordes@phelpscounty.org"
    },
    {
@@ -8191,6 +8692,7 @@
     "name": "Marlaina Wallace",
     "party": "Republican",
     "phone": "(573) 458-6201",
+    "fax": "(573) 458-6224",
     "email": "marlaina.wallace@courts.mo.gov"
    },
    {
@@ -8199,6 +8701,7 @@
     "party": "Republican",
     "appointed": true,
     "phone": "(573) 458-6170",
+    "fax": "(573) 458-6179",
     "email": "taylor.banholzer@phelpscountypa.org"
    },
    {
@@ -8206,6 +8709,7 @@
     "name": "Mike Kirn",
     "party": "Republican",
     "phone": "(573) 426-3860",
+    "fax": "(573) 426-3857",
     "email": "info.email@phelpscountysheriff.org"
    },
    {
@@ -8213,6 +8717,7 @@
     "name": "Ernie Coverdell",
     "party": "Republican",
     "phone": "(573) 202-4353",
+    "fax": "(573) 435-0133",
     "email": "ecoverdell@phelpscountysheriff.org"
    },
    {
@@ -8220,6 +8725,7 @@
     "name": "Dana Sooter",
     "party": "Republican",
     "phone": "(573) 458-6080",
+    "fax": "(573) 458-6081",
     "email": "dana.sooter@phelpscounty.org"
    },
    {
@@ -8232,7 +8738,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29163": {
   "county": "Pike County",
@@ -8240,6 +8746,7 @@
   "kind": "commission",
   "boardAddress": "Pike County Courthouse, 115 W. Main, Bowling Green 63334",
   "boardPhone": "(573) 324-2412",
+  "boardFax": "(573) 324-5154",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -8272,6 +8779,7 @@
     "office": "Assessor",
     "name": "Tracy Foster",
     "party": "Republican",
+    "fax": "(573) 324-5919",
     "email": "tracyf@pikecounty-mo.gov"
    },
    {
@@ -8279,6 +8787,7 @@
     "name": "Tara Morrison Eskew",
     "party": "Republican",
     "phone": "(573) 324-3281",
+    "fax": "(573) 324-6708",
     "email": "tarae@pikecounty-mo.gov"
    },
    {
@@ -8293,12 +8802,14 @@
     "name": "Kim S. Martin Luebrecht",
     "party": "Republican",
     "phone": "(573) 324-5567",
+    "fax": "(573) 324-5210",
     "email": "kiml@pikecounty-mo.gov"
    },
    {
     "office": "Circuit Clerk",
     "name": "Kathy Turner",
     "party": "Republican",
+    "fax": "(573) 324-6297",
     "email": "kathy.turner@courts.mo.gov"
    },
    {
@@ -8312,6 +8823,7 @@
     "name": "Stephen Korte",
     "party": "Republican",
     "phone": "(573) 324-3202",
+    "fax": "(573) 324-3972",
     "email": "pcskorte@sbcglobal.net"
    },
    {
@@ -8325,7 +8837,8 @@
     "office": "Public Administrator",
     "name": "Lori Fuerst",
     "party": "Republican",
-    "phone": "(573) 470-6540"
+    "phone": "(573) 470-6540",
+    "fax": "(573) 324-5445"
    },
    {
     "office": "Surveyor",
@@ -8335,13 +8848,14 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29165": {
   "county": "Platte County",
   "body": "Platte County Commission",
   "kind": "commission",
   "boardAddress": "Platte County Administration Bldg., 415 Third St., Rm. 210, Platte City 64079",
+  "boardFax": "(816) 858-3329",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -8372,19 +8886,22 @@
     "name": "Jera Pruitt",
     "party": "Republican",
     "phone": "(816) 858-3343",
+    "fax": "(816) 858-3363",
     "email": "jera.pruitt@co.platte.mo.us"
    },
    {
     "office": "Assessor",
     "name": "David Cox",
     "party": "Republican",
-    "phone": "(816) 858-3301"
+    "phone": "(816) 858-3301",
+    "fax": "(816) 858-3314"
    },
    {
     "office": "Auditor",
     "name": "Kevin Robinson",
     "party": "Republican",
     "phone": "(816) 858-3327",
+    "fax": "(816) 858-1929",
     "email": "krobinson@co.platte.mo.us"
    },
    {
@@ -8392,6 +8909,7 @@
     "name": "Sheila Palmer",
     "party": "Republican",
     "phone": "(816) 858-3355",
+    "fax": "(816) 858-3357",
     "email": "spalmer@co.platte.mo.us"
    },
    {
@@ -8399,6 +8917,7 @@
     "name": "Rob Willard",
     "party": "Republican",
     "phone": "(816) 858-3318",
+    "fax": "(816) 858-3393",
     "email": "rob.willard@co.platte.mo.us"
    },
    {
@@ -8406,6 +8925,7 @@
     "name": "Christopher L. Wright",
     "party": "Republican",
     "phone": "(816) 858-1832",
+    "fax": "(816) 858-2379",
     "email": "chris.wright@co.platte.mo.us"
    },
    {
@@ -8413,12 +8933,14 @@
     "name": "Elysia Collins",
     "appointed": true,
     "phone": "(816) 858-3481",
+    "fax": "(816) 858-3392",
     "email": "elysia.collins@courts.mo.gov"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Eric Zahnd",
     "party": "Republican",
+    "fax": "(816) 858-3472",
     "email": "ezahnd@co.platte.mo.us"
    },
    {
@@ -8426,18 +8948,20 @@
     "name": "Erik Holland",
     "party": "Republican",
     "phone": "(816) 858-2424",
+    "fax": "(816) 858-3053",
     "email": "erik.holland@plattesheriff.org"
    },
    {
     "office": "Public Administrator",
     "name": "Shanna Burns",
     "party": "Republican",
+    "fax": "(816) 858-3447",
     "email": "shanna.burns@co.platte.mo.us"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29167": {
   "county": "Polk County",
@@ -8446,6 +8970,7 @@
   "boardAddress": "Polk County Courthouse, 102 E. Broadway, Rm. 12, Bolivar 65613",
   "boardPhone": "(417) 326-2922",
   "boardEmail": "commissioners@polkcountymo.gov",
+  "boardFax": "(417) 326-3525",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -8477,6 +9002,7 @@
     "name": "Rita Lemmon",
     "party": "Republican",
     "phone": "(417) 326-4643",
+    "fax": "(417) 326-3131",
     "email": "assessor@polkcountymo.gov"
    },
    {
@@ -8484,6 +9010,7 @@
     "name": "Rachel Boyce",
     "party": "Republican",
     "phone": "(417) 326-4032",
+    "fax": "(417) 777-8693",
     "email": "collector@polkcountymo.gov"
    },
    {
@@ -8491,6 +9018,7 @@
     "name": "Shirley Allison",
     "party": "Republican",
     "phone": "(417) 326-4913",
+    "fax": "(417) 326-3615",
     "email": "treasurer@polkcountymo.gov"
    },
    {
@@ -8505,6 +9033,7 @@
     "name": "Tiffany Phillips",
     "party": "Republican",
     "phone": "(417) 326-4912",
+    "fax": "(417) 326-4194",
     "email": "tiffany.phillips@courts.mo.gov"
    },
    {
@@ -8512,6 +9041,7 @@
     "name": "Keaton R. Ashlock",
     "party": "Republican",
     "phone": "(417) 326-5756",
+    "fax": "(417) 326-3030",
     "email": "pa@polkcountymo.gov"
    },
    {
@@ -8519,19 +9049,22 @@
     "name": "Danny Morrison",
     "party": "Republican",
     "phone": "(417) 777-9020",
+    "fax": "(417) 777-7684",
     "email": "danny.morrison@polkcountymosheriff.org"
    },
    {
     "office": "Coroner",
     "name": "Zane Gore",
     "party": "Independent",
-    "phone": "(417) 326-0353"
+    "phone": "(417) 326-0353",
+    "fax": "(417) 327-7655"
    },
    {
     "office": "Public Administrator",
     "name": "Scott Pursselley",
     "party": "Republican",
     "phone": "(417) 777-4053",
+    "fax": "(417) 777-5789",
     "email": "publicadmin@polkcountymo.gov"
    },
    {
@@ -8544,7 +9077,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29169": {
   "county": "Pulaski County",
@@ -8553,6 +9086,7 @@
   "boardAddress": "Pulaski County Courthouse, 301 Historic Rte. 66 E., Waynesville 65583",
   "boardPhone": "(573) 774-4701",
   "boardEmail": "pcmoclerk@gmail.com",
+  "boardFax": "(573) 774-5601",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -8605,6 +9139,7 @@
     "name": "Rachelle Beasley",
     "party": "Democratic",
     "phone": "(573) 774-4755",
+    "fax": "(573) 774-6967",
     "email": "rachelle.beasley@courts.mo.gov"
    },
    {
@@ -8612,6 +9147,7 @@
     "name": "Jeffery Thomas",
     "party": "Republican",
     "phone": "(573) 774-4770",
+    "fax": "(573) 774-4779",
     "email": "jeff.thomas@prosecutors.mo.gov"
    },
    {
@@ -8619,13 +9155,15 @@
     "name": "Stacey Ball",
     "party": "Republican",
     "phone": "(573) 774-6196",
+    "fax": "(573) 774-4795",
     "email": "sball@pcsheriff2.com"
    },
    {
     "office": "Coroner",
     "name": "Roger D. Graves II",
     "party": "Republican",
-    "phone": "(573) 774-0305"
+    "phone": "(573) 774-0305",
+    "fax": "(573) 433-2022"
    },
    {
     "office": "Public Administrator",
@@ -8633,6 +9171,7 @@
     "party": "Republican",
     "appointed": true,
     "phone": "(573) 774-4741",
+    "fax": "(573) 774-4743",
     "email": "publicadmin@pulaskicountymo.org"
    },
    {
@@ -8642,7 +9181,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29171": {
   "county": "Putnam County",
@@ -8650,6 +9189,7 @@
   "kind": "commission",
   "boardAddress": "1601 Main St., Rm. 101, Unionville 63565",
   "boardPhone": "(660) 947-2674",
+  "boardFax": "(660) 947-4214",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -8681,19 +9221,22 @@
     "name": "Chrissy Gillis",
     "party": "Democratic",
     "phone": "(660) 947-3900",
+    "fax": "(660) 947-3902",
     "email": "assessor@nemr.net"
    },
    {
     "office": "Collector and Treasurer",
     "name": "Jennifer Heidenwith",
     "party": "Republican",
-    "phone": "(660) 947-2095"
+    "phone": "(660) 947-2095",
+    "fax": "(660) 947-7774"
    },
    {
     "office": "Recorder of Deeds",
     "name": "Dottsie Wood",
     "party": "Republican",
     "phone": "(660) 947-3295",
+    "fax": "(660) 947-7348",
     "email": "dwood@nemr.net"
    },
    {
@@ -8701,6 +9244,7 @@
     "name": "Leslie Ream",
     "party": "Republican",
     "phone": "(660) 947-2071",
+    "fax": "(660) 947-2320",
     "email": "leslie.ream@courts.mo.gov"
    },
    {
@@ -8715,6 +9259,7 @@
     "name": "Jason Knight",
     "party": "Republican",
     "phone": "(660) 947-3200",
+    "fax": "(660) 947-3700",
     "email": "sheriff@nemr.net"
    },
    {
@@ -8726,12 +9271,13 @@
     "office": "Public Administrator",
     "name": "Ami Hartwig",
     "party": "Republican",
-    "phone": "(660) 947-2461"
+    "phone": "(660) 947-2461",
+    "fax": "(660) 947-2462"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29173": {
   "county": "Ralls County",
@@ -8739,12 +9285,14 @@
   "kind": "commission",
   "boardAddress": "Ralls County Courthouse, PO Box 400, New London 63459",
   "boardPhone": "(573) 985-7111",
+  "boardFax": "(573) 985-6100",
   "seats": [
    {
     "seat": "Presiding Commissioner",
     "countywide": true,
     "name": "John Lake",
     "party": "Republican",
+    "fax": "(573) 985-6111",
     "email": "presidingcom@rallscountymo.gov"
    },
    {
@@ -8793,6 +9341,7 @@
     "name": "Gina Jameson",
     "party": "Democratic",
     "phone": "(573) 985-5633",
+    "fax": "(573) 985-3446",
     "email": "gina.jameson@courts.mo.gov"
    },
    {
@@ -8800,6 +9349,7 @@
     "name": "Rodney J. Rodenbaugh",
     "party": "Democratic",
     "phone": "(573) 985-5681",
+    "fax": "(573) 985-5682",
     "email": "rallspa@rallscountymo.gov"
    },
    {
@@ -8807,6 +9357,7 @@
     "name": "Brian Allen",
     "party": "Republican",
     "phone": "(573) 985-5611",
+    "fax": "(573) 985-3100",
     "email": "ballen@rallscountymo.gov"
    },
    {
@@ -8821,12 +9372,13 @@
     "name": "Jennifer Wilson",
     "party": "Republican",
     "phone": "(573) 822-8698",
+    "fax": "(573) 388-1993",
     "email": "publicadmin@rallscountymo.gov"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29175": {
   "county": "Randolph County",
@@ -8834,6 +9386,7 @@
   "kind": "commission",
   "boardAddress": "Randolph County Courthouse, 372 Hwy. JJ, Ste. 2C, Huntsville 65259",
   "boardPhone": "(844) 277-6555, ext. 340",
+  "boardFax": "(844) 402-9963",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -8876,6 +9429,7 @@
     "name": "Michelle Lee",
     "party": "Republican",
     "phone": "(844) 277-6555, ext. 310",
+    "fax": "(844) 342-1454",
     "email": "mlee@randolphcounty-mo.gov"
    },
    {
@@ -8890,6 +9444,7 @@
     "name": "Mark Price",
     "party": "Democratic",
     "phone": "(844) 277-6555, ext. 330",
+    "fax": "(844) 200-3426",
     "email": "mark.price@randolphcounty-mo.gov"
    },
    {
@@ -8897,6 +9452,7 @@
     "name": "Michelle Chapman",
     "party": "Republican",
     "phone": "(844) 277-6555, ext. 400",
+    "fax": "(844) 342-1453",
     "email": "michelle.chapman@courts.mo.gov"
    },
    {
@@ -8904,6 +9460,7 @@
     "name": "Stephanie Luntsford",
     "party": "Republican",
     "phone": "(844) 277-6555, ext. 600",
+    "fax": "(660) 263-9203",
     "email": "stephanie.luntsford@randolphcounty-mo.gov"
    },
    {
@@ -8911,6 +9468,7 @@
     "name": "Aaron K. Wilson",
     "party": "Republican",
     "phone": "(844) 277-6555, ext. 420",
+    "fax": "(844) 320-7054",
     "email": "randcosheriff@randolphcounty-mo.gov"
    },
    {
@@ -8929,7 +9487,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29177": {
   "county": "Ray County",
@@ -8937,6 +9495,7 @@
   "kind": "commission",
   "boardAddress": "Ray County Courthouse, 100 W. Main, Richmond 64085",
   "boardPhone": "(816) 776-4507",
+  "boardFax": "(816) 776-4512",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -8960,13 +9519,15 @@
     "office": "Assessor",
     "name": "Linda Coleman",
     "party": "Democratic",
-    "phone": "(816) 776-4511"
+    "phone": "(816) 776-4511",
+    "fax": "(816) 776-4521"
    },
    {
     "office": "Collector of Revenue",
     "name": "Julie Chowning",
     "party": "Democratic",
-    "phone": "(816) 776-2187"
+    "phone": "(816) 776-2187",
+    "fax": "(816) 776-2740"
    },
    {
     "office": "Treasurer",
@@ -8984,19 +9545,22 @@
     "office": "Circuit Clerk",
     "name": "Michelle Woods",
     "party": "Republican",
-    "phone": "(816) 776-3377"
+    "phone": "(816) 776-3377",
+    "fax": "(816) 776-6016"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Camille Johnston",
     "party": "Republican",
-    "phone": "(816) 776-2882"
+    "phone": "(816) 776-2882",
+    "fax": "(816) 776-6802"
    },
    {
     "office": "Sheriff",
     "name": "Gary Blackwell",
     "party": "Republican",
-    "phone": "(816) 290-5631"
+    "phone": "(816) 290-5631",
+    "fax": "(816) 290-5548"
    },
    {
     "office": "Coroner",
@@ -9008,7 +9572,8 @@
     "office": "Public Administrator",
     "name": "Shannon Morris",
     "party": "Republican",
-    "phone": "(816) 776-3692"
+    "phone": "(816) 776-3692",
+    "fax": "(816) 776-6715"
    },
    {
     "office": "Surveyor",
@@ -9019,7 +9584,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29179": {
   "county": "Reynolds County",
@@ -9028,6 +9593,7 @@
   "boardAddress": "Reynolds County Courthouse, PO Box 10, Centerville 63633",
   "boardPhone": "(573) 648-2494, ext. 114",
   "boardEmail": "reynolds@sos.mo.gov",
+  "boardFax": "(573) 648-2449",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -9058,6 +9624,7 @@
     "name": "Rick Parker",
     "party": "Democratic",
     "phone": "(573) 648-2494, ext. 118",
+    "fax": "(573) 648-2530",
     "email": "081assessor@centurytel.net"
    },
    {
@@ -9089,13 +9656,15 @@
     "name": "Bradley VanZee",
     "party": "Republican",
     "appointed": true,
-    "phone": "(573) 648-2494, ext. 126"
+    "phone": "(573) 648-2494, ext. 126",
+    "fax": "(913) 712-0796"
    },
    {
     "office": "Sheriff",
     "name": "Caleb McCoy",
     "party": "Republican",
     "phone": "(573) 648-2491",
+    "fax": "(573) 648-2296",
     "email": "cmccoy@reynoldscounty-mo.gov"
    },
    {
@@ -9113,7 +9682,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29181": {
   "county": "Ripley County",
@@ -9122,6 +9691,7 @@
   "boardAddress": "Ripley County Courthouse, 100 Courthouse Sq., Ste. 2, Doniphan 63935",
   "boardPhone": "(573) 996-3215",
   "boardEmail": "ripley@sos.mo.gov",
+  "boardFax": "(573) 996-9774",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -9152,6 +9722,7 @@
     "name": "Randi D. Ederer",
     "party": "Republican",
     "phone": "(573) 996-7113",
+    "fax": "(573) 996-5187",
     "email": "ripcoassess@windstream.net"
    },
    {
@@ -9159,6 +9730,7 @@
     "name": "Marcia L. Tackett",
     "party": "Republican",
     "phone": "(573) 996-4707",
+    "fax": "(573) 996-5786",
     "email": "ripcocollector@hotmail.com"
    },
    {
@@ -9166,6 +9738,7 @@
     "name": "Terry L. Slayton",
     "party": "Republican",
     "phone": "(573) 996-3903",
+    "fax": "(573) 996-5004",
     "email": "tlfarms@hotmail.com"
    },
    {
@@ -9173,6 +9746,7 @@
     "name": "Donnie Johnson Jr.",
     "party": "Republican",
     "phone": "(573) 996-7941",
+    "fax": "(573) 996-9706",
     "email": "recorderripleyco@windstream.net"
    },
    {
@@ -9180,6 +9754,7 @@
     "name": "Ruth Austin",
     "party": "Republican",
     "phone": "(573) 996-2818",
+    "fax": "(573) 996-5014",
     "email": "ruth.austin@courts.mo.gov"
    },
    {
@@ -9187,6 +9762,7 @@
     "name": "Matt Michel",
     "party": "Democratic",
     "phone": "(573) 996-2138",
+    "fax": "(573) 996-7762",
     "email": "ripleycopa@windstream.net"
    },
    {
@@ -9194,6 +9770,7 @@
     "name": "Rad Talburt",
     "party": "Republican",
     "phone": "(573) 996-2129",
+    "fax": "(573) 996-4318",
     "email": "rcso@sheriff.ripleycountymo.gov"
    },
    {
@@ -9201,6 +9778,7 @@
     "name": "Mike Jackson",
     "party": "Democratic",
     "phone": "(573) 996-2121",
+    "fax": "(573) 996-2225",
     "email": "mikejackson1969@gmail.com"
    },
    {
@@ -9208,6 +9786,7 @@
     "name": "Donna Barnett",
     "party": "Republican",
     "phone": "(573) 996-5254",
+    "fax": "(573) 996-2297",
     "email": "dbarnettrcpa@gmail.com"
    },
    {
@@ -9219,7 +9798,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29183": {
   "county": "St. Charles County",
@@ -9228,6 +9807,7 @@
   "boardAddress": "Executive Office Bldg., 100 N. Third St., Ste. 124, St. Charles 63301",
   "boardPhone": "(636) 949-7530",
   "boardEmail": "council@sccmo.org",
+  "boardFax": "(636) 949-7532",
   "seats": [
    {
     "seat": "First District",
@@ -9277,6 +9857,7 @@
    "name": "Steve Ehlmann",
    "party": "Republican",
    "phone": "(636) 949-7520",
+   "fax": "(636) 949-7521",
    "email": "executive@sccmo.org"
   },
   "officers": [
@@ -9285,6 +9866,7 @@
     "name": "Travis Welge",
     "party": "Republican",
     "phone": "(636) 949-7425",
+    "fax": "(636) 949-7435",
     "email": "cyassess@sccmo.org"
    },
    {
@@ -9292,6 +9874,7 @@
     "name": "Brent Statler",
     "appointed": true,
     "phone": "(636) 949-7455",
+    "fax": "(636) 949-7534",
     "email": "auditor@sccmo.org"
    },
    {
@@ -9299,6 +9882,7 @@
     "name": "Michelle McBride",
     "party": "Republican",
     "phone": "(636) 949-7470",
+    "fax": "(636) 949-7471",
     "email": "collector@sccmo.org"
    },
    {
@@ -9306,19 +9890,22 @@
     "name": "Mary Dempsey",
     "party": "Republican",
     "phone": "(636) 949-7505",
+    "fax": "(636) 949-7512",
     "email": "recorder@sccmo.org"
    },
    {
     "office": "Circuit Clerk",
     "name": "Cheryl Crowder",
     "party": "Republican",
-    "phone": "(636) 949-3080"
+    "phone": "(636) 949-3080",
+    "fax": "(636) 949-7390"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Joe McCulloch",
     "party": "Republican",
     "phone": "(636) 949-7355",
+    "fax": "(636) 949-7360",
     "email": "pa@sccmo.org"
    },
    {
@@ -9326,6 +9913,7 @@
     "name": "Scott Lewis",
     "party": "Republican",
     "phone": "(636) 949-3010",
+    "fax": "(636) 949-7372",
     "email": "sheriff@sccmo.org"
    },
    {
@@ -9333,15 +9921,16 @@
     "name": "Jacquelyn Miller",
     "appointed": true,
     "phone": "(636) 949-7315",
+    "fax": "(636) 949-7317",
     "email": "publicadmin@sccmo.org"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10",
+  "read": "2026-12-30",
   "seatsSource": "St. Charles County's own website (sccmo.org)",
   "seatsSourceUrl": "https://www.sccmo.org/1352/Council-Members",
-  "seatsRead": "2026-12-10"
+  "seatsRead": "2026-12-30"
  },
  "29185": {
   "county": "St. Clair County",
@@ -9350,6 +9939,7 @@
   "boardAddress": "St. Clair County Courthouse, PO Box 525, Osceola 64776",
   "boardPhone": "(417) 646-8003",
   "boardEmail": "stclair@sos.mo.gov",
+  "boardFax": "(417) 646-8080",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -9379,19 +9969,22 @@
     "name": "George Lysinger",
     "party": "Republican",
     "phone": "(417) 646-2449",
+    "fax": "(417) 646-5523",
     "email": "assessor@stclaircomo.com"
    },
    {
     "office": "Collector of Revenue",
     "name": "Pamela Guffey",
     "party": "Republican",
-    "phone": "(417) 646-2486"
+    "phone": "(417) 646-2486",
+    "fax": "(417) 646-5556"
    },
    {
     "office": "Treasurer",
     "name": "Rhonda Shelby",
     "party": "Republican",
-    "phone": "(417) 646-8068"
+    "phone": "(417) 646-8068",
+    "fax": "(417) 646-8787"
    },
    {
     "office": "Recorder of Deeds",
@@ -9403,19 +9996,22 @@
     "office": "Circuit Clerk",
     "name": "Karen Hubbard",
     "party": "Democratic",
-    "phone": "(417) 646-2226"
+    "phone": "(417) 646-2226",
+    "fax": "(417) 646-2401"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Daniel Dysart",
     "party": "Republican",
-    "phone": "(417) 646-2512"
+    "phone": "(417) 646-2512",
+    "fax": "(417) 646-2836"
    },
    {
     "office": "Sheriff",
     "name": "Lee Hilty",
     "party": "Republican",
     "phone": "(417) 646-2565",
+    "fax": "(417) 646-2852",
     "email": "l.hilty@scsomo.org"
    },
    {
@@ -9433,7 +10029,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29186": {
   "county": "Ste. Genevieve County",
@@ -9441,6 +10037,7 @@
   "kind": "commission",
   "boardAddress": "Ste. Genevieve County Courthouse, 55 S. Third St., Ste. Genevieve 63670",
   "boardPhone": "(573) 883-5589",
+  "boardFax": "(573) 883-7202",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -9502,6 +10099,7 @@
     "name": "Julie Bova",
     "party": "Democratic",
     "phone": "(573) 883-2705",
+    "fax": "(573) 883-9351",
     "email": "julie.bova@courts.mo.gov"
    },
    {
@@ -9509,6 +10107,7 @@
     "name": "Wayne R. Williams",
     "party": "Democratic",
     "phone": "(573) 883-2791",
+    "fax": "(573) 883-9636",
     "email": "wwilliams@stegenpa.com"
    },
    {
@@ -9516,6 +10115,7 @@
     "name": "Gary Stolzer",
     "party": "Republican",
     "phone": "(573) 883-5820",
+    "fax": "(573) 883-5315",
     "email": "gstolzer@sgcso.com"
    },
    {
@@ -9523,6 +10123,7 @@
     "name": "Eric Basler",
     "party": "Democratic",
     "phone": "(573) 883-3558",
+    "fax": "(573) 883-3559",
     "email": "eric@baslerfuneralhome.com"
    },
    {
@@ -9530,6 +10131,7 @@
     "name": "Amanda Kuehn",
     "party": "Republican",
     "phone": "(573) 883-7560",
+    "fax": "(573) 883-3692",
     "email": "akuehn@stegencounty.org"
    },
    {
@@ -9542,7 +10144,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29187": {
   "county": "St. Francois County",
@@ -9550,6 +10152,7 @@
   "kind": "commission",
   "boardAddress": "St. Francois County Courthouse Annex, 1 W. Liberty St., Ste. 301, Farmington 63640",
   "boardPhone": "(573) 756-3623",
+  "boardFax": "(573) 454-2040",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -9577,6 +10180,7 @@
     "name": "Kevin Engler",
     "party": "Republican",
     "phone": "(573) 756-5411",
+    "fax": "(573) 431-6967",
     "email": "coclerk@sfcgov.org"
    },
    {
@@ -9584,6 +10188,7 @@
     "name": "Eric Dugal",
     "party": "Republican",
     "phone": "(573) 756-1878",
+    "fax": "(573) 756-5687",
     "email": "assessor@sfcgov.org"
    },
    {
@@ -9591,6 +10196,7 @@
     "name": "Louie Seiberlich",
     "party": "Republican",
     "phone": "(573) 756-6892, ext. 250",
+    "fax": "(573) 760-9610",
     "email": "auditor@sfcgov.org"
    },
    {
@@ -9598,6 +10204,7 @@
     "name": "Angie Usery",
     "party": "Republican",
     "phone": "(573) 756-2645",
+    "fax": "(573) 760-1292",
     "email": "collector@sfcgov.org"
    },
    {
@@ -9605,6 +10212,7 @@
     "name": "Parks Peterson",
     "party": "Republican",
     "phone": "(573) 756-3349",
+    "fax": "(573) 756-3940",
     "email": "treasurer@sfcgov.org"
    },
    {
@@ -9619,6 +10227,7 @@
     "name": "Kristina Bone",
     "party": "Republican",
     "phone": "(573) 756-4551",
+    "fax": "(573) 756-3733",
     "email": "kristina.bone@courts.mo.gov"
    },
    {
@@ -9626,6 +10235,7 @@
     "name": "Blake Dudley",
     "party": "Republican",
     "phone": "(573) 756-6666, ext. 322",
+    "fax": "(573) 756-5192",
     "email": "prosecutor@sfcgov.org"
    },
    {
@@ -9633,6 +10243,7 @@
     "name": "Jeff Crites",
     "party": "Republican",
     "phone": "(573) 756-3252",
+    "fax": "(573) 756-9622",
     "email": "sheriff@sfcsd.org"
    },
    {
@@ -9640,6 +10251,7 @@
     "name": "Jason J. Coplin",
     "party": "Republican",
     "phone": "(573) 431-4273",
+    "fax": "(573) 431-7553",
     "email": "coroner@sfcgov.org"
    },
    {
@@ -9647,18 +10259,20 @@
     "name": "Vesta Mattingly",
     "party": "Republican",
     "phone": "(573) 756-6435",
+    "fax": "(573) 756-6436",
     "email": "sfcopa@excite.com"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29189": {
   "county": "St. Louis County",
   "body": "St. Louis County Council",
   "kind": "council",
   "boardAddress": "Lawrence K. Roos County Government Center, 41 S. Central Ave., First Fl., Clayton 63105",
+  "boardFax": "(314) 615-7890",
   "seats": [
    {
     "seat": "First District",
@@ -9715,6 +10329,7 @@
    "name": "Sam Page",
    "party": "Democratic",
    "phone": "(314) 615-7016",
+   "fax": "(314) 615-2727",
    "email": "spage@stlouiscountymo.gov"
   },
   "officers": [
@@ -9754,7 +10369,8 @@
     "office": "Prosecuting Attorney",
     "name": "Melissa Price Smith",
     "party": "Democratic",
-    "phone": "(314) 615-2610"
+    "phone": "(314) 615-2610",
+    "fax": "(314) 615-2611"
    },
    {
     "office": "Sheriff",
@@ -9767,12 +10383,13 @@
     "office": "Public Administrator",
     "name": "Thomas Arras",
     "appointed": true,
-    "phone": "(314) 615-2663"
+    "phone": "(314) 615-2663",
+    "fax": "(314) 615-8738"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29195": {
   "county": "Saline County",
@@ -9781,6 +10398,7 @@
   "boardAddress": "Saline County Courthouse, 19 Arrow St., Rm. 101, Marshall 65340",
   "boardPhone": "(660) 886-7777",
   "boardEmail": "commission@salinecountymo.org",
+  "boardFax": "(660) 886-3332",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -9805,6 +10423,7 @@
     "name": "Brittni Allison Burton",
     "party": "Republican",
     "phone": "(660) 886-3331",
+    "fax": "(660) 886-2603",
     "email": "countyclerk@salinecounty.mo.org"
    },
    {
@@ -9812,6 +10431,7 @@
     "name": "Jessica Goodman",
     "party": "Republican",
     "phone": "(660) 886-4380",
+    "fax": "(660) 886-2482",
     "email": "assessor@salinecountymo.org"
    },
    {
@@ -9840,6 +10460,7 @@
     "name": "Jessica Baker",
     "party": "Republican",
     "phone": "(660) 886-2677",
+    "fax": "(660) 831-0649",
     "email": "recorder@salinecountymo.org"
    },
    {
@@ -9847,6 +10468,7 @@
     "name": "Becky Uhlich",
     "party": "Democratic",
     "phone": "(660) 886-2300",
+    "fax": "(660) 831-5360",
     "email": "becky.uhlich@courts.mo.gov"
    },
    {
@@ -9854,6 +10476,7 @@
     "name": "Tim Thompson",
     "party": "Republican",
     "phone": "(660) 886-9608",
+    "fax": "(660) 886-4884",
     "email": "thompson@salinecountymo.org"
    },
    {
@@ -9861,6 +10484,7 @@
     "name": "Cindi Mullins",
     "party": "Democratic",
     "phone": "(660) 886-5511",
+    "fax": "(660) 886-5513",
     "email": "scso@salinecountysheriff.com"
    },
    {
@@ -9874,6 +10498,7 @@
     "name": "Paula Barr",
     "party": "Democratic",
     "phone": "(660) 886-8699",
+    "fax": "(660) 866-4834",
     "email": "publicadministrator@salinecountymo.org"
    },
    {
@@ -9883,7 +10508,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29197": {
   "county": "Schuyler County",
@@ -9891,6 +10516,7 @@
   "kind": "commission",
   "boardAddress": "Schuyler County Courthouse, PO Box 187, Lancaster 63548",
   "boardPhone": "(660) 956-9078",
+  "boardFax": "(660) 956-9098",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -9930,7 +10556,8 @@
    {
     "office": "Treasurer",
     "name": "Karmen Burt",
-    "party": "Democratic"
+    "party": "Democratic",
+    "fax": "(660) 956-0285"
    },
    {
     "office": "Recorder of Deeds",
@@ -9943,7 +10570,8 @@
     "name": "Summer Nelson",
     "party": "Republican",
     "appointed": true,
-    "phone": "(660) 956-9187"
+    "phone": "(660) 956-9187",
+    "fax": "(660) 956-0309"
    },
    {
     "office": "Prosecuting Attorney",
@@ -9955,7 +10583,8 @@
     "office": "Sheriff",
     "name": "Joe Wuebker",
     "party": "Democratic",
-    "phone": "(660) 956-9493"
+    "phone": "(660) 956-9493",
+    "fax": "(660) 956-0351"
    },
    {
     "office": "Coroner",
@@ -9972,7 +10601,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29199": {
   "county": "Scotland County",
@@ -9980,6 +10609,7 @@
   "kind": "commission",
   "boardAddress": "Scotland County Courthouse, 117 S. Market St., Ste. 100, Memphis 63555",
   "boardPhone": "(660) 465-7027",
+  "boardFax": "(660) 465-7785",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -10036,18 +10666,21 @@
     "office": "Circuit Clerk",
     "name": "Julie Monroe",
     "party": "Republican",
-    "phone": "(660) 465-8605"
+    "phone": "(660) 465-8605",
+    "fax": "(660) 465-8673"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Gary (David) Briggs",
     "party": "Republican",
-    "phone": "(660) 465-2010"
+    "phone": "(660) 465-2010",
+    "fax": "(660) 465-2009"
    },
    {
     "office": "Sheriff",
     "name": "Bryan Whitney",
-    "party": "Republican"
+    "party": "Republican",
+    "fax": "(660) 465-7005"
    },
    {
     "office": "Coroner",
@@ -10062,7 +10695,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29201": {
   "county": "Scott County",
@@ -10070,6 +10703,7 @@
   "kind": "commission",
   "boardAddress": "Scott County Courthouse, PO Box 188, Benton 63736",
   "boardPhone": "(573) 545-3549",
+  "boardFax": "(573) 545-3540",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -10103,6 +10737,7 @@
     "name": "Carla Essner",
     "party": "Republican",
     "phone": "(573) 545-3535",
+    "fax": "(573) 545-3536",
     "email": "carlaessner@scottcomo.com"
    },
    {
@@ -10110,6 +10745,7 @@
     "name": "Mark Hensley",
     "party": "Republican",
     "phone": "(573) 545-3548",
+    "fax": "(573) 545-3450",
     "email": "collector@scottcountymo.com"
    },
    {
@@ -10117,6 +10753,7 @@
     "name": "Joe Bill Davis",
     "party": "Republican",
     "phone": "(573) 545-3543",
+    "fax": "(573) 545-7043",
     "email": "scottcotrs@scottcomo.com"
    },
    {
@@ -10124,6 +10761,7 @@
     "name": "Tara L. Mason",
     "party": "Republican",
     "phone": "(573) 545-3551",
+    "fax": "(573) 545-4482",
     "email": "tmason@scottcomo.com"
    },
    {
@@ -10131,6 +10769,7 @@
     "name": "Stacey Naile",
     "party": "Republican",
     "phone": "(573) 545-3596",
+    "fax": "(573) 545-3597",
     "email": "circuitclerk@scottcountymo.com"
    },
    {
@@ -10138,6 +10777,7 @@
     "name": "Donald Cobb",
     "party": "Republican",
     "phone": "(573) 545-3562",
+    "fax": "(573) 545-3563",
     "email": "donald.cobb@scottcopa.com"
    },
    {
@@ -10145,6 +10785,7 @@
     "name": "Derick Wheetley",
     "party": "Republican",
     "phone": "(573) 545-3525",
+    "fax": "(573) 545-3527",
     "email": "dwheetley@scottcomo.com"
    },
    {
@@ -10159,12 +10800,13 @@
     "name": "Karen R. Dirnberger",
     "party": "Republican",
     "phone": "(573) 545-3084",
+    "fax": "(573) 545-3095",
     "email": "scottpublicadmin@scottcomo.com"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29203": {
   "county": "Shannon County",
@@ -10172,6 +10814,7 @@
   "kind": "commission",
   "boardAddress": "Shannon County Courthouse, PO Box 187, Eminence 65466",
   "boardPhone": "(573) 226-3965, ext. 9",
+  "boardFax": "(573) 226-5325",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -10234,6 +10877,7 @@
     "name": "William Camm Seay",
     "party": "Democratic",
     "phone": "(573) 226-3714, ext. 216",
+    "fax": "(573) 226-5552",
     "email": "shannon.county.pa@prosecutors.mo.gov"
    },
    {
@@ -10241,6 +10885,7 @@
     "name": "Steven Hogan",
     "party": "Republican",
     "phone": "(573) 226-3117, ext. 8",
+    "fax": "(573) 226-5561",
     "email": "sheriffhogan@shannoncounty.gov"
    },
    {
@@ -10261,7 +10906,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29205": {
   "county": "Shelby County",
@@ -10269,6 +10914,7 @@
   "kind": "commission",
   "boardAddress": "Shelby County Courthouse, PO Box 186, Shelbyville 63469",
   "boardPhone": "(573) 633-2181",
+  "boardFax": "(573) 633-1004",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -10330,6 +10976,7 @@
     "name": "Tammy Snider",
     "party": "Republican",
     "phone": "(573) 633-2151",
+    "fax": "(573) 633-2142",
     "email": "tammy.snider@courts.mo.gov"
    },
    {
@@ -10337,6 +10984,7 @@
     "name": "Jordan Force",
     "party": "Democratic",
     "phone": "(573) 633-2131",
+    "fax": "(573) 633-2609",
     "email": "shelbypa@marktwain.net"
    },
    {
@@ -10344,6 +10992,7 @@
     "name": "Arron Fredrickson",
     "party": "Republican",
     "phone": "(573) 633-2161",
+    "fax": "(573) 633-2493",
     "email": "schrf@marktwain.net"
    },
    {
@@ -10369,7 +11018,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29207": {
   "county": "Stoddard County",
@@ -10377,6 +11026,7 @@
   "kind": "commission",
   "boardAddress": "401 S. Prairie St., PO Box 110, Bloomfield 63825",
   "boardPhone": "(573) 568-3339",
+  "boardFax": "(573) 568-2194",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -10421,7 +11071,8 @@
     "office": "Recorder of Deeds",
     "name": "Candy Collier",
     "party": "Republican",
-    "phone": "(573) 568-3444"
+    "phone": "(573) 568-3444",
+    "fax": "(573) 568-2545"
    },
    {
     "office": "Circuit Clerk",
@@ -10449,7 +11100,8 @@
     "name": "Lorrie Duckworth",
     "party": "Republican",
     "appointed": true,
-    "phone": "(573) 563-3830"
+    "phone": "(573) 563-3830",
+    "fax": "(573) 568-2374"
    },
    {
     "office": "Surveyor",
@@ -10460,7 +11112,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29209": {
   "county": "Stone County",
@@ -10468,6 +11120,7 @@
   "kind": "commission",
   "boardAddress": "Stone County Courthouse, PO Box 19, Galena 65656",
   "boardPhone": "(417) 357-8141",
+  "boardFax": "(417) 357-3098",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -10495,6 +11148,7 @@
     "name": "Denise Dickens",
     "party": "Republican",
     "phone": "(417) 357-6127",
+    "fax": "(417) 357-8087",
     "email": "denise.dickens@stonecountymo.gov"
    },
    {
@@ -10502,6 +11156,7 @@
     "name": "Matt Daugherty",
     "party": "Republican",
     "phone": "(417) 357-6141",
+    "fax": "(417) 357-6369",
     "email": "matt.daugherty@stonecountymo.gov"
    },
    {
@@ -10509,6 +11164,7 @@
     "name": "Anna Burk",
     "party": "Republican",
     "phone": "(417) 357-6124",
+    "fax": "(417) 357-1404",
     "email": "anna.burk@stonecountymo.gov"
    },
    {
@@ -10516,6 +11172,7 @@
     "name": "Kristi Stephens",
     "party": "Republican",
     "phone": "(417) 357-6131",
+    "fax": "(417) 357-8273",
     "email": "kristi.stephens@stonecountymo.gov"
    },
    {
@@ -10523,6 +11180,7 @@
     "name": "Amy Jo Larson",
     "party": "Republican",
     "phone": "(417) 357-6362",
+    "fax": "(417) 357-8131",
     "email": "amy.larson@stonecountymo.gov"
    },
    {
@@ -10530,18 +11188,21 @@
     "name": "Mechelee Lebow",
     "party": "Republican",
     "phone": "(417) 357-6115",
+    "fax": "(417) 357-6163",
     "email": "mechelee.lebow@courts.mo.gov"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Wesley Weber",
-    "phone": "(417) 357-6137"
+    "phone": "(417) 357-6137",
+    "fax": "(417) 357-6090"
    },
    {
     "office": "Sheriff",
     "name": "Doug Rader",
     "party": "Republican",
     "phone": "(417) 357-6117",
+    "fax": "(417) 357-6079",
     "email": "doug.rader@stonecountymo.gov"
    },
    {
@@ -10549,6 +11210,7 @@
     "name": "John Cunnyngham",
     "party": "Republican",
     "phone": "(417) 357-3024",
+    "fax": "(417) 357-0116",
     "email": "coroner.stonecounty@gmail.com"
    },
    {
@@ -10556,6 +11218,7 @@
     "name": "Glenda (Wendy) Metcalf",
     "party": "Republican",
     "phone": "(417) 357-8404",
+    "fax": "(417) 357-1447",
     "email": "stonecopa@yahoo.com"
    },
    {
@@ -10565,7 +11228,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29211": {
   "county": "Sullivan County",
@@ -10597,13 +11260,15 @@
     "name": "Rachael Hall",
     "party": "Republican",
     "phone": "(660) 265-3786",
+    "fax": "(660) 265-3724",
     "email": "countyclerk@nemr.net"
    },
    {
     "office": "Assessor",
     "name": "Carly Arnold",
     "party": "Democratic",
-    "phone": "(660) 265-4474"
+    "phone": "(660) 265-4474",
+    "fax": "(660) 265-4037"
    },
    {
     "office": "Collector and Treasurer",
@@ -10651,7 +11316,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29213": {
   "county": "Taney County",
@@ -10659,6 +11324,7 @@
   "kind": "commission",
   "boardAddress": "Taney County Courthouse, 132 David St., PO Box 1086, Forsyth 65653",
   "boardPhone": "(417) 546-7204",
+  "boardFax": "(417) 546-3931",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -10686,6 +11352,7 @@
     "name": "Stephanie Spencer",
     "party": "Republican",
     "phone": "(417) 546-7249",
+    "fax": "(417) 546-2519",
     "email": "stephanie.spencer@taneycountymo.gov"
    },
    {
@@ -10693,6 +11360,7 @@
     "name": "Susan C. Chapman",
     "party": "Republican",
     "phone": "(417) 546-7240",
+    "fax": "(417) 546-6840",
     "email": "susan.chapman@taneycountymo.gov"
    },
    {
@@ -10707,6 +11375,7 @@
     "name": "Ramona Cope",
     "party": "Republican",
     "phone": "(417) 546-7216",
+    "fax": "(417) 546-3525",
     "email": "mona.cope@taneycountymo.gov"
    },
    {
@@ -10714,6 +11383,7 @@
     "name": "Melanie Smith",
     "party": "Republican",
     "phone": "(417) 546-7207",
+    "fax": "(417) 546-6213",
     "email": "melanie.smith@taneycountymo.gov"
    },
    {
@@ -10721,6 +11391,7 @@
     "name": "Jody Stahl",
     "party": "Republican",
     "phone": "(417) 546-7234",
+    "fax": "(417) 546-9021",
     "email": "jody.stahl@taneycountymo.gov"
    },
    {
@@ -10728,6 +11399,7 @@
     "name": "Amy Strahan",
     "party": "Republican",
     "phone": "(417) 546-7230",
+    "fax": "(417) 546-7292",
     "email": "amy.strahan@courts.mo.gov"
    },
    {
@@ -10735,6 +11407,7 @@
     "name": "Brad Hughes",
     "party": "Republican",
     "phone": "(417) 546-7260",
+    "fax": "(417) 546-2376",
     "email": "brad.hughes@taneycountymo.gov"
    },
    {
@@ -10742,6 +11415,7 @@
     "name": "Brad Daniels",
     "party": "Republican",
     "phone": "(417) 546-7250",
+    "fax": "(417) 546-3348",
     "email": "brad.daniels@taneycountymo.gov"
    },
    {
@@ -10749,6 +11423,7 @@
     "name": "Tony Mullen",
     "party": "Republican",
     "phone": "(417) 239-4387",
+    "fax": "(417) 546-2084",
     "email": "coroner@taneycountymo.gov"
    },
    {
@@ -10756,12 +11431,13 @@
     "name": "Joanna Jasper",
     "party": "Republican",
     "phone": "(417) 546-7208",
+    "fax": "(417) 546-3170",
     "email": "joanna.jasper@taneycountymo.gov"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29215": {
   "county": "Texas County",
@@ -10770,6 +11446,7 @@
   "boardAddress": "Texas County Administrative Center, 210 N. Grand, Ste. 301, Houston 65483",
   "boardPhone": "(417) 967-3222",
   "boardEmail": "commission@texascountymissouri.gov",
+  "boardFax": "(417) 967-8040",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -10794,6 +11471,7 @@
     "name": "Peggy Seyler",
     "party": "Republican",
     "phone": "(417) 967-2112",
+    "fax": "(417) 967-3837",
     "email": "clerk@texascountymissouri.gov"
    },
    {
@@ -10801,6 +11479,7 @@
     "name": "Debbie James",
     "party": "Republican",
     "phone": "(417) 967-4709",
+    "fax": "(417) 967-2091",
     "email": "assessor@texascountymissouri.gov"
    },
    {
@@ -10808,6 +11487,7 @@
     "name": "Tammy Cantrell",
     "party": "Democratic",
     "phone": "(417) 967-2580",
+    "fax": "(417) 967-1439",
     "email": "collector@texascountymissouri.gov"
    },
    {
@@ -10815,6 +11495,7 @@
     "name": "Lindsay Koch",
     "party": "Republican",
     "phone": "(417) 967-8438",
+    "fax": "(417) 967-8760",
     "email": "recorder@texascountymissouri.gov"
    },
    {
@@ -10822,6 +11503,7 @@
     "name": "Erin Smith",
     "party": "Republican",
     "phone": "(417) 967-3742",
+    "fax": "(417) 967-4220",
     "email": "erin.smith@courts.mo.gov"
    },
    {
@@ -10829,12 +11511,14 @@
     "name": "Parke J. Stevens Jr.",
     "party": "Republican",
     "phone": "(417) 967-2029",
+    "fax": "(417) 967-4874",
     "email": "prosecutor@texascountymissouri.gov"
    },
    {
     "office": "Sheriff",
     "name": "Scott Lindsey",
     "party": "Republican",
+    "fax": "(417) 967-5575",
     "email": "sheriff@texascountymissouri.gov"
    },
    {
@@ -10860,7 +11544,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29217": {
   "county": "Vernon County",
@@ -10869,6 +11553,7 @@
   "boardAddress": "Vernon County Courthouse, 100 W. Cherry, Ste. 7, Nevada 64772",
   "boardPhone": "(417) 448-2500",
   "boardEmail": "commission@vernoncountymo.org",
+  "boardFax": "(417) 667-6035",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -10899,6 +11584,7 @@
     "name": "Lena Kleeman",
     "party": "Democratic",
     "phone": "(417) 448-2530",
+    "fax": "(417) 667-8360",
     "email": "assessor@vernoncountymo.org"
    },
    {
@@ -10913,6 +11599,7 @@
     "name": "Shelly Baldwin",
     "party": "Republican",
     "phone": "(417) 448-2520",
+    "fax": "(417) 448-2524",
     "email": "recorder@vernoncountymo.org"
    },
    {
@@ -10927,6 +11614,7 @@
     "name": "Brandi McInroy",
     "party": "Republican",
     "phone": "(417) 667-4862",
+    "fax": "(417) 448-2529",
     "email": "prosecutor@vernoncountymo.org"
    },
    {
@@ -10934,6 +11622,7 @@
     "name": "Mike Buehler",
     "party": "Republican",
     "phone": "(417) 667-6042",
+    "fax": "(417) 448-2580",
     "email": "sheriff@vernoncountymo.org"
    },
    {
@@ -10941,6 +11630,7 @@
     "name": "David L. Ferry",
     "party": "Democratic",
     "phone": "(417) 667-3322",
+    "fax": "(417) 667-4944",
     "email": "davfer@neighborlink.us"
    },
    {
@@ -10948,6 +11638,7 @@
     "name": "Kelsey Westerhold",
     "party": "Republican",
     "phone": "(417) 448-2570",
+    "fax": "(417) 448-8952",
     "email": "pubadmin@vernoncountymo.org"
    },
    {
@@ -10957,7 +11648,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29219": {
   "county": "Warren County",
@@ -10965,6 +11656,7 @@
   "kind": "commission",
   "boardAddress": "101 Mockingbird Ln., Ste. 300, Warrenton 63383",
   "boardPhone": "(636) 456-3045",
+  "boardFax": "(636) 456-1801",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -10999,6 +11691,7 @@
     "name": "Katie Smith",
     "party": "Republican",
     "phone": "(636) 456-8885",
+    "fax": "(636) 456-9024",
     "email": "katie@warrencoassessor.com"
    },
    {
@@ -11006,6 +11699,7 @@
     "name": "Julie Schaumberg",
     "party": "Republican",
     "phone": "(636) 456-3330",
+    "fax": "(636) 456-5052",
     "email": "jschaumberg@warrencountymo.org"
    },
    {
@@ -11020,6 +11714,7 @@
     "name": "Christy Bonstell",
     "party": "Republican",
     "phone": "(636) 456-9800",
+    "fax": "(636) 456-1724",
     "email": "cbonstell@warrencountymo.org"
    },
    {
@@ -11027,6 +11722,7 @@
     "name": "Tim Beard",
     "party": "Republican",
     "phone": "(636) 456-3363",
+    "fax": "(636) 456-2422",
     "email": "tim.beard@courts.mo.gov"
    },
    {
@@ -11034,6 +11730,7 @@
     "name": "Hannah Dunakey",
     "party": "Republican",
     "phone": "(636) 456-7024",
+    "fax": "(636) 456-5285",
     "email": "hannah.dunakey@prosecutors.mo.org"
    },
    {
@@ -11041,6 +11738,7 @@
     "name": "Kevin Harrison",
     "party": "Republican",
     "phone": "(636) 456-4332",
+    "fax": "(636) 456-1811",
     "email": "kharrison@warrencountymo.org"
    },
    {
@@ -11048,6 +11746,7 @@
     "name": "Jason Sides",
     "party": "Republican",
     "phone": "(636) 544-3608",
+    "fax": "(636) 456-2030",
     "email": "coroner@warrencountymo.org"
    },
    {
@@ -11055,6 +11754,7 @@
     "name": "Vickie Vohsen",
     "party": "Republican",
     "phone": "(636) 456-8842",
+    "fax": "(636) 456-1184",
     "email": "vvohsen@warrencountymo.org"
    },
    {
@@ -11066,7 +11766,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29221": {
   "county": "Washington County",
@@ -11074,6 +11774,7 @@
   "kind": "commission",
   "boardAddress": "Washington County Courthouse, 102 N. Missouri St., Potosi 63664",
   "boardPhone": "(573) 438-6111, ext. 7735",
+  "boardFax": "(573) 438-4038",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -11107,6 +11808,7 @@
     "name": "Heather Eckhoff",
     "party": "Republican",
     "phone": "(573) 438-6111, ext. 7501",
+    "fax": "(573) 436-7691",
     "email": "heckhoff@washcomo.us"
    },
    {
@@ -11114,6 +11816,7 @@
     "name": "Kris Richards",
     "party": "Republican",
     "phone": "(573) 438-6111, ext. 7701",
+    "fax": "(573) 438-2009",
     "email": "krichards@washcomo.us"
    },
    {
@@ -11155,6 +11858,7 @@
     "name": "Steve Hatfield",
     "party": "Republican",
     "phone": "(314) 650-5844",
+    "fax": "(844) 408-6327",
     "email": "shatfield@washcomo.us"
    },
    {
@@ -11162,6 +11866,7 @@
     "name": "Judy Gillam",
     "party": "Republican",
     "phone": "(573) 438-8222",
+    "fax": "(573) 438-0297",
     "email": "jgillam@washcomo.us"
    },
    {
@@ -11173,7 +11878,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29223": {
   "county": "Wayne County",
@@ -11181,6 +11886,7 @@
   "kind": "commission",
   "boardAddress": "Wayne County Courthouse, PO Box 48, Greenville 63944",
   "boardPhone": "(573) 224-5600, ext. 4",
+  "boardFax": "(573) 224-5609",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -11211,13 +11917,15 @@
     "name": "Beverly D. Finch",
     "party": "Republican",
     "appointed": true,
-    "phone": "(573) 224-5600, ext. 5"
+    "phone": "(573) 224-5600, ext. 5",
+    "fax": "(573) 224-3446"
    },
    {
     "office": "Collector of Revenue",
     "name": "Tammy Morgan",
     "party": "Republican",
-    "phone": "(573) 224-5600, ext. 6"
+    "phone": "(573) 224-5600, ext. 6",
+    "fax": "(573) 224-5693"
    },
    {
     "office": "Treasurer",
@@ -11262,7 +11970,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29225": {
   "county": "Webster County",
@@ -11271,6 +11979,7 @@
   "boardAddress": "101 S. Crittenden St., Rm. 11, Marshfield 65706",
   "boardPhone": "(417) 859-4250",
   "boardEmail": "commission@webstercountymo.gov",
+  "boardFax": "(417) 468-5307",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -11301,6 +12010,7 @@
     "name": "Austin Graybill",
     "party": "Republican",
     "phone": "(417) 859-2169",
+    "fax": "(417) 859-0373",
     "email": "assessor@webstercountymo.gov"
    },
    {
@@ -11308,6 +12018,7 @@
     "name": "Kevin Farr",
     "party": "Republican",
     "phone": "(417) 859-2683",
+    "fax": "(417) 859-0094",
     "email": "collector@webstercountymo.gov"
    },
    {
@@ -11329,6 +12040,7 @@
     "name": "Stephanie Vestal",
     "party": "Republican",
     "phone": "(417) 859-2041",
+    "fax": "(417) 468-6265",
     "email": "stephanie.vestal@courts.mo.gov"
    },
    {
@@ -11336,6 +12048,7 @@
     "name": "Benjamin J. Berkstresser",
     "party": "Republican",
     "phone": "(417) 859-0214",
+    "fax": "(417) 859-3186",
     "email": "prosecutor@webstercountymo.gov"
    },
    {
@@ -11343,6 +12056,7 @@
     "name": "Roye Cole",
     "party": "Republican",
     "phone": "(417) 859-2247",
+    "fax": "(417) 943-4120",
     "email": "sheriff@webstercountymo.gov"
    },
    {
@@ -11350,6 +12064,7 @@
     "name": "Michael Taylor",
     "party": "Republican",
     "phone": "(417) 943-4118",
+    "fax": "(417) 859-4270",
     "email": "mtaylor@webstercountymo.gov"
    },
    {
@@ -11357,6 +12072,7 @@
     "name": "Danielle Boggs",
     "party": "Republican",
     "phone": "(417) 468-2135",
+    "fax": "(417) 468-2651",
     "email": "publicadministrator@webstercountymo.gov"
    },
    {
@@ -11369,13 +12085,14 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29227": {
   "county": "Worth County",
   "body": "Worth County Commission",
   "kind": "commission",
   "boardAddress": "Worth County Courthouse, PO Box 450, Grant City 64456",
+  "boardFax": "(660) 564-2432",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -11443,6 +12160,7 @@
     "name": "Jana Findley",
     "party": "Democratic",
     "phone": "(660) 564-2210",
+    "fax": "(660) 564-3394",
     "email": "jana.findley@courts.mo.gov"
    },
    {
@@ -11450,6 +12168,7 @@
     "name": "Janet Wake Larison",
     "party": "Republican",
     "phone": "(660) 564-3535",
+    "fax": "(660) 564-2272",
     "email": "worthpa@grantcity.net"
    },
    {
@@ -11457,6 +12176,7 @@
     "name": "Scott Sherer",
     "party": "Democratic",
     "phone": "(660) 564-2222",
+    "fax": "(660) 564-2225",
     "email": "worthcountysheriff@gmail.com"
    },
    {
@@ -11476,7 +12196,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29229": {
   "county": "Wright County",
@@ -11484,6 +12204,7 @@
   "kind": "commission",
   "boardAddress": "Wright County Courthouse, PO Box 98, Hartville 65667",
   "boardPhone": "(417) 741-6113",
+  "boardFax": "(417) 741-6142",
   "seats": [
    {
     "seat": "Presiding Commissioner",
@@ -11515,6 +12236,7 @@
     "name": "Rachel Willhite",
     "party": "Republican",
     "phone": "(417) 741-6400",
+    "fax": "(417) 741-3020",
     "email": "wcassessor@wrightcountymo.gov"
    },
    {
@@ -11522,6 +12244,7 @@
     "name": "Shelly Chadwell",
     "party": "Republican",
     "phone": "(417) 741-7225",
+    "fax": "(417) 741-7919",
     "email": "collector@wrightcollector.com"
    },
    {
@@ -11543,12 +12266,14 @@
     "name": "Lori Jones",
     "party": "Republican",
     "phone": "(417) 741-7121",
+    "fax": "(417) 741-7504",
     "email": "ljones@courts.mo.gov"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "John Tyrrell",
     "phone": "(417) 741-6166",
+    "fax": "(417) 741-7376",
     "email": "prosecutor@wrightcountymo.gov"
    },
    {
@@ -11556,6 +12281,7 @@
     "name": "Alfred (Sonny) Byerley",
     "party": "Republican",
     "phone": "(417) 741-7576",
+    "fax": "(417) 741-6780",
     "email": "sheriff@wrightcountymo.gov"
    },
    {
@@ -11563,6 +12289,7 @@
     "name": "Ben Hurtt",
     "party": "Republican",
     "phone": "(417) 926-4111",
+    "fax": "(417) 926-5727",
     "email": "benhurtt@craighurtt.com"
    },
    {
@@ -11575,7 +12302,7 @@
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  },
  "29510": {
   "county": "St. Louis city",
@@ -11589,6 +12316,7 @@
     "name": "Megan E. Green",
     "party": "Democratic",
     "phone": "(314) 622-4114",
+    "fax": "(314) 622-4273",
     "email": "boa-president@stlouis-mo.gov"
    }
   ],
@@ -11606,6 +12334,7 @@
     "party": "Democratic",
     "appointed": true,
     "phone": "(314) 622-4050",
+    "fax": "(314) 622-3619",
     "email": "dauphinm@stlouis-mo.gov"
    },
    {
@@ -11613,6 +12342,7 @@
     "name": "Gregory F.X. Daly",
     "party": "Democratic",
     "phone": "(314) 622-4111",
+    "fax": "(314) 622-4413",
     "email": "collectorinfo@stlouis-mo.gov"
    },
    {
@@ -11626,12 +12356,14 @@
     "name": "Donna M.C. Baringer",
     "party": "Democratic",
     "phone": "(314) 622-4389",
+    "fax": "(314) 622-4026",
     "email": "comptroller-office@stlouis-mo.gov"
    },
    {
     "office": "License Collector",
     "name": "Mavis T. Thompson",
     "phone": "(314) 622-4528",
+    "fax": "(314) 622-3275",
     "email": "lco@stlouis-mo.gov"
    },
    {
@@ -11660,18 +12392,20 @@
     "office": "Sheriff",
     "name": "Alfred Montgomery",
     "party": "Democratic",
-    "phone": "(314) 622-4851"
+    "phone": "(314) 622-4851",
+    "fax": "(314) 622-3414"
    },
    {
     "office": "Public Administrator",
     "name": "Sean Rapp",
     "appointed": true,
     "phone": "(314) 622-4394",
+    "fax": "(314) 621-7189",
     "email": "rapps@stlouis-mo.gov"
    }
   ],
   "source": "the Missouri Secretary of State's 2025–2026 Missouri Roster",
   "sourceUrl": "https://www.sos.mo.gov/CMSImages/Publications/MORoster/2025-2026_MO_Roster.pdf",
-  "read": "2026-12-10"
+  "read": "2026-12-30"
  }
 }

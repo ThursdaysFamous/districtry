@@ -549,7 +549,7 @@
    "address": "PO Box 6423",
    "county": "Jefferson",
    "email": "smcneil@crossgateky.org",
-   "govType": "Mayor/Council",
+   "govType": "Commission",
    "mailCity": "Louisville",
    "name": "Crossgate",
    "officials": [
@@ -558,14 +558,14 @@
      "first": "Chris",
      "last": "Baker",
      "phone": "(502) 338-8250",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "jgerrish@crossgateky.org",
      "first": "Jamie",
      "last": "Gerrish",
      "phone": "(502) 439-5936",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "ckrish@crossgateky.org",
@@ -593,14 +593,14 @@
      "first": "Will",
      "last": "Steiden",
      "phone": "(502) 432-8701",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "bthatcher@crossgateky.org",
      "first": "Brian",
      "last": "Thatcher",
      "phone": "(502) 794-2533",
-     "title": "City Council"
+     "title": "City Commission"
     }
    ],
    "phone": "(502) 387-9356",
@@ -7172,7 +7172,7 @@
    "address": "57 Harlan Street",
    "county": "Owen",
    "email": "samson1.vg@gmail.com",
-   "govType": "Mayor/Council",
+   "govType": "Commission",
    "mailCity": "Gratz",
    "name": "Gratz",
    "officials": [
@@ -7202,28 +7202,28 @@
      "first": "Charles",
      "last": "Redman",
      "phone": "(502) 484-2053",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "smittysgasandfood@gmail.com",
      "first": "Larry",
      "last": "Smith",
      "phone": "(502) 750-3361",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "smittysgasandfood@gmail.comn",
      "first": "Janie",
      "last": "Smith",
      "phone": "(502) 750-3360",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "jasonsmithy2012@gmail.com",
      "first": "Jason",
      "last": "Smith",
      "phone": "(502) 514-2039",
-     "title": "City Council"
+     "title": "City Commission"
     }
    ],
    "phone": "(502) 395-3795",
@@ -11068,7 +11068,7 @@
    "address": "1916 Hurstbourne Circle, PO Box 24004",
    "county": "Jefferson",
    "email": "commission.terry@gmail.com",
-   "govType": "Mayor/Council",
+   "govType": "Commission",
    "mailCity": "Louisville",
    "name": "Hurstbourne Acres",
    "officials": [
@@ -11082,7 +11082,7 @@
      "first": "Christine",
      "last": "Bohenkamp",
      "phone": "(502) 724-0157",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "msrb1585@icloud.com",
@@ -11124,21 +11124,21 @@
      "first": "Lenny",
      "last": "Mills",
      "phone": "(502) 550-5407",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "hslone@hursbourneacresky.gov",
      "first": "Holly",
      "last": "Slone",
      "phone": "(502) 654-1974",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "markwenger@hursbourneacresky.gov",
      "first": "Mark",
      "last": "Wenger",
      "phone": "(502) 741-6822",
-     "title": "City Council"
+     "title": "City Commission"
     }
    ],
    "phone": "(502) 387-0409",
@@ -17149,7 +17149,7 @@
    "address": "4114 Ormond Road",
    "county": "Jefferson",
    "email": "frcarothers@gmail.com",
-   "govType": "Mayor/Council",
+   "govType": "Commission",
    "mailCity": "Louisville",
    "name": "Maryhill Estates",
    "officials": [
@@ -17171,7 +17171,7 @@
      "first": "Chris",
      "last": "Braun",
      "phone": "(502) 475-0385",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "mcarey@careylaw.com",
@@ -17192,21 +17192,21 @@
      "first": "Michelle",
      "last": "Frisbie",
      "phone": "(502) 594-6755",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "mdkinn01@gmail.com",
      "first": "Matt",
      "last": "Kinney",
      "phone": "(502) 588-3440",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "ewinke@gmail.com",
      "first": "Eric",
      "last": "Winke",
      "phone": "(859) 221-4214",
-     "title": "City Council"
+     "title": "City Commission"
     }
    ],
    "phone": "(502) 648-5691",
@@ -21636,7 +21636,7 @@
    "address": "PO Box 22375",
    "county": "Jefferson",
    "email": "mayornorwoodky@gmail.com",
-   "govType": "Mayor/Council",
+   "govType": "Commission",
    "mailCity": "Louisville",
    "name": "Norwood",
    "officials": [
@@ -21652,14 +21652,14 @@
      "first": "dan",
      "last": "Able",
      "phone": "(502) 494-0064",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "anne_burnham@yahoo.com",
      "first": "Anne",
      "last": "Burnham",
      "phone": "(502) 529-9599",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "mayornorwoodky@gmail.com",
@@ -21673,7 +21673,7 @@
      "first": "Brian",
      "last": "Driscoll",
      "phone": "(502) 439-8610",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "paul@cpamedina.com",
@@ -21694,7 +21694,7 @@
      "first": "Rudy",
      "last": "Vaca",
      "phone": "(808) 343-5152",
-     "title": "City Council"
+     "title": "City Commission"
     }
    ],
    "phone": "(502) 295-1121",
@@ -26205,22 +26205,8 @@
     },
     {
      "email": "rockportky@outlook.com",
-     "first": "Zack",
-     "last": "Asberry",
-     "phone": "(270) 274-4219",
-     "title": "City Commission"
-    },
-    {
-     "email": "rockportky@outlook.com",
      "first": "Michelle",
      "last": "Ates",
-     "phone": "(270) 274-4219",
-     "title": "City Commission"
-    },
-    {
-     "email": "rockportky@outlook.com",
-     "first": "Ben",
-     "last": "Barnes",
      "phone": "(270) 274-4219",
      "title": "City Commission"
     },
@@ -28101,12 +28087,6 @@
    "name": "Sharpsburg",
    "officials": [
     {
-     "first": "",
-     "last": "",
-     "phone": "(606) 247-4627",
-     "title": "City Commission"
-    },
-    {
      "email": "tonyaashby2495@gmail.com",
      "first": "Tonya",
      "last": "Briscoe",
@@ -28843,7 +28823,7 @@
    "address": "PO Box 23",
    "county": "Webster",
    "email": "cityclerk@cityofslaughtersky.com",
-   "govType": "Mayor/Council",
+   "govType": "Commission",
    "mailCity": "Slaughters",
    "name": "Slaughters",
    "officials": [
@@ -28878,7 +28858,7 @@
      "first": "Matthew",
      "last": "Johnson",
      "phone": "(270) 635-2051",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "tsmoore65@yahoo.com",
@@ -28898,20 +28878,20 @@
      "first": "Debra",
      "last": "Rudd",
      "phone": "(270) 884-3811",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "first": "Byron",
      "last": "Vanwinkle",
      "phone": "(270) 399-5884",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "cityslaughters@att.net",
      "first": "Kenneth",
      "last": "Wells",
      "phone": "(270) 836-7064",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "mayor@cityofslaughtersky.com",
@@ -29306,13 +29286,6 @@
      "last": "Sayers",
      "phone": "(606) 679-6366",
      "title": "Information Technology Manager"
-    },
-    {
-     "email": "DSMITH@CITYOFSOMERSET.COM",
-     "first": "Devan",
-     "last": "Smith",
-     "phone": "(606) 679-6366",
-     "title": "City Council"
     },
     {
      "email": "MTRAVIS@CITYOFSOMERSET.COM",
@@ -31052,7 +31025,7 @@
     }
    ],
    "phone": "(502) 396-3968",
-   "population": "1,365",
+   "population": "351",
    "searchCounty": "Jefferson",
    "sourceUrl": "https://kydlgweb.ky.gov/Cities/16_CityView.cfm?City_ID=405",
    "zip": "40255-0459"
@@ -31061,7 +31034,7 @@
    "address": "PO Box 5253",
    "county": "Jefferson",
    "email": "svbookkeeper@twc.com",
-   "govType": "Mayor/Council",
+   "govType": "Commission",
    "mailCity": "Louisville",
    "name": "Strathmoor Village",
    "officials": [
@@ -31070,7 +31043,7 @@
      "first": "John",
      "last": "Barrow",
      "phone": "(502) 314-2033",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "pamela.evans85@gmail.com",
@@ -31091,7 +31064,7 @@
      "first": "JonAnthony",
      "last": "Floyed-Jackson",
      "phone": "(248) 514-3309",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "johnwharrison@bellsouth.net",
@@ -31105,7 +31078,7 @@
      "first": "Margaret",
      "last": "Horlander",
      "phone": "(502) 544-3954",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "strathmoorvillagepolice@gmail.com",
@@ -31119,7 +31092,7 @@
      "first": "Elizabeth",
      "last": "Manek",
      "phone": "(502) 396-6880",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "tim.schroering@gmail.com",
@@ -31343,20 +31316,8 @@
      "email": "jgatlin@gatlinvoelker.com",
      "first": "Jack",
      "last": "Gatlin",
-     "phone": "(859) 581-3234",
+     "phone": "(859) 781-9100",
      "title": "City Attorney"
-    },
-    {
-     "first": "Jack",
-     "last": "Gatlin",
-     "title": "City Attorney"
-    },
-    {
-     "email": "bhaney@taylormillky.gov",
-     "first": "Brian",
-     "last": "Haney",
-     "phone": "(859) 581-3234",
-     "title": "City Administrator"
     },
     {
      "email": "jjump@taylormillky.gov",
@@ -32133,7 +32094,7 @@
    "address": "PO Box 213",
    "county": "Hardin",
    "email": "cityofupton@gmail.com",
-   "govType": "Mayor/Council",
+   "govType": "Commission",
    "mailCity": "Upton",
    "name": "Upton",
    "officials": [
@@ -32148,21 +32109,21 @@
      "first": "Thomas Aaron",
      "last": "Brackett",
      "phone": "(270) 734-6183",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "cadden1997@yahoo.com",
      "first": "Ted",
      "last": "Jones",
      "phone": "(270) 361-1057",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "oldham220@gmail.com",
      "first": "Trenton",
      "last": "Oldham",
      "phone": "(270) 766-9346",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "boomerssadler21@gmail.com",
@@ -32197,7 +32158,7 @@
      "first": "Eric",
      "last": "Wilcox",
      "phone": "(270) 300-7417",
-     "title": "City Council"
+     "title": "City Commission"
     }
    ],
    "phone": "(270) 369-8888",
@@ -32336,7 +32297,7 @@
    "address": "PO Box 556",
    "county": "Rockcastle",
    "email": "cityofbrodhead@windstream.net",
-   "govType": "Mayor/Council",
+   "govType": "Commission",
    "mailCity": "Brodhead",
    "name": "Brodhead",
    "officials": [
@@ -32345,21 +32306,21 @@
      "first": "",
      "last": "",
      "phone": "(606) 758-8635",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "brodhead.city.water@gmail.com",
      "first": "Jerry",
      "last": "Adams",
      "phone": "(606) 758-8635",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "brodhead.city.water@gmail.com",
      "first": "Brian",
      "last": "Bullock",
      "phone": "(606) 758-8635",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "brodhead.city.water@gmail.com",
@@ -32394,14 +32355,14 @@
      "first": "Teddy",
      "last": "Rose",
      "phone": "(606) 758-8635",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "brodhead.city.water@gmail.com",
      "first": "Harold",
      "last": "Taylor",
      "phone": "(606) 758-8635",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "brodhead.city.water@gmail.com",
@@ -33476,7 +33437,7 @@
    "address": "2662 King Kelly Coleman HWY, PO Box 293",
    "county": "Floyd",
    "email": "sanderson@tgtel.com",
-   "govType": "Mayor/Council",
+   "govType": "Commission",
    "mailCity": "Wayland",
    "name": "Wayland",
    "officials": [
@@ -33504,14 +33465,14 @@
      "first": "Charles R.",
      "last": "Bentley",
      "phone": "(606) 396-8629",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "phillipcaudill@outlook.com",
      "first": "Phillip M.",
      "last": "Caudill",
      "phone": "(606) 791-7282",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "cityofwayland@gmail.com",
@@ -33525,14 +33486,14 @@
      "first": "Edward",
      "last": "Lake",
      "phone": "(606) 339-9454",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "kathy_mills2000@yahoo.com",
      "first": "Kathy",
      "last": "Mills",
      "phone": "(606) 226-5455",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "lisastumbo4@gmail.com",
@@ -38162,7 +38123,7 @@
    "address": "PO Box 25, 4071 Union Street",
    "county": "Campbell",
    "email": "cityofcaliforniaclerk@yahoo.com",
-   "govType": "Mayor/Council",
+   "govType": "Commission",
    "mailCity": "California",
    "name": "California",
    "officials": [
@@ -38185,7 +38146,7 @@
      "first": "Larry",
      "last": "Hiller",
      "phone": "(859) 609-6315",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "emmajeanneises@gmail.com",
@@ -38199,21 +38160,21 @@
      "first": "Sally",
      "last": "O'Day",
      "phone": "(513) 218-2739",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "sizemorec11@icloud.com",
      "first": "Chrissy",
      "last": "Sizemore",
      "phone": "(859) 240-3755",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "sizemorec11@icloud.com",
      "first": "Christopher",
      "last": "Sizemore",
      "phone": "(859) 512-3189",
-     "title": "City Council"
+     "title": "City Commission"
     },
     {
      "email": "william@bathalterwilson.com",
@@ -39325,12 +39286,6 @@
      "last": "Gerding",
      "phone": "(270) 969-0841",
      "title": "Mayor"
-    },
-    {
-     "first": "Paul",
-     "last": "Shearer",
-     "phone": "(270) 988-3092",
-     "title": "City Commission"
     },
     {
      "email": "shouse1911@gmail.com",
@@ -41983,7 +41938,7 @@
  "source": {
   "counties": 120,
   "publisher": "Kentucky Department for Local Government",
-  "read": "2026-12-16",
+  "read": "2026-12-30",
   "url": "https://kydlgweb.ky.gov/Cities/16_CityHome.cfm"
  }
 }

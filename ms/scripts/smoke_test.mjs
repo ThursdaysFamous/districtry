@@ -24,21 +24,21 @@ import { stubBasemap } from "../../scripts/basemap_stub.mjs";
 // use the agent HTTPS proxy, so the request resets and the app never boots
 // ("L is not defined"). scripts/vendor_leaflet.sh populates this dir via curl,
 // which *can* reach the CDN through the proxy; when present we serve Leaflet
-// same-origin below so the app boots. Absent (production, GitHub Actions CI)
+// same-origin below so the app boots. CI runs that script too. Absent,
 // the browser loads Leaflet straight from the CDN exactly as before.
 const VENDOR_DIR = join(dirname(fileURLToPath(import.meta.url)), "vendor", "leaflet");
 const VENDORED_LEAFLET =
   existsSync(join(VENDOR_DIR, "leaflet.js")) && existsSync(join(VENDOR_DIR, "leaflet.css"))
     ? { js: readFileSync(join(VENDOR_DIR, "leaflet.js")), css: readFileSync(join(VENDOR_DIR, "leaflet.css")) }
     : null;
-if (VENDORED_LEAFLET) console.log("  (serving Leaflet from scripts/vendor/leaflet — CDN unreachable in this env)");
+if (VENDORED_LEAFLET) console.log("  (serving Leaflet from scripts/vendor/leaflet, not the CDN)");
 // MapLibre GL (the vector-basemap renderer) rides the same vendor dir: absent,
 // the app's own raster fallback keeps the boot alive, so this one is optional
 // where Leaflet's pair is required.
 const VENDORED_MAPLIBRE = existsSync(join(VENDOR_DIR, "maplibre-gl.min.js"))
   ? { js: readFileSync(join(VENDOR_DIR, "maplibre-gl.min.js")) }
   : null;
-if (VENDORED_MAPLIBRE) console.log("  (serving MapLibre GL from scripts/vendor/leaflet — CDN unreachable in this env)");
+if (VENDORED_MAPLIBRE) console.log("  (serving MapLibre GL from scripts/vendor/leaflet, not the CDN)");
 
 // Every same-origin file this test reads resolves against the INSTANCE, not
 // the process CWD — smoke-test.yml runs all four instances from the repo
@@ -1015,8 +1015,9 @@ try {
       const vacancyRight = unsaid.length === 0 && !vacantAsName &&
         (empty.length > 0 || !/Vacant seat/.test(county.text));
       const office = /Board of supervisors' office/.test(county.text);
-      const officeRight = (o.boardAddress || o.boardPhone)
-        ? office && (!o.boardAddress || county.text.includes(o.boardAddress))
+      const officeRight = (o.boardAddress || o.boardPhone || o.boardFax)
+        ? office && (!o.boardAddress || county.text.includes(o.boardAddress)) &&
+          (!o.boardFax || county.text.replace(/\u2011/g, "-").includes("Fax " + o.boardFax))
         : !office;
       check(`county card at ${c.name} names every seated supervisor by ${word.toLowerCase()} and says which seats are vacant, with a board office only where the roster has one`,
         !county.error && county.text.includes(c.name) && missing.length === 0 && officeRight &&
@@ -1046,9 +1047,11 @@ try {
       // line; the board's shared number is in the board's office block. The
       // card writes a number with non-breaking hyphens, so they are put back.
       const shown = county.text.replace(/‑/g, "-");
-      const unshown = seated.concat(commissioners).filter((p) => p.phone &&
-        !shown.includes(p.phone)).map((p) => p.name);
-      check(`county card at ${c.name} shows the telephone the directory prints for each supervisor and election commissioner who has one of their own`,
+      // A fax follows the same rule (Adam, 2026-12-29) and prints as text.
+      const unshown = seated.concat(commissioners).filter((p) =>
+        (p.phone && !shown.includes(p.phone)) ||
+        (p.fax && !shown.includes("Fax " + p.fax))).map((p) => p.name);
+      check(`county card at ${c.name} shows the telephone and fax the directory prints for each supervisor and election commissioner who has one of their own`,
         !county.error && unshown.length === 0,
         unshown.length ? `unshown=${unshown.slice(0, 3)}` : "");
       await context.close();
@@ -1309,7 +1312,8 @@ try {
   //     expectation is read from the shipped maps and the shipped list of
   //     judges at the point, so a rebuild moves it with the files; what is
   //     asserted is that each card agrees with them.
-  //       - At the Capitol, in Hinds County: the Supreme Court card names its
+  //       - At the Capitol, in Hinds County, with the page's clock at 31
+  //         December 2026: the Supreme Court card names its
   //         district and that district's three justices and no others. The
   //         Court of Appeals divides Hinds by voting precinct, so its card
   //         names both districts, says which one takes the listed precincts,
@@ -1319,7 +1323,7 @@ try {
   //         counties its district takes in on 1 January 2027, worked out here
   //         from the two shipped circuit maps.
   //       - In Claiborne County, whose circuit district ends on 1 January
-  //         2027: the circuit card names today's district and its judge, says
+  //         2027, with the same clock: the circuit card names today's district and its judge, says
   //         which district the point is in from that day and that today's
   //         district will not exist; the chancery card says which chancery
   //         district the point moves to. The point is the shipped county's
@@ -1393,9 +1397,15 @@ try {
     const ch = propsAt(maps.chancery, POINT);
     const ci = propsAt(maps.circuit, POINT);
     const ci27 = propsAt(maps.circuit2027, POINT);
+    // The next two pages are the app as it was before the redraw, so their
+    // clock is the day before it. Until 2027-01-01 they ran on the real clock,
+    // and four of their checks failed on main the morning the maps switched.
+    // shortcut: the app still ships the before-the-redraw cards and maps for a
+    // reader whose clock is wrong; delete these checks with that code.
+    const beforeRedraw = (pg) => pg.clock.setFixedTime(new Date("2026-12-31T12:00:00Z"));
     {
       const context = await browser.newContext({ serviceWorkers: "block" });
-      const page = await booted(context, `${BASE}#point=${POINT}&layers=${ALL}`);
+      const page = await booted(context, `${BASE}#point=${POINT}&layers=${ALL}`, beforeRedraw);
 
       const s = sc[0] || {};
       const sInfo = await cardText(page, "ms-supreme-court");
@@ -1475,7 +1485,7 @@ try {
       const c27 = propsAt(maps.chancery2027, CLAIBORNE)[0] || {};
       const ends = !maps.circuit2027.features.some((f) => String(f.properties.unit) === String(r.unit));
       const context = await browser.newContext({ serviceWorkers: "block" });
-      const page = await booted(context, `${BASE}#point=${CLAIBORNE}&layers=ms-chancery-court,ms-circuit-court`);
+      const page = await booted(context, `${BASE}#point=${CLAIBORNE}&layers=ms-chancery-court,ms-circuit-court`, beforeRedraw);
       const rInfo = await cardText(page, "ms-circuit-court");
       const rNames = namesOf("circuit", r.unit);
       const moves = `This point is in the ${ord(r27.unit)} Circuit District: ${countyPhrase(r27.counties || [])}.`;

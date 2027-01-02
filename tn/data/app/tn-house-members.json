@@ -1,9 +1,15 @@
 {
   "1": {
-    "name": "Jessica Means"
+    "name": "Jessica Means",
+    "party": "Republican",
+    "email": "rep.jessica.means@capitol.tn.gov",
+    "url": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/Member?district=H1"
   },
   "2": {
-    "name": "Gary Stidham"
+    "name": "Gary Stidham",
+    "party": "Republican",
+    "email": "rep.gary.stidham@capitol.tn.gov",
+    "url": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/Member?district=H2"
   },
   "3": {
     "name": "Timothy Hill",
@@ -36,7 +42,10 @@
     "url": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H7"
   },
   "8": {
-    "name": "Jordan Henderson"
+    "name": "Jordan Henderson",
+    "party": "Republican",
+    "email": "rep.jordan.henderson@capitol.tn.gov",
+    "url": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/Member?district=H8"
   },
   "9": {
     "name": "Gary Hicks",
@@ -51,7 +60,10 @@
     "url": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H10"
   },
   "11": {
-    "name": "Kenny Cody"
+    "name": "Kenny Cody",
+    "party": "Republican",
+    "email": "rep.kenny.cody@capitol.tn.gov",
+    "url": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/Member?district=H11"
   },
   "12": {
     "name": "Fred Atchley",
@@ -60,7 +72,10 @@
     "url": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H12&ga=114"
   },
   "13": {
-    "name": "Brett Windrow"
+    "name": "Brett Windrow",
+    "party": "Democratic",
+    "email": "rep.brett.windrow@capitol.tn.gov",
+    "url": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/Member?district=H13"
   },
   "14": {
     "name": "Jason Zachary",
@@ -87,7 +102,10 @@
     "url": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H17"
   },
   "18": {
-    "name": "Bryan Goldberg"
+    "name": "Bryan Goldberg",
+    "party": "Democratic",
+    "email": "rep.bryan.goldberg@capitol.tn.gov",
+    "url": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/Member?district=H18"
   },
   "19": {
     "name": "Dave Wright",
@@ -162,10 +180,16 @@
     "url": "https://tnhousegop.org/members/representative-esther-helton-haynes/"
   },
   "31": {
-    "name": "Andy J Swafford"
+    "name": "Andy J Swafford",
+    "party": "Republican",
+    "email": "rep.andy.swafford@capitol.tn.gov",
+    "url": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/Member?district=H31"
   },
   "32": {
-    "name": "Jack L Stockton"
+    "name": "Jack L Stockton",
+    "party": "Republican",
+    "email": "rep.jack.stockton@capitol.tn.gov",
+    "url": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/Member?district=H32"
   },
   "33": {
     "name": "Rick Scarbrough",
@@ -174,7 +198,10 @@
     "url": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H33"
   },
   "34": {
-    "name": "Owen Farnsworth"
+    "name": "Owen Farnsworth",
+    "party": "Democratic",
+    "email": "rep.owen.farnsworth@capitol.tn.gov",
+    "url": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/Member?district=H34"
   },
   "35": {
     "name": "William Slater",
@@ -183,7 +210,10 @@
     "url": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H35"
   },
   "36": {
-    "name": "Noah Smith"
+    "name": "Noah Smith",
+    "party": "Republican",
+    "email": "rep.noah.smith@capitol.tn.gov",
+    "url": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/Member?district=H36&ga=115"
   },
   "37": {
     "name": "Charlie Baum",
@@ -234,7 +264,10 @@
     "url": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H44"
   },
   "45": {
-    "name": "Brian Stewart"
+    "name": "Brian Stewart",
+    "party": "Republican",
+    "email": "rep.brian.stewart@capitol.tn.gov",
+    "url": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/Member?district=H45"
   },
   "46": {
     "name": "Clark Boyd",
@@ -255,7 +288,10 @@
     "url": "https://tnhousegop.org/members/representative-bryan-terry/"
   },
   "49": {
-    "name": "Connie Casha"
+    "name": "Connie Casha",
+    "party": "Democratic",
+    "email": "rep.connie.casha@capitol.tn.gov",
+    "url": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/Member?district=H49"
   },
   "50": {
     "name": "Bo Mitchell",
@@ -312,7 +348,10 @@
     "url": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H58"
   },
   "59": {
-    "name": "Mark Proctor"
+    "name": "Mark Proctor",
+    "party": "Democratic",
+    "email": "rep.mark.proctor@capitol.tn.gov",
+    "url": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/Member?district=H59"
   },
   "60": {
     "name": "Shaundelle Brooks",
@@ -405,7 +444,10 @@
     "url": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H74"
   },
   "75": {
-    "name": "Allie Phillips"
+    "name": "Allie Phillips",
+    "party": "Democratic",
+    "email": "rep.allie.phillips@capitol.tn.gov",
+    "url": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/Member?district=H75"
   },
   "76": {
     "name": "Tandy Darby",
@@ -429,10 +471,16 @@
     "url": "https://tnhousegop.org/members/representative-brock-martin/"
   },
   "80": {
-    "name": "Andrea Bond Johnson"
+    "name": "Andrea Bond Johnson",
+    "party": "Democratic",
+    "email": "rep.andrea.bond.johnson@capitol.tn.gov",
+    "url": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/Member?district=H80"
   },
   "81": {
-    "name": "Brett A Giannini"
+    "name": "Brett A Giannini",
+    "party": "Republican",
+    "email": "rep.brett.giannini@capitol.tn.gov",
+    "url": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/Member?district=H81"
   },
   "82": {
     "name": "Chris Hurt",
@@ -447,7 +495,10 @@
     "url": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H83"
   },
   "84": {
-    "name": "Matthew Szalaj"
+    "name": "Matthew Szalaj",
+    "party": "Democratic",
+    "email": "rep.matthew.szalaj@capitol.tn.gov",
+    "url": "https://en.wikipedia.org/wiki/Matthew_Szalaj"
   },
   "85": {
     "name": "Jesse Chism",
@@ -498,7 +549,10 @@
     "url": "https://tnhousegop.org/members/representative-todd-warner/"
   },
   "93": {
-    "name": "John Bradley"
+    "name": "John Bradley",
+    "party": "Democratic",
+    "email": "rep.john.bradley@capitol.tn.gov",
+    "url": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/Member?district=H93"
   },
   "94": {
     "name": "Ron M. Gant",
@@ -513,10 +567,16 @@
     "url": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=H95"
   },
   "96": {
-    "name": "Telisa Franklin"
+    "name": "Telisa Franklin",
+    "party": "Democratic",
+    "email": "rep.telisa.franklin@capitol.tn.gov",
+    "url": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/Member?district=H96"
   },
   "97": {
-    "name": "Jesse Huseth"
+    "name": "Jesse Huseth",
+    "party": "Democratic",
+    "email": "rep.jesse.huseth@capitol.tn.gov",
+    "url": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/Member?district=H97"
   },
   "98": {
     "name": "Antonio Parkinson",

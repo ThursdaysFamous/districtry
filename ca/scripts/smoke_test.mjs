@@ -30,21 +30,21 @@ import { stubBasemap } from "../../scripts/basemap_stub.mjs";
 // proxy, so the request resets and the app never boots — "L is not defined").
 // The repo-root scripts/vendor_leaflet.sh populates this dir via curl, which *can*
 // reach the CDN
-// through the proxy; when present we serve Leaflet same-origin below. Absent
-// (production, GitHub Actions CI) the browser loads Leaflet from the CDN as before.
+// through the proxy; when present we serve Leaflet same-origin below. CI runs that script
+// too. Absent, the browser loads Leaflet from the CDN as before.
 const VENDOR_DIR = join(dirname(fileURLToPath(import.meta.url)), "vendor", "leaflet");
 const VENDORED_LEAFLET =
   existsSync(join(VENDOR_DIR, "leaflet.js")) && existsSync(join(VENDOR_DIR, "leaflet.css"))
     ? { js: readFileSync(join(VENDOR_DIR, "leaflet.js")), css: readFileSync(join(VENDOR_DIR, "leaflet.css")) }
     : null;
-if (VENDORED_LEAFLET) console.log("  (serving Leaflet from scripts/vendor/leaflet — CDN unreachable in this env)");
+if (VENDORED_LEAFLET) console.log("  (serving Leaflet from scripts/vendor/leaflet, not the CDN)");
 // MapLibre GL (the vector-basemap renderer) rides the same vendor dir: absent,
 // the app's own raster fallback keeps the boot alive, so this one is optional
 // where Leaflet's pair is required.
 const VENDORED_MAPLIBRE = existsSync(join(VENDOR_DIR, "maplibre-gl.min.js"))
   ? { js: readFileSync(join(VENDOR_DIR, "maplibre-gl.min.js")) }
   : null;
-if (VENDORED_MAPLIBRE) console.log("  (serving MapLibre GL from scripts/vendor/leaflet — CDN unreachable in this env)");
+if (VENDORED_MAPLIBRE) console.log("  (serving MapLibre GL from scripts/vendor/leaflet, not the CDN)");
 
 // Disk reads are anchored to THIS SCRIPT, never to the process CWD. While each
 // instance was its own repo, "data/app/…" was correct because you ran the smoke

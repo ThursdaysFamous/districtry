@@ -52,11 +52,11 @@ different thing from one it failed.
 | ct | **--M·** | — | — | 0 | 0 | — | 14 | all | 8 of 14 levels |
 | de | **EAM·** | 3 | 3/3 § | 0 | 0 | by record | 13 | all | 9 of 14 levels |
 | fl | **EAM·** | 67 | 67/67 § | 335 | 338 | all | 22 | all | 10 of 14 levels |
-| ga | **EAM·** | 159 | 159/159 § | 755 | 436 | all | 20 | all | 10 of 14 levels |
+| ga | **EAM·** | 159 | 159/159 § | 755 | 436 | all | 21 | all | 10 of 14 levels |
 | hi | **EAM·** | 5 | 5/5 § | 0 | 0 | by record | 13 | all | 11 of 14 levels |
 | ia | **EAM·** | 99 | 99/99 | 160 | 160 | all | 57 | all | 13 of 14 levels |
 | id | **EAM·** | 44 | 44/44 | 132 | 132 | all | 20 | all | 12 of 14 levels |
-| il | **EAM·** | 102 | 102/102 | 660 | 1,174 | all | 433 | all | 12 of 14 levels |
+| il | **EAM·** | 102 | 102/102 | 660 | 1,172 | all | 433 | all | 12 of 14 levels |
 | in | **EAM·** | 92 | 92/92 | 298 | 298 | all | 26 | all | 11 of 14 levels |
 | ks | **EAM·** | 105 | 105/105 § | 0 | 0 | by record | 19 | all | 8 of 14 levels |
 | ky | **EAM·** | 120 | 120/120 | 0 | 0 | by record | 23 | all | 12 of 14 levels |
@@ -84,14 +84,14 @@ different thing from one it failed.
 | ri | **--M·** | — | — | 0 | 0 | — | 14 | all | 9 of 14 levels |
 | sc | **EAM·** | 46 | 46/46 | 310 | 313 | all | 23 | all | 13 of 14 levels |
 | sd | **EAM·** | 66 | 66/66 § | 0 | 0 | by record | 19 | all | 8 of 14 levels |
-| tn | **EAM·** | 95 | 95/95 § | 605 | 1,065 | all | 25 | all | 10 of 14 levels |
+| tn | **EAM·** | 95 | 95/95 § | 605 | 1,066 | all | 25 | all | 10 of 14 levels |
 | tx | **EAM·** | 254 | 254/254 § | 984 | 983 | all | 23 | all | 9 of 14 levels |
 | ut | **EAM·** | 29 | 29/29 | 62 | 111 | all | 22 | all | 10 of 14 levels |
 | va | **EAM·** | 95 | 95/95 | 510 | 517 | all | 22 | all | 13 of 14 levels |
 | vt | **EAM·** | 14 | 14/14 § | 0 | 0 | by record | 17 | all | 10 of 14 levels |
 | wa | **EAM·** | 39 | 39/39 § | 0 | 0 | by record | 19 | all | 10 of 14 levels |
 | wi | **EAM·** | 72 | 72/72 | 1590 | 1,573 | all | 270 | all | 13 of 14 levels |
-| wv | **EAM·** | 55 | 55/55 | 0 | 0 | all | 18 | all | 11 of 14 levels |
+| wv | **EAM·** | 55 | 55/55 | 0 | 0 | all | 19 | all | 11 of 14 levels |
 | wy | **EAM·** | 23 | 23/23 | 27 | 93 | all | 20 | all | 11 of 14 levels |
 
 § Examined in part by a record covering the whole state rather
@@ -677,7 +677,7 @@ this instance is in maintenance.
 
 - **Under a WATCH.md plan (11):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `va/data/app/population/`, `state-counties.json`, `va-house-districts.json`, `va-local-districts.json`, `va-magisterial-districts.json`, `va-precincts.json`, `va-senate-districts.json`
 - **Covered: no.** 1 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 18 of 22 units at 25,000+ name a governing body; unanswered: Hampton city, Leesburg town, Roanoke city, Staunton city
+  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 20 of 22 units at 25,000+ name a governing body; unanswered: Danville city, Roanoke city
 - **Does not apply here (2):** each one below is counted towards Covered by a stated fact rather than by work.
   - **8. Courts whose judges are elected by district** — Virginia's voters elect no judge: the General Assembly elects the judges of every court (Constitution of Virginia, Article VI, section 7), so there is no district a voter elects a judge from.
   - **9. Townships or other general-purpose sub-county governments** — Virginia has no general-purpose government that divides a county. The 513 county subdivisions the Census publishes inside Virginia's counties are its magisterial and election districts, which the Census records as having no functioning government, and its other 38 are the independent cities, which belong to no county. Virginia's towns do govern inside their counties, and they are municipalities, scored with the cities.

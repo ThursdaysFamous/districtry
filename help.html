@@ -561,6 +561,11 @@ td small, th small { display: block; color: var(--faint); font-size: 12px;
 .facts + p { margin-top: 14px; }
 /* A control named by the words on it. */
 .ui { font-weight: 600; }
+.restart-tour {
+  font: inherit; font-weight: 600; cursor: pointer; padding: 8px 14px; border-radius: 8px;
+  background: transparent; color: var(--brand-700); border: 1px solid var(--brand-700);
+}
+.restart-tour:hover { background: var(--surface-2); }
 </style>
 </head>
 <body>
@@ -718,6 +723,17 @@ td small, th small { display: block; color: var(--faint); font-size: 12px;
       <a href="/privacy.html">privacy page</a> says what is sent where.</p>
   </section>
 
+  <section id="tour">
+    <h2>9. See the tip and tour again</h2>
+    <p>The first time you open a map, a short tip says how it works, and its
+      <span class="ui">Show me around</span> button walks you through the map one part at a time.
+      The front page has a tip of its own. Each shows only once.</p>
+    <p>To see them again, press the button below. It takes you to the map you used last, where
+      the tip appears again.</p>
+    <p><button type="button" id="restart-tour" class="restart-tour">Show the tip and tour again</button></p>
+    <p id="restart-tour-note" role="status" hidden></p>
+  </section>
+
 </main>
 
 <footer class="site-footer">
@@ -742,5 +758,27 @@ td small, th small { display: block; color: var(--faint); font-size: 12px;
   </div>
 </footer>
 
+<script>
+(function () {
+  var btn = document.getElementById("restart-tour");
+  var note = document.getElementById("restart-tour-note");
+  if (!btn || !note) return;
+  btn.addEventListener("click", function () {
+    var tag = null;
+    try {
+      ["districtry-first-use", "districtry-first-use-front"].forEach(function (k) { localStorage.removeItem(k); });
+      tag = localStorage.getItem("districtry-last-app");
+    } catch (e) {
+      // With storage blocked the maps show no tip at all (engine first-use).
+      note.textContent = "Your browser is not letting districtry keep anything, so the tip " +
+        "cannot be shown. Allow this site to store data, or leave private browsing, and try again.";
+      note.hidden = false;
+      return;
+    }
+    // Two lowercase letters or the front page, as the app launcher reads it.
+    location.href = /^[a-z]{2}$/.test(tag || "") ? "/" + tag + "/" : "/";
+  });
+})();
+</script>
 </body>
 </html>

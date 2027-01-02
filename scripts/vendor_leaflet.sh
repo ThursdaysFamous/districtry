@@ -9,9 +9,21 @@
 # reach the CDN through the proxy, so we fetch both libraries here and let each
 # instance's smoke_test.mjs serve them same-origin via page.route(). (The
 # maplibre-gl-leaflet bridge needs no vendoring: it is committed same-origin at
-# <instance>/vendor/, so the static server already serves it.) Production and GitHub Actions CI are unaffected:
-# they hit the real CDN and never see these dirs (they are gitignored and absent
-# unless this script has run).
+# <instance>/vendor/, so the static server already serves it.) Production is
+# unaffected: readers hit the real CDN, and these dirs are gitignored.
+#
+# GITHUB ACTIONS RUNS THIS TOO, since 2026-12-23 (smoke-test.yml's browser job
+# and vector-tiles.yml's probe). Before that every page a browser gate opened
+# fetched both libraries from cdnjs in a fresh browser context, thousands of
+# fetches a run, and now and then one failed: a reset fetch leaves `L`
+# undefined and the gate dies at `page.waitForFunction: Timeout`, a stalled one
+# at `page.goto: Timeout` (main, 17 and 22 Dec 2026, on commits that changed
+# only traffic data; both signatures reproduced by routing cdnjs to fail and
+# to hang). Now each job downloads each file once. Nothing is lost: the
+# browser still checks the page's integrity hash against the copy it is served.
+#
+# Every instance pins the same files, so each URL is downloaded ONCE and copied
+# into the other instances' dirs.
 #
 # ONE SCRIPT, EVERY INSTANCE. Three byte-identical copies of this used to live
 # in scripts/, ca/scripts/ and ny/scripts/ — genuinely non-redundant while the
@@ -100,6 +112,8 @@ fi
 
 fail() { echo "vendor_leaflet: $*" >&2; exit 1; }
 
+declare -A fetched=() missed=()   # url -> first local copy; url -> 1 once a fetch failed
+
 for id in "${wanted[@]}"; do
   row=""
   for candidate in "${INSTANCES[@]}"; do
@@ -129,9 +143,13 @@ for id in "${wanted[@]}"; do
   mkdir -p "$out"
   for url in "${urls[@]}"; do
     name="${url##*/}"   # leaflet.js / leaflet.css / maplibre-gl.min.js / …
-    if curl -fsS --max-time 30 -o "$out/$name" "$url"; then
+    if [ -n "${fetched[$url]:-}" ]; then
+      cp "${fetched[$url]}" "$out/$name"
+    elif [ -z "${missed[$url]:-}" ] && curl -fsS --retry 3 --max-time 30 -o "$out/$name" "$url"; then
+      fetched[$url]="$out/$name"
       echo "vendor_leaflet: $id — fetched $name ($(wc -c <"$out/$name") bytes)"
     else
+      missed[$url]=1
       echo "vendor_leaflet: $id — could not fetch $url; smoke test will fall back to CDN." >&2
       rm -f "$out/$name"
     fi

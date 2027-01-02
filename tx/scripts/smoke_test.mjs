@@ -25,21 +25,21 @@ import { stubBasemap } from "../../scripts/basemap_stub.mjs";
 // use the agent HTTPS proxy, so the request resets and the app never boots
 // ("L is not defined"). scripts/vendor_leaflet.sh populates this dir via curl,
 // which *can* reach the CDN through the proxy; when present we serve Leaflet
-// same-origin below so the app boots. Absent (production, GitHub Actions CI)
+// same-origin below so the app boots. CI runs that script too. Absent,
 // the browser loads Leaflet straight from the CDN exactly as before.
 const VENDOR_DIR = join(dirname(fileURLToPath(import.meta.url)), "vendor", "leaflet");
 const VENDORED_LEAFLET =
   existsSync(join(VENDOR_DIR, "leaflet.js")) && existsSync(join(VENDOR_DIR, "leaflet.css"))
     ? { js: readFileSync(join(VENDOR_DIR, "leaflet.js")), css: readFileSync(join(VENDOR_DIR, "leaflet.css")) }
     : null;
-if (VENDORED_LEAFLET) console.log("  (serving Leaflet from scripts/vendor/leaflet — CDN unreachable in this env)");
+if (VENDORED_LEAFLET) console.log("  (serving Leaflet from scripts/vendor/leaflet, not the CDN)");
 // MapLibre GL (the vector-basemap renderer) rides the same vendor dir: absent,
 // the app's own raster fallback keeps the boot alive, so this one is optional
 // where Leaflet's pair is required.
 const VENDORED_MAPLIBRE = existsSync(join(VENDOR_DIR, "maplibre-gl.min.js"))
   ? { js: readFileSync(join(VENDOR_DIR, "maplibre-gl.min.js")) }
   : null;
-if (VENDORED_MAPLIBRE) console.log("  (serving MapLibre GL from scripts/vendor/leaflet — CDN unreachable in this env)");
+if (VENDORED_MAPLIBRE) console.log("  (serving MapLibre GL from scripts/vendor/leaflet, not the CDN)");
 
 // Every same-origin file this test reads resolves against the INSTANCE, not
 // the process CWD — smoke-test.yml runs all four instances from the repo
@@ -627,6 +627,15 @@ try {
       const rec = shipped(file)[EXPECT_DISTRICT[id]] || {};
       const info = await cardText(page, id);
       const dom = await cardDom(id);
+      // A seat the chamber's member list marks vacant (Senate 14 on
+      // 2026-12-30) must say so in the chamber's words and name nobody else.
+      if (rec.vacant) {
+        const others = Object.values(shipped(file)).filter((r) => r.name && info.text.includes(r.name));
+        check(`${id} says District ${EXPECT_DISTRICT[id]} is vacant, in the chamber's own words, and names nobody`,
+          !info.error && /\bVacant\b/.test(info.text) && !!rec.vacantWhy && info.text.includes(rec.vacantWhy) && others.length === 0,
+          `others=${others.slice(0, 2).map((r) => r.name)} ${info.text.slice(0, 140)}`);
+        continue;
+      }
       check(`${id} card names the ${who}, ${needParty ? "the party" : "no party"} and the office${rec.email ? ", and the e-mail address opens as a mailto link" : ""}`,
         !info.error && memberOk(rec, info.text, dom, needParty),
         `name=${rec.name} mailto=${JSON.stringify(dom.mailto)} ${info.text.slice(0, 90)}`);

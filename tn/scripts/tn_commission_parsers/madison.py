@@ -14,7 +14,7 @@ PRIVACY: the address and phone in every block are the member's own (some are
 labelled Home, Cell or a business office). The phones are recorded as printed,
 each label kept in front of its number ("home (731) ...", "office (731) ..."),
 under Adam's ruling of 2026-10-17 that a number a government publishes beside
-an official ships whosever line it is; a number labelled Fax is not kept. Only
+an official ships whosever line it is; a number labelled Fax ships as the member's fax (Adam, 2026-12-29). Only
 telephone-shaped numbers are read from a block; the address is never read. The
 commission office's line on the commission page and the county's line printed
 at the foot of every page are OFFICE_LINES and never land on a member. Each

@@ -116,6 +116,7 @@ GEOMETRY_FILES = {
 
 # file -> minimum key count (officeholder rosters).
 ROSTER_FILES = {
+    "statewide-officials.json": 5,  # The officers West Virginia elects statewide and its two U.S. senators: state, officers (office, name, the office's own website, the day the name was last checked there) and usSenate. Built weekly by scripts/build_statewide_officials.py from wv/data/source/statewide-officials.source.json, which lists each office, the name and the page that must print it; the build reads robots.txt before every page, refuses to write when a page it read no longer prints the name, keeps the last checked record when a page cannot be read, and takes the senators from senate.gov's own list. Network-first: a name can change.
     "congress-roster.json": 2,  # U.S. House (WV) roster, refreshed weekly by update-wv-congress-roster.yml.
     "wv-senate-members.json": 17,  # West Virginia Senate roster from the Senate's own roster page, one record per district holding its two senators, refreshed weekly.
     "wv-house-members.json": 100,  # House of Delegates roster from the House's own roster page, one record per district, refreshed weekly.

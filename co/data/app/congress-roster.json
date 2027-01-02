@@ -45,19 +45,10 @@
     ]
   },
   "4": {
-    "name": "Lauren Boebert",
-    "party": "Republican",
-    "url": "https://boebert.house.gov",
-    "capitolOffice": [
-      "1713 Longworth House Office Building",
-      "Washington, DC 20515",
-      "Phone: 202-225-4761"
-    ],
-    "districtOffice": [
-      "900 Castleton Rd., Suite 112",
-      "Castle Rock, CO 80109",
-      "Phone: 720-639-9165"
-    ]
+    "vacant": true,
+    "vacantWhy": "The Clerk of the House lists this seat as vacant: its member resigned on December 21, 2026.",
+    "sourceUrl": "https://clerk.house.gov/Members/ViewVacancies",
+    "asOf": "2026-12-29"
   },
   "5": {
     "name": "Jeff Crank",

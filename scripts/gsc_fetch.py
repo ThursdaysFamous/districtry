@@ -81,6 +81,10 @@ WINDOW_DAYS = 62
 # and page lists are period totals, so each is asked for over its own window;
 # the daily series is the full window's, cut to length on the page.
 PRESET_DAYS = (7, 14, 30)
+
+# Where the report's All time view starts: the day the visit counter went on,
+# as in scripts/goatcounter_fetch.py.
+COUNT_START = "2026-07-10"
 PAGE = 25000          # the API's own per-request ceiling
 MAX_ROWS = 100000     # sanity stop; this site is nowhere near it
 
@@ -198,6 +202,16 @@ def main():
                                               dict(w, dimensions=["query"]))),
                                   key=lambda x: -x["impressions"])[:500],
             }
+        # All time carries its own daily series too: the property's own is
+        # the two months only, and the page sums the card from the days.
+        w = {"startDate": COUNT_START, "endDate": end}
+        out["properties"][site]["windows"]["all"] = {
+            "start": COUNT_START,
+            "days": series(post(headers, site, dict(w, dimensions=["date"]))),
+            "queries": sorted(series(post(headers, site,
+                                          dict(w, dimensions=["query"]))),
+                              key=lambda x: -x["impressions"])[:500],
+        }
 
     if total_impressions < MIN_IMPRESSIONS:
         sys.exit("refusing to write: %d impressions across %d property(ies). "

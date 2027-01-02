@@ -20,6 +20,9 @@ how the parser below was written, and it is kept because the dashboard is HTML
 rather than a documented API: when a widget changes shape, the first move is to
 look at it rather than to guess.
 
+--days reads each finished day's lists, one day at a time, and keeps them in
+the files bucket for the traffic page's "Choose your own dates" (save_days).
+
 NOTHING PER-PERSON IS COLLECTED, because GoatCounter holds nothing per-person:
 it is cookieless, stores no identifier, and every number here is a count.
 """
@@ -67,6 +70,11 @@ WINDOW_DAYS = 62
 # day one. Adam chose "every section follows the button" on 2026-10-22, at
 # the cost of asking the dashboard for each list once per window.
 PRESET_DAYS = (7, 14, 30)
+
+# The day the counter went on (#75), where the report's All time view starts
+# (Adam, 2026-12-23: "Add a custom range/all time filter to the traffic
+# page"). Until ROOT_MOVED it counted the Illinois app alone.
+COUNT_START = "2026-07-10"
 
 # The dashboard's widget indices, learned from the dashboard itself. These are
 # positional, not named, which is why --explore exists.
@@ -605,8 +613,15 @@ def state_pages(page_rows, dates, tags):
            for t in tags}
     for r in page_rows:
         path = r["path"]
+        if path in ("/", "/index.html"):
+            # Illinois's map until ROOT_MOVED, as in split_by_instance().
+            if "il" in out:
+                for i, d in enumerate(dates):
+                    if d < ROOT_MOVED:
+                        out["il"]["map"][i] += r["daily"].get(d, 0)
+            continue
         tag = path.lstrip("/").split("/", 1)[0]
-        if tag not in out or path in ("/", "/index.html"):
+        if tag not in out:
             continue
         kind = ("map" if path in ("/" + tag, "/" + tag + "/",
                                   "/" + tag + "/index.html") else "other")
@@ -751,11 +766,11 @@ def explore(s, total, start, end):
 FOLD = []
 
 
-def collect(s, total, start, end, per_day=True):
+def collect(s, total, start, end, per_day=True, refs=True):
     """collect_window() with every daily series folded into the window."""
     FOLD[:] = [start, end, 0]
     try:
-        return collect_window(s, total, start, end, per_day)
+        return collect_window(s, total, start, end, per_day, refs)
     finally:
         if FOLD[2]:
             print("days outside %s..%s folded into the window's first or "
@@ -764,11 +779,12 @@ def collect(s, total, start, end, per_day=True):
         FOLD[:] = []
 
 
-def collect_window(s, total, start, end, per_day=True):
+def collect_window(s, total, start, end, per_day=True, refs=True):
     """Everything the traffic report reads, in one pass over the dashboard.
 
-    per_day=False leaves out the per-day referrer lists, which are about the
-    last REF_DAYS days whatever the window and are read once, for the full one.
+    per_day=False leaves out the daily series and the per-day referrer lists;
+    refs=False leaves out only the referrer lists, which are about the last
+    REF_DAYS days whatever the window and are read once, for the full one.
     """
     hits = widget(s, 1, total, start, end)
     mx = re.search(r'data-max="(\d+)"', hits)
@@ -946,7 +962,7 @@ def collect_window(s, total, start, end, per_day=True):
         out[name] = rows(widget(s, n, total, start, end))
     # Last, because it changes the session's period: everything above is read
     # against the window, and this asks the dashboard about one day at a time.
-    if per_day:
+    if per_day and refs:
         out["daily_referrers"] = daily_referrers(s, end)
     return out
 
@@ -968,6 +984,17 @@ def preset_windows(s, end):
         del w["daily"]
         out[str(n)] = dict({"start": start, "end": end, "days": n}, **w)
     return out
+
+
+def all_time(s, end):
+    """Every day from COUNT_START to `end`, read with its daily series as the
+    two-month window is, so the page can draw it and cut a range out of it."""
+    days = (datetime.date.fromisoformat(end)
+            - datetime.date.fromisoformat(COUNT_START)).days + 1
+    total = period_total(s, COUNT_START, end)
+    print("all time %s..%s (%d days)" % (COUNT_START, end, days))
+    w = collect(s, total, COUNT_START, end, refs=False)
+    return dict({"start": COUNT_START, "end": end, "days": days}, **w)
 
 
 # How many of the window's last days get a referrer list of their own.
@@ -1153,6 +1180,117 @@ def daily_referrers(s, end):
     return out
 
 
+# EACH DAY'S LISTS, KEPT ON CLOUDFLARE (Adam, 2026-12-23: "Yes, next", to
+# "Save each day's full traffic lists on Cloudflare"). The dashboard keeps
+# where visits came from, countries, screens, systems, browsers and which
+# layers were turned on only as totals for the period it is asked about, so a
+# range a reader picks on the traffic page cannot be cut out of any window's
+# lists. Asked for one day at a time, each list is that day's own and any
+# range is a sum of days. They live in the files bucket, not this repository,
+# because they only grow; the page reads them from the files host when a
+# reader opens "Choose your own dates".
+#
+# A day is read once and kept: the counter does not change a finished day.
+# Finished means a Chicago day, the dashboard's own, so a run before midnight
+# Chicago reads nothing for the day still filling (a read of an unfinished day
+# failed the instance split on 2026-12-23). Days not yet kept are read newest
+# first, DAYS_PER_RUN at a time, so the first runs fill in back to COUNT_START
+# and every later run reads the one new day.
+DAYS_KEY = "traffic/days.json"
+DAYS_PER_RUN = 60
+DAY_ZONE = "America/Chicago"
+
+
+def day_lists(s, day):
+    """One day's page-visit lists and layer counts, each read for that day
+    alone and with that day's own total (see session())."""
+    total = period_total(s, day, day)
+    if not total:
+        return {"total": 0}
+    mx = re.search(r'data-max="(\d+)"', widget(s, 1, total, day, day))
+    if not mx:
+        sys.exit("totals widget for %s carries no data-max; run --explore." % day)
+    pv = "is:pageview"
+    refs, refs_cut = all_rows(s, 2, total, day, day, filter=pv)
+    locs, locs_cut = all_rows(s, 6, total, day, day, filter=pv)
+    layers, layers_cut = all_pages(s, total, day, day, mx.group(1),
+                                   filt=LAYER_PREFIX, label="layers " + day)
+    named = lambda n: [[r["label"] or r["key"], r["count"]]
+                       for r in rows(widget(s, n, total, day, day, filter=pv))]
+    out = {"total": total,
+           "refs": [[r["key"], r["count"]] for r in refs],
+           "countries": [[r["label"] or r["key"], r["count"]] for r in locs],
+           "sizes": [[r["key"], r["count"]]
+                     for r in rows(widget(s, 8, total, day, day, filter=pv))],
+           "systems": named(5), "browsers": named(4),
+           "layers": [[r["path"], r["count"]] for r in layers]}
+    cut = [n for n, c in (("refs", refs_cut), ("countries", locs_cut),
+                          ("layers", layers_cut)) if c]
+    if cut:
+        out["cut"] = cut
+    return out
+
+
+def save_days(s, end):
+    """Read the days the bucket does not hold yet and write the file back.
+
+    Nothing is written unless every day already kept is still in it, and a
+    bucket that answers anything but the file or "not there" stops the run, so
+    a failed read can never write over the days already kept."""
+    from zoneinfo import ZoneInfo
+    import build_traffic_page
+    import sync_r2_files
+    keys = [os.environ.get(k, "").strip()
+            for k in ("R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY")]
+    if not all(keys):
+        sys.exit("R2_ACCOUNT_ID, R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY must "
+                 "be set to save the day lists (repository secrets).")
+    r2 = sync_r2_files.R2(*keys)
+    try:
+        kept = json.loads(r2.request("GET", DAYS_KEY)[1])["days"]
+    except RuntimeError as e:
+        if "answered 404" not in str(e):
+            raise
+        kept = {}
+    before = set(kept)
+    yesterday = (datetime.datetime.now(ZoneInfo(DAY_ZONE)).date()
+                 - datetime.timedelta(days=1))
+    last = min(datetime.date.fromisoformat(end), yesterday)
+    first = datetime.date.fromisoformat(COUNT_START)
+    want = [(first + datetime.timedelta(days=i)).isoformat()
+            for i in range((last - first).days + 1)]
+    todo = [d for d in want if d not in kept][-DAYS_PER_RUN:]
+    if not todo:
+        print("day lists: all %d days to %s already kept" % (len(want), last))
+        return
+    for day in reversed(todo):
+        kept[day] = d = day_lists(s, day)
+        print("day %s: total %d, %d sources, %d countries, %d layer paths%s"
+              % (day, d["total"], len(d.get("refs", [])),
+                 len(d.get("countries", [])), len(d.get("layers", [])),
+                 ", cut: " + ", ".join(d["cut"]) if d.get("cut") else ""))
+    if not before <= set(kept):
+        sys.exit("day lists: refusing to write a file missing kept days")
+    body = json.dumps({
+        "_comment": ("Each day's page-visit sources, countries, screens, "
+                     "systems and browsers, and its layer counts, read one day "
+                     "at a time by scripts/goatcounter_fetch.py --days. Days "
+                     "are Chicago days; 'cut' names a list the counter did not "
+                     "show in full. 'names' are the report's names for a "
+                     "source and a layer, as of this write."),
+        "from": COUNT_START,
+        # In this file rather than the page: the source names include AI
+        # services' hosts, which no served page may name (build_ai_page.py).
+        "names": {"refs": build_traffic_page.REF_NAMES,
+                  "layers": build_traffic_page.LAYER_NAMES},
+        "days": dict(sorted(kept.items()))},
+        separators=(",", ":")).encode()
+    r2.put(DAYS_KEY, body)
+    print("day lists: read %d day(s); %d of the %d days to %s kept, %d to go "
+          "(%d bytes)" % (len(todo), len(kept), len(want), last,
+                          len(want) - len(kept), len(body)))
+
+
 def split_by_instance(page_rows):
     """Pageviews per instance, by path.
 
@@ -1196,10 +1334,16 @@ def main():
                     help="print each response's shape and stop")
     ap.add_argument("--dry-run", action="store_true",
                     help="fetch and summarise, write nothing")
+    ap.add_argument("--days", action="store_true",
+                    help="save each finished day's lists to the files bucket "
+                         "and nothing else (see save_days)")
     args = ap.parse_args()
 
     tok = token()
     start, end = window()
+    if args.days:
+        save_days(session(tok, end, end)[0], end)
+        return
     s, total = session(tok, start, end)
     print("window %s..%s (%d days)" % (start, end, WINDOW_DAYS))
     if args.explore:
@@ -1219,6 +1363,7 @@ def main():
 
     # After the full window, because it changes the session's period.
     data["windows"] = preset_windows(s, end)
+    data["all"] = all_time(s, end)
 
     attributed = sum(r["count"] for r in data["instances"])
     print("%d pageviews, %d events over %d days; instances sum to %d"
@@ -1232,7 +1377,8 @@ def main():
                      "rolling two months ending on the last full day. 'total' "
                      "is GoatCounter's deduplicated period total, which is "
                      "NOT the sum of the daily series. 'windows' holds the same "
-                     "lists read for the last 7, 14 and 30 days."),
+                     "lists read for the last 7, 14 and 30 days, and 'all' "
+                     "everything from the day the counter began."),
         "fetched": datetime.datetime.now(datetime.timezone.utc)
                            .strftime("%Y-%m-%dT%H:%M:%SZ"),
         "site": SITE,

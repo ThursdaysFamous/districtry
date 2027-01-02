@@ -2,10 +2,10 @@
   "1": {
     "members": [
       {
-        "email": "dcordray@boonecountyil.gov",
-        "name": "Dave Cordray",
-        "phone": "815-355-7363",
-        "termExpires": 2026
+        "email": "mellingson@boonecountyil.gov",
+        "name": "Matt Ellingson",
+        "phone": "815-616-7239",
+        "termExpires": 2030
       },
       {
         "email": "bschneider@boonecountyil.gov",
@@ -23,7 +23,7 @@
         "email": "dwiltse@boonecountyil.gov",
         "name": "Dave Wiltse",
         "phone": "847-774-6843",
-        "termExpires": 2026
+        "termExpires": 2030
       }
     ],
     "seats": 4,
@@ -32,21 +32,22 @@
   "2": {
     "members": [
       {
-        "email": "kjohnson@boonecountyil.gov",
-        "name": "Karl Johnson",
-        "phone": "815-298-4603",
-        "termExpires": 2026
+        "email": "jgallagly@boonecountyil.gov",
+        "name": "Jayden Gallagly",
+        "phone": "915-914-5473",
+        "termExpires": 2030
       },
       {
-        "email": "apatterson@boonecountyil.gov",
-        "name": "Alisa Patterson",
-        "phone": "815-719-0020",
-        "termExpires": 2026
+        "email": "pzeien@boonecountyil.gov",
+        "name": "Paul Zeien Jr.",
+        "phone": "815-298-5866",
+        "termExpires": 2030
       },
       {
         "email": "twalberg@boonecountyil.gov",
         "name": "Tom Walberg",
-        "phone": "260-409-8888",
+        "phone": "815-298-4603",
+        "role": "Chairman",
         "termExpires": 2028
       }
     ],
@@ -55,12 +56,6 @@
   },
   "3": {
     "members": [
-      {
-        "email": "dlogsdon@boonecountyil.gov",
-        "name": "Dana Logsdon",
-        "phone": "847-507-1266",
-        "termExpires": 2026
-      },
       {
         "email": "mragano@boonecountyil.gov",
         "name": "Matthew Ragano",
@@ -72,7 +67,7 @@
         "name": "Rodney Riley",
         "phone": "815-519-3387",
         "role": "Vice-Chairman",
-        "termExpires": 2026
+        "termExpires": 2030
       },
       {
         "email": "mthornberry@boonecountyil.gov",

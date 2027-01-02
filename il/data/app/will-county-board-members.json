@@ -7,8 +7,10 @@
         "phone": "815-715-1703",
         "email": "dmilitello@willcounty.gov",
         "committees": [
-          "Coming Soon"
-        ]
+          "Public Health & Safety",
+          "Land Use & Development"
+        ],
+        "contactsReadOn": "2027-01-02"
       },
       {
         "name": "Joe VanDuyne",
@@ -17,8 +19,9 @@
         "phone": "815-530-4388",
         "email": "jvanduyne@willcounty.gov",
         "committees": [
-          "Executive"
-        ]
+          "Chair - Executive"
+        ],
+        "contactsReadOn": "2027-01-02"
       }
     ],
     "seats": 2,
@@ -32,18 +35,24 @@
         "phone": "708-772-0834",
         "email": "rhoward@willcounty.gov",
         "committees": [
-          "Coming Soon"
-        ]
+          "Public Works & Transportation",
+          "Chair - Capital Improvements",
+          "Vice Chair - Legislative",
+          "Land Use & Development",
+          "Executive"
+        ],
+        "contactsReadOn": "2027-01-02"
       },
       {
         "name": "Frankie Pretzel",
         "city": "New Lenox",
         "email": "fpretzel@willcounty.gov",
         "committees": [
-          "Chair - Land Use and Development",
-          "Landfill",
-          "Executive"
-        ]
+          "Public Works & Transportation",
+          "Capital Improvements",
+          "Finance"
+        ],
+        "contactsReadOn": "2027-01-02"
       }
     ],
     "seats": 2,
@@ -58,11 +67,9 @@
         "phone": "708-805-0156",
         "email": "dbutler@willcounty.gov",
         "committees": [
-          "Finance",
-          "Chair - Public Health & Safety",
-          "Legislative",
           "Executive"
-        ]
+        ],
+        "contactsReadOn": "2027-01-02"
       },
       {
         "name": "Sherry Newquist",
@@ -71,10 +78,10 @@
         "email": "snewquist@willcounty.gov",
         "committees": [
           "Chair - Finance",
-          "Vice Chair - Land Use and Development",
-          "Landfill",
+          "Vice Chair - Landfill",
           "Executive"
-        ]
+        ],
+        "contactsReadOn": "2027-01-02"
       }
     ],
     "seats": 2,
@@ -88,8 +95,9 @@
         "phone": "331-318-4010",
         "email": "sboniecki@willcounty.gov",
         "committees": [
-          "Coming Soon"
-        ]
+          "Vice Chair - Public Health & Safety"
+        ],
+        "contactsReadOn": "2027-01-02"
       },
       {
         "name": "Jim Richmond",
@@ -97,8 +105,11 @@
         "phone": "708-308-3205",
         "email": "jrichmond@willcounty.gov",
         "committees": [
-          "Vice Chair - Executive"
-        ]
+          "Public Works & Transportation",
+          "Finance",
+          "Executive"
+        ],
+        "contactsReadOn": "2027-01-02"
       }
     ],
     "seats": 2,
@@ -111,12 +122,11 @@
         "city": "Lockport",
         "email": "doxley@willcounty.gov",
         "committees": [
-          "Public Works & Transportation",
-          "Vice Chair - Capital Improvements & IT",
-          "Finance",
+          "Vice Chair - Land Use & Development",
           "Chair - Landfill",
           "Executive"
-        ]
+        ],
+        "contactsReadOn": "2027-01-02"
       },
       {
         "name": "Sherry Williams",
@@ -124,8 +134,11 @@
         "phone": "815-354-7291",
         "email": "swilliams@willcounty.gov",
         "committees": [
-          "Executive"
-        ]
+          "Public Works & Transportation",
+          "Capital Improvements & IT",
+          "Finance"
+        ],
+        "contactsReadOn": "2027-01-02"
       }
     ],
     "seats": 2,
@@ -140,10 +153,10 @@
         "email": "hbrooks@willcounty.gov",
         "committees": [
           "Capital Improvements & IT",
-          "Legislative",
-          "Land Use & Development",
-          "Landfill"
-        ]
+          "Vice Chair - Finance",
+          "Land Use & Development"
+        ],
+        "contactsReadOn": "2027-01-02"
       },
       {
         "name": "Denise Winfrey",
@@ -151,11 +164,11 @@
         "phone": "815-258-2403",
         "email": "dwinfrey@willcounty.gov",
         "committees": [
-          "Public Works & Transportation",
-          "Finance",
+          "Capital Improvements & IT",
           "Chair - Legislative",
           "Executive"
-        ]
+        ],
+        "contactsReadOn": "2027-01-02"
       }
     ],
     "seats": 2,
@@ -168,9 +181,10 @@
         "city": "Plainfield",
         "email": "dbullock@willcounty.gov",
         "committees": [
-          "Capital Improvements",
-          "Landfill"
-        ]
+          "Public Works & Transportation",
+          "Chair - Land Use and Development"
+        ],
+        "contactsReadOn": "2027-01-02"
       },
       {
         "name": "Vince Logan",
@@ -178,9 +192,11 @@
         "phone": "815-407-7171",
         "email": "vlogan@willcounty.gov",
         "committees": [
-          "Landfill",
-          "Executive"
-        ]
+          "Capital Improvements & IT",
+          "Legislative",
+          "Public Health & Safety"
+        ],
+        "contactsReadOn": "2027-01-02"
       }
     ],
     "seats": 2,
@@ -193,18 +209,22 @@
         "city": "Plainfield",
         "email": "mfreeman@willcounty.gov",
         "committees": [
-          "Public Works & Transportation",
-          "Chair - Capital Improvements"
-        ]
+          "Chair - Public Health & Safety",
+          "Landfill",
+          "Executive"
+        ],
+        "contactsReadOn": "2027-01-02"
       },
       {
         "name": "Mark V. Revis",
         "city": "Plainfield",
         "email": "markrevis@willcounty.gov",
         "committees": [
-          "Vice Chair - Public Works & Transportation",
-          "Capital Improvements"
-        ]
+          "Legislative",
+          "Landfill",
+          "Executive"
+        ],
+        "contactsReadOn": "2027-01-02"
       }
     ],
     "seats": 2,
@@ -217,9 +237,9 @@
         "city": "Romeoville",
         "email": "dortiz@willcounty.gov",
         "committees": [
-          "Public Health & Safety",
-          "Land Use & Development"
-        ]
+          "Legislative"
+        ],
+        "contactsReadOn": "2027-01-02"
       },
       {
         "name": "Alex Zapien",
@@ -227,8 +247,10 @@
         "phone": "815-838-0380",
         "email": "azapien@willcounty.gov",
         "committees": [
-          "Coming Soon"
-        ]
+          "Finance",
+          "Legislative"
+        ],
+        "contactsReadOn": "2027-01-02"
       }
     ],
     "seats": 2,
@@ -242,10 +264,10 @@
         "phone": "630-881-3139",
         "email": "jberkowicz@willcounty.gov",
         "committees": [
-          "Vice Chair - Finance",
-          "Legislative",
-          "Public Health & Safety"
-        ]
+          "Public Health & Safety",
+          "Land Use & Development"
+        ],
+        "contactsReadOn": "2027-01-02"
       },
       {
         "name": "Kelly Hickey",
@@ -253,12 +275,9 @@
         "city": "Naperville",
         "email": "khickey@willcounty.gov",
         "committees": [
-          "Public Works & Transportation",
-          "Legislative",
-          "Public Health & Safety",
-          "Vice Chair - Landfill",
-          "Executive"
-        ]
+          "Vice Chair - Executive"
+        ],
+        "contactsReadOn": "2027-01-02"
       }
     ],
     "seats": 2,
@@ -273,18 +292,21 @@
         "email": "jtraynere@willcounty.gov",
         "committees": [
           "Chair - Public Works & Transportation",
-          "Chair - Ad Hoc Ordinance",
           "Finance",
           "Executive"
-        ]
+        ],
+        "contactsReadOn": "2027-01-02"
       },
       {
         "name": "Sheldon L. Watts",
         "city": "Bolingbrook",
         "email": "swatts@willcounty.gov",
         "committees": [
-          "Coming Soon"
-        ]
+          "Vice Chair - Capital Improvements & IT",
+          "Legislative",
+          "Public Health & Safety"
+        ],
+        "contactsReadOn": "2027-01-02"
       }
     ],
     "seats": 2,

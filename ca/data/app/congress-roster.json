@@ -452,18 +452,10 @@
     ]
   },
   "34": {
-    "name": "Jimmy Gomez",
-    "party": "Democrat",
-    "url": "https://gomez.house.gov",
-    "capitolOffice": [
-      "506 Cannon House Office Building Washington DC 20515-0534",
-      "Phone: 202-225-6235"
-    ],
-    "districtOffice": [
-      "350 S. Bixel St., #120",
-      "Los Angeles, CA 90017",
-      "Phone: 213-481-1425"
-    ]
+    "vacant": true,
+    "vacantWhy": "The Clerk of the House lists this seat as vacant: its member resigned on December 03, 2026.",
+    "sourceUrl": "https://clerk.house.gov/Members/ViewVacancies",
+    "asOf": "2026-12-29"
   },
   "35": {
     "name": "Norma J. Torres",

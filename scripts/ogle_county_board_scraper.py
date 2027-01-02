@@ -12,11 +12,14 @@ WHAT THE NAME CELL CARRIES. Three things run together in one cell:
 
     Zachary S. Oltmanns (R)
     Patricia Nordman - Vice Chairman (R)
+    Zachary S. Oltmanns (R) - Vice Chairman
     Bruce Larson - Chairman (R)
 
 so the party is unpacked from its trailing parenthesis and the leadership role
-from the " - " segment, leaving the name. Order matters: the role sits BEFORE
-the party, so the party is stripped first.
+from the " - " segment, leaving the name. Order matters: the role usually sits
+BEFORE the party, so the party is stripped first; since 2026-12-20 one row
+puts the party before the role, so the party is read again off the name once
+the role is gone.
 
 THE ROSTER IS FRESHER THAN THE COUNTY'S OWN YEARBOOK, which is why this page is
 the source rather than the annual PDF. The 2025-2027 clerk's yearbook prints
@@ -100,6 +103,15 @@ def parse(page):
             label = role.group(1).strip().lower()
             rec["role"] = "Vice Chair" if label.startswith("vice") else "Board Chair"
             raw = raw.split(" - ", 1)[0].strip()
+
+        # the party can also sit before the role ("Name (R) - Vice Chairman",
+        # 2026-12-20), so it is read off the name once the role is gone
+        party = re.search(r"\(([^)]{1,14})\)\s*$", raw)
+        if party and "party" not in rec:
+            key = re.sub(r"[^a-z]", "", party.group(1).lower())
+            if key in PARTY:
+                rec["party"] = PARTY[key]
+                raw = raw[:party.start()].strip()
 
         name = re.sub(r"\s+", " ", raw).strip(" ,-")
         rec["name"] = name or None

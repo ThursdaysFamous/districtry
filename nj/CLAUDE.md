@@ -148,8 +148,8 @@ four different ways, one of which hung for five hours.
 **Sandboxed environments (Claude Code web):** the headless browser cannot reach the Leaflet
 CDN. The repo root's `.claude/settings.json` SessionStart hook runs `scripts/vendor_leaflet.sh`,
 which vendors Leaflet into `nj/scripts/vendor/leaflet/` (gitignored);
-`nj/scripts/smoke_test.mjs` serves it same-origin. Production and GitHub Actions CI reach the
-CDN directly.
+`nj/scripts/smoke_test.mjs` serves it same-origin. Production reaches the CDN directly; CI runs the
+same script.
 
 ## Architecture: stable core + pluggable layer modules
 

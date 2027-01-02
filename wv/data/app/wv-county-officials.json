@@ -4,6 +4,7 @@
   "body": "Barbour County Commission",
   "kind": "commission",
   "boardPhone": "304-457-4339",
+  "boardFax": "304-457-5983",
   "boardAddress": "26 N Main St, Philippi, WV 26416",
   "seats": [
    {
@@ -36,24 +37,28 @@
     "office": "Circuit Clerk",
     "name": "Gerald Fogg",
     "phone": "304-457-3454",
+    "fax": "304-457-2790",
     "email": "gerald.fogg@courtswv.gov"
    },
    {
     "office": "Assessor",
     "name": "Derick Spencer",
     "phone": "304-457-2336",
+    "fax": "304-457-4952",
     "email": "dspencer@barbourcountywv.org"
    },
    {
     "office": "Sheriff",
     "name": "Brett Carpenter",
     "phone": "304-457-2352",
+    "fax": "304-457-4643",
     "email": "bcarpenter@barbourcountywv.org"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Andrew Phillips",
     "phone": "304-457-1811",
+    "fax": "304-457-4820",
     "email": "aphillips@barbourcountywv.org"
    },
    {
@@ -64,13 +69,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Barbour",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54003": {
   "county": "Berkeley County",
   "body": "Berkeley County Commission",
   "kind": "commission",
   "boardPhone": "304-264-1923",
+  "boardFax": "304-267-5049",
   "boardAddress": "400 W. Stephen St, Martinsburg, WV 25401",
   "seats": [
    {
@@ -93,7 +99,8 @@
    {
     "seat": "Commissioner",
     "countywide": true,
-    "name": "John Hardy"
+    "name": "John Hardy",
+    "fax": "304-267-5409"
    },
    {
     "seat": "Commissioner",
@@ -107,12 +114,14 @@
     "office": "County Clerk",
     "name": "Anthony Petrucci",
     "phone": "304-264-1927",
+    "fax": "304-267-1794",
     "email": "apetrucci@berkeleywv.org"
    },
    {
     "office": "Circuit Clerk",
     "name": "Michelle Schoppert",
-    "phone": "304-264-1918"
+    "phone": "304-264-1918",
+    "fax": "304-262-3139"
    },
    {
     "office": "Assessor",
@@ -122,29 +131,33 @@
     "office": "Sheriff",
     "name": "Rob Blair",
     "phone": "304-267-7000",
+    "fax": "304-267-7806",
     "email": "rblair@berkeleywv.org"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Joe Kinser",
     "phone": "304-264-1971",
+    "fax": "304-263-6092",
     "email": "jkinser@berkeleywv.org"
    },
    {
     "office": "Surveyor",
     "name": "Larry Hess",
-    "phone": "304-264-1904"
+    "phone": "304-264-1904",
+    "fax": "304-262-8484"
    }
   ],
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Berkeley",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54005": {
   "county": "Boone County",
   "body": "Boone County Commission",
   "kind": "commission",
+  "boardFax": "304-369-7306",
   "boardAddress": "206 Court Street, Madison, WV 25130",
   "seats": [
    {
@@ -171,44 +184,51 @@
     "office": "County Clerk",
     "name": "Roger Toney",
     "phone": "304-369-7330",
+    "fax": "304-369-7329",
     "email": "rtoney@boonecountywv.gov"
    },
    {
     "office": "Circuit Clerk",
     "name": "Sam Burns",
-    "phone": "304-369-7320"
+    "phone": "304-369-7320",
+    "fax": "304-369-7326"
    },
    {
     "office": "Assessor",
     "name": "Scotty Cook",
-    "phone": "304-369-7307"
+    "phone": "304-369-7307",
+    "fax": "304-369-7319"
    },
    {
     "office": "Sheriff",
     "name": "Chad Barker",
-    "phone": "304-369-7390"
+    "phone": "304-369-7390",
+    "fax": "304-369-7396"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Daniel Holstein",
-    "phone": "304-369-7389"
+    "phone": "304-369-7389",
+    "fax": "304-369-3803"
    },
    {
     "office": "Surveyor",
     "name": "Lantz Rankin",
-    "phone": "304-369-3424"
+    "phone": "304-369-3424",
+    "fax": "000-000-0000"
    }
   ],
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Boone",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54007": {
   "county": "Braxton County",
   "body": "Braxton County Commission",
   "kind": "commission",
   "boardPhone": "(304) 765-2835",
+  "boardFax": "(304) 765-2093",
   "boardEmail": "commission@braxtoncountywv.gov",
   "boardAddress": "300 Main St, Sutton, WV 26601",
   "seats": [
@@ -238,7 +258,8 @@
    {
     "office": "Circuit Clerk",
     "name": "Susan Lemon",
-    "phone": "(304) 765-2837"
+    "phone": "(304) 765-2837",
+    "fax": "(304) 765-2947"
    },
    {
     "office": "Assessor",
@@ -250,12 +271,14 @@
     "office": "Sheriff",
     "name": "Eddie Williams",
     "phone": "(304) 765-2838",
+    "fax": "(304) 765-5129",
     "email": "braxtonlaw1@gmail.com"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Dwayne Vandevender",
     "phone": "(304) 765-3880",
+    "fax": "(304) 765-3883",
     "email": "braxtonpa.circuit@gmail.com"
    },
    {
@@ -267,13 +290,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Braxton",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54009": {
   "county": "Brooke County",
   "body": "Brooke County Commission",
   "kind": "commission",
   "boardPhone": "304-737-4024",
+  "boardFax": "304-737-4023",
   "boardAddress": "632 Main Street, Wellsburg, WV 26070",
   "seats": [
    {
@@ -306,24 +330,28 @@
     "office": "Circuit Clerk",
     "name": "Glenda Brooks",
     "phone": "304-737-3662",
+    "fax": "304-737-0352",
     "email": "glenda.brooks@courtswv.gov"
    },
    {
     "office": "Assessor",
     "name": "Thomas Oughton",
     "phone": "304-737-3667",
+    "fax": "304-737-5126",
     "email": "toughton@wvassessor.com"
    },
    {
     "office": "Sheriff",
     "name": "Richard Beatty, Jr.",
     "phone": "304-737-3660",
+    "fax": "307-737-3046",
     "email": "rbeatty@sheriff.state.wv.us"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Allison Cowden",
     "phone": "304-737-8022",
+    "fax": "304-737-8172",
     "email": "acowden@brookecountywv.gov"
    },
    {
@@ -334,7 +362,7 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Brooke",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54011": {
   "county": "Cabell County",
@@ -390,13 +418,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Cabell",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54013": {
   "county": "Calhoun County",
   "body": "Calhoun County Commission",
   "kind": "commission",
   "boardPhone": "304-354-6725",
+  "boardFax": "304-354-6447",
   "boardAddress": "363 Main Street, Grantsville, WV 26147",
   "seats": [
    {
@@ -427,21 +456,25 @@
     "office": "Circuit Clerk",
     "name": "Sheila Garretson",
     "phone": "304-354-6910",
+    "fax": "304-354-6173",
     "email": "circuitcl@hotmail.com"
    },
    {
     "office": "Assessor",
     "name": "Jason Nettles",
+    "fax": "304-354-9133",
     "email": "jnettles@wvassessor.com"
    },
    {
     "office": "Sheriff",
     "name": "Graham Knight",
+    "fax": "304-354-6609",
     "email": "grahamknight1989@gmail.com"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Michael Hicks",
+    "fax": "304-354-6703",
     "email": "michael.a.hicks@wv.gov"
    },
    {
@@ -452,13 +485,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Calhoun",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54015": {
   "county": "Clay County",
   "body": "Clay County Commission",
   "kind": "commission",
   "boardPhone": "304-587-2849",
+  "boardFax": "304-587-4202",
   "boardAddress": "246 Main St., Clay, WV 25043",
   "seats": [
    {
@@ -490,24 +524,28 @@
    {
     "office": "Circuit Clerk",
     "name": "Clarissa Hanshaw",
-    "phone": "304-587-4256"
+    "phone": "304-587-4256",
+    "fax": "304-587-4346"
    },
    {
     "office": "Assessor",
     "name": "Teresa Davis",
     "phone": "304-587-4258",
+    "fax": "304-587-4481",
     "email": "tdavis@wvassessor.com"
    },
    {
     "office": "Sheriff",
     "name": "Allen King",
     "phone": "304-587-4260",
+    "fax": "304-587-8366",
     "email": "claywvsheriff@gmail.com"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Arthur King",
-    "phone": "304-587-2702"
+    "phone": "304-587-2702",
+    "fax": "304-587-2555"
    },
    {
     "office": "Surveyor",
@@ -517,13 +555,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Clay",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54017": {
   "county": "Doddridge County",
   "body": "Doddridge County Commission",
   "kind": "commission",
   "boardPhone": "304-873-1373",
+  "boardFax": "304-873-2393",
   "seats": [
    {
     "seat": "Commissioner",
@@ -555,24 +594,28 @@
     "office": "Circuit Clerk",
     "name": "Michele Britton",
     "phone": "304-873-2331",
+    "fax": "304-873-2260",
     "email": "michele.britton@courtswv.gov"
    },
    {
     "office": "Assessor",
     "name": "David Sponaugle",
     "phone": "304-873-1261",
+    "fax": "304-873-3419",
     "email": "dsponaug@assessor.state.wv.us"
    },
    {
     "office": "Sheriff",
     "name": "Clinton Boring",
     "phone": "304-873-1944",
+    "fax": "304-873-2203",
     "email": "mcass@wvsheriff.com"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Lennie \"Betsy\" Coffey",
     "phone": "304-873-1737",
+    "fax": "304-873-1047",
     "email": "bcoffey@court.state.wv.us"
    },
    {
@@ -583,7 +626,7 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Doddridge",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54019": {
   "county": "Fayette County",
@@ -615,6 +658,7 @@
     "office": "County Clerk",
     "name": "Michelle Holly",
     "phone": "304-574-4225",
+    "fax": "304-574-4335",
     "email": "michelle.holly@fayettecountywv.gov"
    },
    {
@@ -644,13 +688,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Fayette",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54021": {
   "county": "Gilmer County",
   "body": "Gilmer County Commission",
   "kind": "commission",
   "boardPhone": "304-462-7641",
+  "boardFax": "304-462-8855",
   "boardEmail": "commission@gilmercountywv.gov",
   "boardAddress": "10 Howard Street, Glenville Wv, WV 26351",
   "seats": [
@@ -679,23 +724,27 @@
    {
     "office": "Circuit Clerk",
     "name": "Pamela Starsick",
-    "phone": "304-462-7241"
+    "phone": "304-462-7241",
+    "fax": "304-462-7038"
    },
    {
     "office": "Assessor",
     "name": "Melissa Jedamski",
     "phone": "304-462-7731",
+    "fax": "304-462-4923",
     "email": "mjedamski@wvassessor.com"
    },
    {
     "office": "Sheriff",
     "name": "Donald E. Belin",
-    "phone": "304-462-7441"
+    "phone": "304-462-7441",
+    "fax": "304-462-5134"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Gerald Hough",
-    "phone": "304-462-7007"
+    "phone": "304-462-7007",
+    "fax": "304-462-7010"
    },
    {
     "office": "Surveyor",
@@ -705,13 +754,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Gilmer",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54023": {
   "county": "Grant County",
   "body": "Grant County Commission",
   "kind": "commission",
   "boardPhone": "304-257-4422",
+  "boardFax": "304-257-9645",
   "boardAddress": "5 Highland Ave., Petersburg, WV 26847",
   "seats": [
    {
@@ -737,6 +787,7 @@
    {
     "office": "County Clerk",
     "name": "Lora Bennett",
+    "fax": "304-257-4207",
     "email": "county.clerk@grantcountywv.org"
    },
    {
@@ -748,12 +799,14 @@
     "office": "Assessor",
     "name": "Elizabeth Mallow",
     "phone": "304-257-1050",
+    "fax": "304-257-4117",
     "email": "emallow@assessor.state.wv.us"
    },
    {
     "office": "Sheriff",
     "name": "Steven Wratchford",
     "phone": "304-257-1818",
+    "fax": "304-257-2665",
     "email": "gcsher@sheriff.state.wv.us"
    },
    {
@@ -771,7 +824,7 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Grant",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54025": {
   "county": "Greenbrier County",
@@ -832,13 +885,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Greenbrier",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54027": {
   "county": "Hampshire County",
   "body": "Hampshire County Commission",
   "kind": "commission",
   "boardPhone": "304-822-5112",
+  "boardFax": "304-822-4039",
   "boardAddress": "Po Box 806, 19 East Main St., Romney, WV 26757",
   "seats": [
    {
@@ -851,6 +905,7 @@
     "seat": "Commissioner",
     "countywide": true,
     "name": "Brian Eglinger",
+    "fax": "304-822-4036",
     "email": "beglingeer@hampshirewv.com"
    },
    {
@@ -864,30 +919,35 @@
    {
     "office": "County Clerk",
     "name": "Eric Strite",
+    "fax": "304-822-5112",
     "email": "estrite@hampshirewv.com"
    },
    {
     "office": "Circuit Clerk",
     "name": "Sonja Embrey",
     "phone": "304-822-5022",
+    "fax": "304-822-8257",
     "email": "sonja.embrey@courtswv.gov"
    },
    {
     "office": "Assessor",
     "name": "Lacee Haines",
     "phone": "304-822-3326",
+    "fax": "304-822-8164",
     "email": "lhaines@assessor.state.wv.us"
    },
    {
     "office": "Sheriff",
     "name": "Nathan Sions",
     "phone": "304-822-3894",
+    "fax": "304-822-8494",
     "email": "njsions@sheriff.state.wv.us"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Rebecca Miller",
     "phone": "304-822-3567",
+    "fax": "304-822-3599",
     "email": "rmillerhcpa@outlook.com"
    },
    {
@@ -899,12 +959,13 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Hampshire",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54029": {
   "county": "Hancock County",
   "body": "Hancock County Commission",
   "kind": "commission",
+  "boardFax": "304-564-4059",
   "seats": [
    {
     "seat": "Commissioner",
@@ -933,30 +994,35 @@
     "office": "County Clerk",
     "name": "Karan Valenti",
     "phone": "304-564-3311 Ext 266",
+    "fax": "304-564-5941",
     "email": "kvalenti@hancockwv.org"
    },
    {
     "office": "Circuit Clerk",
     "name": "Sandy Casto",
     "phone": "304-564-3311 Ext 287",
+    "fax": "304-564-5014",
     "email": "scasto@hancockwv.org"
    },
    {
     "office": "Assessor",
     "name": "Joseph Alongi",
     "phone": "304-564-3311 Ext 256",
+    "fax": "304-564-3415",
     "email": "jalongi@wvassessor.com"
    },
    {
     "office": "Sheriff",
     "name": "Scott Gittings",
     "phone": "304-564-3311 Ext 230",
+    "fax": "304-564-4138",
     "email": "sgittings@hcsowv.org"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Steven Dragisich",
     "phone": "304-564-3933 Ext 406",
+    "fax": "304-564-3935",
     "email": "sdragisich@hanwvpros.org"
    },
    {
@@ -967,13 +1033,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Hancock",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54031": {
   "county": "Hardy County",
   "body": "Hardy County Commission",
   "kind": "commission",
   "boardPhone": "304-530-0284",
+  "boardFax": "304-530-0283",
   "boardAddress": "204 Washington Street, Moorefield, WV 26836",
   "seats": [
    {
@@ -997,12 +1064,14 @@
     "office": "County Clerk",
     "name": "Loretta Humbertson",
     "phone": "304-530-0250",
+    "fax": "304-530-0251",
     "email": "hdyclerk@court.state.wv.us"
    },
    {
     "office": "Circuit Clerk",
     "name": "Kelly Shockey",
-    "phone": "304-530-0230"
+    "phone": "304-530-0230",
+    "fax": "304-530-0231"
    },
    {
     "office": "Assessor",
@@ -1011,12 +1080,14 @@
    {
     "office": "Sheriff",
     "name": "Steven Dawson",
-    "phone": "304-530-0222"
+    "phone": "304-530-0222",
+    "fax": "304-530-0223"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Jeff Weatherholt",
-    "phone": "304-530-0200"
+    "phone": "304-530-0200",
+    "fax": "304-530-0201"
    },
    {
     "office": "Surveyor",
@@ -1026,7 +1097,7 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Hardy",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54033": {
   "county": "Harrison County",
@@ -1084,7 +1155,7 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Harrison",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54035": {
   "county": "Jackson County",
@@ -1137,13 +1208,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Jackson",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54037": {
   "county": "Jefferson County",
   "body": "Jefferson County Commission",
   "kind": "commission",
   "boardPhone": "304-728-3284",
+  "boardFax": "304-725-7916",
   "boardAddress": "124 E Washington St, Charles Town, WV 25414",
   "seats": [
    {
@@ -1182,12 +1254,14 @@
     "office": "County Clerk",
     "name": "Jacqueline Shadle",
     "phone": "304-728-3215",
+    "fax": "304-728-1957",
     "email": "jshadle@jeffersoncountywv.org"
    },
    {
     "office": "Circuit Clerk",
     "name": "Tina Renner",
     "phone": "304-728-3231",
+    "fax": "304-728-3398",
     "email": "trenner@jeffersoncountywv.org"
    },
    {
@@ -1200,12 +1274,14 @@
     "office": "Sheriff",
     "name": "Thomas Hansen",
     "phone": "304-728-3205",
+    "fax": "304-728-3299",
     "email": "thansen@jcsdwv.com"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Matthew Harvey",
     "phone": "304-728-3243",
+    "fax": "304-728-3293",
     "email": "paoffice@jeffersoncountywv.org"
    },
    {
@@ -1216,13 +1292,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Jefferson",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54039": {
   "county": "Kanawha County",
   "body": "Kanawha County Commission",
   "kind": "commission",
   "boardPhone": "304-357-0101",
+  "boardFax": "304-357-0788",
   "boardAddress": "407 Virginia St E, Charleston, WV 25301",
   "seats": [
    {
@@ -1248,12 +1325,14 @@
     "office": "County Clerk",
     "name": "Vera McCormick",
     "phone": "304-357-0130",
+    "fax": "304-357-0585",
     "email": "veramccormick@kanawha.us"
    },
    {
     "office": "Circuit Clerk",
     "name": "Cathy Gatson",
     "phone": "304-357-0440",
+    "fax": "304-357-0473",
     "email": "cathy.gatson@courtswv.gov"
    },
    {
@@ -1264,12 +1343,14 @@
     "office": "Sheriff",
     "name": "Joey Crawford",
     "phone": "304-357-0200",
+    "fax": "304-357-0239",
     "email": "josephcrawford@kcso.us"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Debra Rusnak",
-    "phone": "304-357-0300"
+    "phone": "304-357-0300",
+    "fax": "304-357-0342"
    },
    {
     "office": "Surveyor",
@@ -1279,13 +1360,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Kanawha",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54041": {
   "county": "Lewis County",
   "body": "Lewis County Commission",
   "kind": "commission",
   "boardPhone": "304-269-8200",
+  "boardFax": "304-269-2416",
   "boardAddress": "110 Center Avenue, 2Nd Floor, Weston, WV 26452",
   "seats": [
    {
@@ -1312,30 +1394,35 @@
     "office": "County Clerk",
     "name": "Cynthia S. Rowan",
     "phone": "304-269-8215",
+    "fax": "304-269-8202",
     "email": "crowan@lewiscountywv.org"
    },
    {
     "office": "Circuit Clerk",
     "name": "Beth Burkhart",
     "phone": "304-269-8210",
+    "fax": "304-269-8249",
     "email": "lewiscircuitclerk@yahoo.com"
    },
    {
     "office": "Assessor",
     "name": "John L. Breen",
     "phone": "304-269-8205",
+    "fax": "304-269-5723",
     "email": "jbreen@assessor.state.wv.us"
    },
    {
     "office": "Sheriff",
     "name": "Mickey E. Metz",
     "phone": "304-269-8251",
+    "fax": "304-269-2644",
     "email": "mmetz@lewiscountywv.org"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Christina C. Flanigan",
     "phone": "304-269-8240",
+    "fax": "304-269-8250",
     "email": "cflanigan@lewiscountywv.org"
    },
    {
@@ -1346,13 +1433,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Lewis",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54043": {
   "county": "Lincoln County",
   "body": "Lincoln County Commission",
   "kind": "commission",
   "boardPhone": "304-824-7990 ext 221",
+  "boardFax": "304-824-2444",
   "boardAddress": "Po Box 497, Hamlin, WV 25523",
   "seats": [
    {
@@ -1384,24 +1472,28 @@
    {
     "office": "Circuit Clerk",
     "name": "Jackie Stevens",
-    "phone": "304-824-7990 EXT 239"
+    "phone": "304-824-7990 EXT 239",
+    "fax": "304-824-7225"
    },
    {
     "office": "Assessor",
     "name": "Angel Barclay",
     "phone": "304-824-7990 X 245",
+    "fax": "304-824-2012",
     "email": "angelbarclay@lincolncountywv.org"
    },
    {
     "office": "Sheriff",
     "name": "Brian Graley",
     "phone": "304-824-7990 EXT 279",
+    "fax": "304-824-3430",
     "email": "briangraley@lincolncountywv.org"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Jeff Bowen",
     "phone": "304-824-7990 X 247",
+    "fax": "304-824-5629",
     "email": "jeffbowen@lincolncountywv.org"
    },
    {
@@ -1412,13 +1504,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Lincoln",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54045": {
   "county": "Logan County",
   "body": "Logan County Commission",
   "kind": "commission",
   "boardPhone": "304-792-8626",
+  "boardFax": "304-792-8511",
   "boardAddress": "325 Stratton Street, Logan, WV 25601",
   "seats": [
    {
@@ -1445,30 +1538,35 @@
     "office": "County Clerk",
     "name": "John Turner",
     "phone": "304-792-8600",
+    "fax": "304-792-8621",
     "email": "jturn4@yahoo.com"
    },
    {
     "office": "Circuit Clerk",
     "name": "Mark Mcgrew",
     "phone": "304-792-8550",
+    "fax": "304-792-8589",
     "email": "mark.mcgrew@courtswv.org"
    },
    {
     "office": "Assessor",
     "name": "Glen D. \"Houn'Dog\" Adkins",
     "phone": "304-792-8520",
+    "fax": "304-792-8542",
     "email": "gadkins@wvassessor.com"
    },
    {
     "office": "Sheriff",
     "name": "Paul \"P.D.\" Clemons",
     "phone": "304-792-8590",
+    "fax": "304-792-8596",
     "email": "pdclemons@lccwv.us"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "David Wandling",
     "phone": "304-792-8670",
+    "fax": "304-792-8677",
     "email": "dwandling@lccwv.us"
    },
    {
@@ -1479,12 +1577,13 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Logan",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54049": {
   "county": "Marion County",
   "body": "Marion County Commission",
   "kind": "commission",
+  "boardFax": "304-367-5431",
   "boardAddress": "200 Jackson St, Fairmont, WV 26554",
   "seats": [
    {
@@ -1514,30 +1613,35 @@
     "office": "County Clerk",
     "name": "Julie Kincaid",
     "phone": "304-367-5445",
+    "fax": "304-367-5448",
     "email": "jkincaid@marioncountywv.com"
    },
    {
     "office": "Circuit Clerk",
     "name": "Mary Allen",
     "phone": "304-367-5360",
+    "fax": "304-367-5374",
     "email": "Mary.Allen@courtswv.gov"
    },
    {
     "office": "Assessor",
     "name": "Jason Smith",
     "phone": "304-367-5404",
+    "fax": "304-366-6532",
     "email": "jsmith@wvassessor.com"
    },
    {
     "office": "Sheriff",
     "name": "Roger Cunningham",
     "phone": "304-367-5379",
+    "fax": "304-367-5304",
     "email": "sheriffrcunningham@marioncountywv.com"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Jeff Freeman",
     "phone": "304-367-5380",
+    "fax": "304-368-0930",
     "email": "jfreeman@marioncountywv.com"
    },
    {
@@ -1548,13 +1652,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Marion",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54051": {
   "county": "Marshall County",
   "body": "Marshall County Commission",
   "kind": "commission",
   "boardPhone": "304-845-0482",
+  "boardFax": "304-843-1074",
   "boardAddress": "600 Seventh St., Moundsville, WV 26041",
   "seats": [
    {
@@ -1581,12 +1686,14 @@
     "office": "County Clerk",
     "name": "Connie Howard",
     "phone": "304-845-1220",
+    "fax": "304-845-5891",
     "email": "choward@marshallcountywv.gov"
    },
    {
     "office": "Circuit Clerk",
     "name": "Joe Rucki",
     "phone": "304-845-2130",
+    "fax": "304-843-3948",
     "email": "Joe.Rucki@courtswv.gov"
    },
    {
@@ -1599,12 +1706,14 @@
     "office": "Sheriff",
     "name": "Michael \"Mike\" Dougherty",
     "phone": "304-843-1500",
+    "fax": "304-843-1551",
     "email": "Mdougherty@marshallcountywv.gov"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Joe Canestraro",
     "phone": "304-845-3580",
+    "fax": "304-843-0320",
     "email": "Jcanestraro@marshallcountywv.gov"
    },
    {
@@ -1616,7 +1725,7 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Marshall",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54053": {
   "county": "Mason County",
@@ -1669,12 +1778,13 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Mason",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54047": {
   "county": "McDowell County",
   "body": "McDowell County Commission",
   "kind": "commission",
+  "boardFax": "304 436-8572",
   "boardEmail": "jennifer.wimmer@mcdowellcountywv.gov",
   "seats": [
    {
@@ -1699,29 +1809,34 @@
    {
     "office": "County Clerk",
     "name": "Donald Hicks",
-    "phone": "304 436-8544"
+    "phone": "304 436-8544",
+    "fax": "304 436-8576"
    },
    {
     "office": "Circuit Clerk",
     "name": "Francine Spencer",
-    "phone": "304 436-8560"
+    "phone": "304 436-8560",
+    "fax": "304 436-6994"
    },
    {
     "office": "Assessor",
     "name": "Sherry Burton",
     "phone": "304 436-8528",
+    "fax": "304 436-5230",
     "email": "sburton1@assessor.state.wv.us"
    },
    {
     "office": "Sheriff",
     "name": "James \"Boomer\" Muncy",
     "phone": "304 436-8523",
+    "fax": "304 436-8578",
     "email": "james.muncy@leo.gov"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Brittany Puckett",
     "phone": "304 436-8551",
+    "fax": "304 436-8573",
     "email": "mcdowell.prosecutor@gmail.com"
    },
    {
@@ -1732,12 +1847,13 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=McDowell",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54055": {
   "county": "Mercer County",
   "body": "Mercer County Commission",
   "kind": "commission",
+  "boardFax": "304-487-8370",
   "boardEmail": "mercercocommission@frontiernet.net",
   "boardAddress": "1501 West Main Street, Suite 210, Princeton, WV 24740",
   "seats": [
@@ -1765,30 +1881,35 @@
     "office": "County Clerk",
     "name": "Verlin Moye",
     "phone": "304-487-8338",
+    "fax": "304-487-9842",
     "email": "mercercounty@wvsos.com"
    },
    {
     "office": "Circuit Clerk",
     "name": "Julie Ball",
     "phone": "304-487-8371",
+    "fax": "304-425-1598",
     "email": "julie.ball@courtswv.gov"
    },
    {
     "office": "Assessor",
     "name": "Tommy Bailey",
     "phone": "304-487-8397",
+    "fax": "304-487-8399",
     "email": "Tommy.Bailey@mercercountywv.org"
    },
    {
     "office": "Sheriff",
     "name": "Alan Christian",
     "phone": "304-487-8364",
+    "fax": "304-487-8366",
     "email": "achristian@wvmcs.org"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Brian Cochran",
     "phone": "(304) 487-8360",
+    "fax": "304-487-8357",
     "email": "briancochranmcpa@gmail.com"
    },
    {
@@ -1799,12 +1920,13 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Mercer",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54057": {
   "county": "Mineral County",
   "body": "Mineral County Commission",
   "kind": "commission",
+  "boardFax": "304-788-4109",
   "boardAddress": "150 Armstrong Street, Keyser, WV 26726",
   "seats": [
    {
@@ -1851,12 +1973,14 @@
     "office": "Sheriff",
     "name": "Joel Whisner",
     "phone": "304-788-0341",
+    "fax": "304-788-4771",
     "email": "jewhisner@mineralsheriff.com"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Charlie Johnson",
-    "phone": "304-788-0300"
+    "phone": "304-788-0300",
+    "fax": "304-788-0768"
    },
    {
     "office": "Surveyor",
@@ -1866,13 +1990,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Mineral",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54059": {
   "county": "Mingo County",
   "body": "Mingo County Commission",
   "kind": "commission",
   "boardPhone": "304-235-0380",
+  "boardFax": "304-235-0328",
   "boardAddress": "78 East 2Nd Ave, Williamson, WV 25661",
   "seats": [
    {
@@ -1899,28 +2024,33 @@
     "office": "County Clerk",
     "name": "Larry (Yogi) Croaff",
     "phone": "304-235-0330",
+    "fax": "304-235-0565",
     "email": "yogic30@yahoo.com"
    },
    {
     "office": "Circuit Clerk",
     "name": "Lonnie Hannah",
-    "phone": "304-235-0320"
+    "phone": "304-235-0320",
+    "fax": "304-235-0326"
    },
    {
     "office": "Assessor",
     "name": "Beth Cisco",
+    "fax": "304-235-0424",
     "email": "bcisco@assessor.state.wv.us"
    },
    {
     "office": "Sheriff",
     "name": "Joe Smith",
     "phone": "304-235-0300",
+    "fax": "304-235-0436",
     "email": "wvarney@mingocountywv.com"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Ricky/Brock Mounts",
     "phone": "304-235-0350",
+    "fax": "304-235-0567",
     "email": "mingo.prosecutor@gmail.com"
    },
    {
@@ -1931,13 +2061,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Mingo",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54061": {
   "county": "Monongalia County",
   "body": "Monongalia County Commission",
   "kind": "commission",
   "boardPhone": "(304) 291-7257",
+  "boardFax": "(304) 284-7366",
   "boardAddress": "243 High St Rm 202, Morgantown, WV 26505",
   "seats": [
    {
@@ -1961,6 +2092,7 @@
     "office": "County Clerk",
     "name": "Carye Blaney",
     "phone": "(304) 291-7230",
+    "fax": "(304) 291-7233",
     "email": "clerk@monongaliacountyclerk.com"
    },
    {
@@ -1993,13 +2125,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Monongalia",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54063": {
   "county": "Monroe County",
   "body": "Monroe County Commission",
   "kind": "commission",
   "boardPhone": "304-772-3096 ext 3",
+  "boardFax": "304-772-4191",
   "boardAddress": "350 Main Street, Union, WV 24983",
   "seats": [
    {
@@ -2031,24 +2164,28 @@
     "office": "Circuit Clerk",
     "name": "Daniel Tickle Ii",
     "phone": "304-772-3096 ext 4",
+    "fax": "304-772-4497",
     "email": "daniel.tickle@courtswv.gov"
    },
    {
     "office": "Assessor",
     "name": "Sarah Martin",
     "phone": "304-772-3096 ext 2",
+    "fax": "304-772-4087",
     "email": "smartin@assessor.state.wv.us"
    },
    {
     "office": "Sheriff",
     "name": "Michael Heller",
     "phone": "304-772-3096 ext 1",
+    "fax": "304-772-5051",
     "email": "mheller@monroecountywv.gov"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Justin St. Clair",
     "phone": "304-772-0598",
+    "fax": "304-772-4056",
     "email": "jstclair@monroecountywv.gov"
    },
    {
@@ -2059,13 +2196,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Monroe",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54065": {
   "county": "Morgan County",
   "body": "Morgan County Commission",
   "kind": "commission",
   "boardPhone": "304-258-8540",
+  "boardFax": "304-258-7305",
   "boardAddress": "77 Fairfax Street, Berkeley Springs, WV 25411",
   "seats": [
    {
@@ -2092,30 +2230,35 @@
     "office": "County Clerk",
     "name": "Kimberly Nickles",
     "phone": "304-258-8547",
+    "fax": "304-258-8545",
     "email": "knickles@morgancountywv.gov"
    },
    {
     "office": "Circuit Clerk",
     "name": "Melanie Shambaugh",
     "phone": "304-258-8554",
+    "fax": "304-258-7319",
     "email": "melanie.shambaugh@courtswv.gov"
    },
    {
     "office": "Assessor",
     "name": "Debbie Weaver",
     "phone": "304-258-8570",
+    "fax": "304-258-7308",
     "email": "dweaver1@assessor.state.wv.us"
    },
    {
     "office": "Sheriff",
     "name": "Johnnie Walter",
     "phone": "304-258-1067",
+    "fax": "304-258-8630",
     "email": "jwalter@morgancountywv.gov"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Dan James",
     "phone": "304-258-8621",
+    "fax": "304-258-8638",
     "email": "djamesmcpa@outlook.com"
    },
    {
@@ -2126,13 +2269,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Morgan",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54067": {
   "county": "Nicholas County",
   "body": "Nicholas County Commission",
   "kind": "commission",
   "boardPhone": "304-872-7830",
+  "boardFax": "304-872-9602",
   "boardAddress": "700 Main Street Suite 2, Summersville, WV 26651",
   "seats": [
    {
@@ -2159,23 +2303,27 @@
     "office": "County Clerk",
     "name": "Robert Painter II",
     "phone": "304-872-7820",
+    "fax": "304-872-9600",
     "email": "paintercpa@gmail.com"
    },
    {
     "office": "Circuit Clerk",
     "name": "Debbie Facemire",
     "phone": "304-872-7810",
+    "fax": "304-872-7863",
     "email": "deborahr.facemire@courtswv.gov"
    },
    {
     "office": "Assessor",
     "name": "Betty Griffin",
-    "phone": "304-872-7800"
+    "phone": "304-872-7800",
+    "fax": "304-872-7801"
    },
    {
     "office": "Sheriff",
     "name": "John W \"Johnny\" Evans Jr",
-    "phone": "304-872-7880"
+    "phone": "304-872-7880",
+    "fax": "304-872-7869"
    },
    {
     "office": "Prosecuting Attorney",
@@ -2190,13 +2338,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Nicholas",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54069": {
   "county": "Ohio County",
   "body": "Ohio County Commission",
   "kind": "commission",
   "boardPhone": "304-234-3628",
+  "boardFax": "304-234-3827",
   "boardAddress": "1500 Chapline St #215, Wheeling, WV 26003",
   "seats": [
    {
@@ -2222,24 +2371,28 @@
    {
     "office": "County Clerk",
     "name": "Michael Kelly",
-    "phone": "304-234-3656"
+    "phone": "304-234-3656",
+    "fax": "304-234-3829"
    },
    {
     "office": "Circuit Clerk",
     "name": "Brenda Miller",
     "phone": "304-234-3611",
+    "fax": "304-232-0550",
     "email": "brenda.miller@courtswv.gov"
    },
    {
     "office": "Assessor",
     "name": "Tiffany Hoffman",
     "phone": "304-234-3626",
+    "fax": "304-232-0293",
     "email": "thoffman@wvassessor.com"
    },
    {
     "office": "Sheriff",
     "name": "Nelson Croft",
     "phone": "304-234-3680",
+    "fax": "304-237-3759",
     "email": "ncroft@ohcoso.com"
    },
    {
@@ -2257,13 +2410,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Ohio",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54071": {
   "county": "Pendleton County",
   "body": "Pendleton County Commission",
   "kind": "commission",
   "boardPhone": "(304) 358-7573",
+  "boardFax": "(304) 358-2473",
   "boardEmail": "karenp@pendletoncountywv.gov",
   "boardAddress": "100 S. Main Street, Franklin, WV 26807",
   "seats": [
@@ -2294,6 +2448,7 @@
     "office": "Circuit Clerk",
     "name": "Shalee Wilburn",
     "phone": "(304) 358-7067",
+    "fax": "(304) 358-2152",
     "email": "shalee.wilburn@courtswv.gov"
    },
    {
@@ -2306,12 +2461,14 @@
     "office": "Sheriff",
     "name": "Bradley Kimble",
     "phone": "(304) 358-2214",
+    "fax": "(304) 358-3293",
     "email": "pcsdlaw@pendletoncountywv.gov"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "April Mallow",
     "phone": "(304) 902-7104",
+    "fax": "(304) 902-7106",
     "email": "pcpa@pendletoncountywv.gov"
    },
    {
@@ -2322,7 +2479,7 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Pendleton",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54073": {
   "county": "Pleasants County",
@@ -2379,13 +2536,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Pleasants",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54075": {
   "county": "Pocahontas County",
   "body": "Pocahontas County Commission",
   "kind": "commission",
   "boardPhone": "304-799-6063",
+  "boardFax": "304-799-6947",
   "boardEmail": "Pocahontas.Commission@outlook.com",
   "boardAddress": "900 Tenth Avenue, Marlinton, WV 24954",
   "seats": [
@@ -2416,24 +2574,28 @@
     "office": "Circuit Clerk",
     "name": "Connie Carr",
     "phone": "304-799-4604",
+    "fax": "304-799-0833",
     "email": "Connie.Carr@courtswv.gov"
    },
    {
     "office": "Assessor",
     "name": "Johnny Pritt",
     "phone": "304-799-4750",
+    "fax": "304-799-6132",
     "email": "jpritt@wvassessor.com"
    },
    {
     "office": "Sheriff",
     "name": "Troy Mccoy",
     "phone": "304-799-4710",
+    "fax": "304-799-2326",
     "email": "tamccoy@sheriff.state.wv.us"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Laura Finch",
-    "phone": "304-799-6424"
+    "phone": "304-799-6424",
+    "fax": "304-799-6809"
    },
    {
     "office": "Surveyor",
@@ -2443,13 +2605,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Pocahontas",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54077": {
   "county": "Preston County",
   "body": "Preston County Commission",
   "kind": "commission",
   "boardPhone": "304-329-1805",
+  "boardFax": "304-329-3192",
   "boardAddress": "106 W Main St. Suite 202, Kingwood, WV 26537",
   "seats": [
    {
@@ -2476,6 +2639,7 @@
     "office": "County Clerk",
     "name": "Linda Huggins",
     "phone": "304-329-0070",
+    "fax": "304-329-0198",
     "email": "lhuggins@prestoncountywv.gov"
    },
    {
@@ -2494,31 +2658,35 @@
     "office": "Sheriff",
     "name": "Scott Spiker",
     "phone": "304-329-1611",
+    "fax": "304-329-2764",
     "email": "sspiker@prestonsheriff.net"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "James E. Shay Jr.",
     "phone": "304-329-1885",
+    "fax": "304-329-0372",
     "email": "jshay@prestoncountywv.gov"
    },
    {
     "office": "Surveyor",
     "name": "Kenneth Moran",
     "phone": "304-288-9499",
+    "fax": "304-329-3000",
     "email": "kmoran@prosurvey.com"
    }
   ],
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Preston",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54079": {
   "county": "Putnam County",
   "body": "Putnam County Commission",
   "kind": "commission",
   "boardPhone": "304-586-0201",
+  "boardFax": "304-586-0211",
   "boardAddress": "12093 Winfield Rd, Winfield, WV 25213",
   "seats": [
    {
@@ -2545,30 +2713,35 @@
     "office": "County Clerk",
     "name": "Brian Wood",
     "phone": "304-586-0202",
+    "fax": "304-586-0280",
     "email": "bwood@putnamwv.org"
    },
    {
     "office": "Circuit Clerk",
     "name": "Stephanie Smith",
     "phone": "304-586-0203",
+    "fax": "304-586-0221",
     "email": "Stephanie.Smith@courtswv.gov"
    },
    {
     "office": "Assessor",
     "name": "Gary Warner",
     "phone": "304-586-0206",
+    "fax": "304-586-0226",
     "email": "gwarner@wvassessor.com"
    },
    {
     "office": "Sheriff",
     "name": "Bobby Eggleton",
     "phone": "304-586-0256",
+    "fax": "304-586-0260",
     "email": "beggleton@putnamwv.org"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Kris Raynes",
     "phone": "304-586-0205",
+    "fax": "304-586-0269",
     "email": "kraynes@putnamwv.org"
    },
    {
@@ -2579,13 +2752,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Putnam",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54081": {
   "county": "Raleigh County",
   "body": "Raleigh County Commission",
   "kind": "commission",
   "boardPhone": "304-255-9146",
+  "boardFax": "304-255-9166",
   "boardEmail": "ralcom@raleighcounty.com",
   "boardAddress": "116 1/2 N. Heber St, Beckley, WV 25801",
   "seats": [
@@ -2610,28 +2784,33 @@
     "office": "County Clerk",
     "name": "Scott Van Meter",
     "phone": "304-255-9126",
+    "fax": "304-252-8698",
     "email": "sfvanmeterclerk@raleighcounty.com"
    },
    {
     "office": "Circuit Clerk",
     "name": "Brianne Steele",
-    "phone": "304-255-9135"
+    "phone": "304-255-9135",
+    "fax": "304-255-9353"
    },
    {
     "office": "Assessor",
     "name": "Linda Sumner",
     "phone": "304-255-9179",
+    "fax": "304-255-9111",
     "email": "lsumner@wvassessor.com"
    },
    {
     "office": "Sheriff",
     "name": "Frank Priddy",
-    "phone": "304-255-9162"
+    "phone": "304-255-9162",
+    "fax": "304-255-9307"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Tom Truman",
-    "phone": "304-255-9148"
+    "phone": "304-255-9148",
+    "fax": "304-255-9168"
    },
    {
     "office": "Surveyor",
@@ -2641,13 +2820,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Raleigh",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54083": {
   "county": "Randolph County",
   "body": "Randolph County Commission",
   "kind": "commission",
   "boardPhone": "304-636-2057",
+  "boardFax": "304-630-1125",
   "boardAddress": "4 Randolph Avenue, Elkins, WV 26241",
   "seats": [
    {
@@ -2674,29 +2854,34 @@
     "office": "County Clerk",
     "name": "Brenda Wiseman",
     "phone": "304-636-0543",
+    "fax": "304-636-0544",
     "email": "bwiseman@randolphctywv.org"
    },
    {
     "office": "Circuit Clerk",
     "name": "Philip Riggleman",
     "phone": "304-636-2765",
+    "fax": "304-637-3700",
     "email": "phil.riggleman@courtswv.gov"
    },
    {
     "office": "Assessor",
     "name": "Lance Marcum",
     "phone": "304-636-2114",
+    "fax": "304-636-9474",
     "email": "lmarcum@assessor.state.wv.us"
    },
    {
     "office": "Sheriff",
     "name": "Robert (Rob) Elbon, Jr.",
-    "phone": "304-636-2100"
+    "phone": "304-636-2100",
+    "fax": "304-636-2093"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Michael Parker",
     "phone": "304-636-2053",
+    "fax": "304-636-4198",
     "email": "mparker@rcpwv.com"
    },
    {
@@ -2709,13 +2894,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Randolph",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54085": {
   "county": "Ritchie County",
   "body": "Ritchie County Commission",
   "kind": "commission",
   "boardPhone": "304-643-2164",
+  "boardFax": "304-643-2906",
   "boardAddress": "115 E Main Street, Harrisville, WV 26362",
   "seats": [
    {
@@ -2769,13 +2955,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Ritchie",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54087": {
   "county": "Roane County",
   "body": "Roane County Commission",
   "kind": "commission",
   "boardPhone": "304-927-0078",
+  "boardFax": "304-927-0079",
   "boardAddress": "200 Main Street, Spencer, WV 25276",
   "seats": [
    {
@@ -2807,24 +2994,28 @@
     "office": "Circuit Clerk",
     "name": "Andrea Stockner",
     "phone": "304-927-2750",
+    "fax": "304-927-2164",
     "email": "andrea.stockner@courtswv.gov"
    },
    {
     "office": "Assessor",
     "name": "Emily Westfall",
     "phone": "304-927-3020",
+    "fax": "304-927-4499",
     "email": "ewestfall@wvassessor.com"
    },
    {
     "office": "Sheriff",
     "name": "Philip Dever",
     "phone": "304-927-2540",
+    "fax": "304-927-4160",
     "email": "pdever@sheriff.state.wv.us"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Daniel Minardi",
     "phone": "304-927-2091",
+    "fax": "304-927-4165",
     "email": "dfminardi@gmail.com"
    },
    {
@@ -2835,7 +3026,7 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Roane",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54089": {
   "county": "Summers County",
@@ -2897,13 +3088,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Summers",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54091": {
   "county": "Taylor County",
   "body": "Taylor County Commission",
   "kind": "commission",
   "boardPhone": "304-265-5450",
+  "boardFax": "304-265-5787",
   "boardAddress": "128 West Main St Annex 2, Grafton, WV 26354",
   "seats": [
    {
@@ -2929,28 +3121,33 @@
     "office": "County Clerk",
     "name": "Jaron Freeman",
     "phone": "304-265-1401",
+    "fax": "304-265-2889",
     "email": "jfreeman.clerktc@icloud.com"
    },
    {
     "office": "Circuit Clerk",
     "name": "Vonda Reneman",
-    "phone": "304-265-2480"
+    "phone": "304-265-2480",
+    "fax": "304-265-1404"
    },
    {
     "office": "Assessor",
     "name": "Christa Kinsey",
     "phone": "304-265-2420",
+    "fax": "304-265-8010",
     "email": "ckinsey@wvassessor.com"
    },
    {
     "office": "Sheriff",
     "name": "Randy Durrett",
-    "phone": "304-265-3428"
+    "phone": "304-265-3428",
+    "fax": "304-265-3016"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "John Bord",
     "phone": "304-265-3211",
+    "fax": "304-265-2697",
     "email": "prosattytayco@aol.com"
    },
    {
@@ -2962,13 +3159,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Taylor",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54093": {
   "county": "Tucker County",
   "body": "Tucker County Commission",
   "kind": "commission",
   "boardPhone": "304-478-2866 ext.1207",
+  "boardFax": "304-478-2446",
   "boardAddress": "211 1St St, Suite 307, Parsons, WV 26287",
   "seats": [
    {
@@ -2995,30 +3193,35 @@
     "office": "County Clerk",
     "name": "Sherry Simmons",
     "phone": "304-478-2414",
+    "fax": "304-478-2217",
     "email": "countyclerk@tuckercountycommission.com"
    },
    {
     "office": "Circuit Clerk",
     "name": "Sharon Moats",
     "phone": "304-478-2606",
+    "fax": "304-478-4464",
     "email": "sharon.moats@courtswv.gov"
    },
    {
     "office": "Assessor",
     "name": "Greg Stevens",
     "phone": "304-478-3727",
+    "fax": "304-478-6223",
     "email": "gstevens@tuckerassessor.com"
    },
    {
     "office": "Sheriff",
     "name": "Jacob \"Jake\" Kopec",
     "phone": "304-478-2321",
+    "fax": "304-478-4819",
     "email": "sheriff@tuckercountycommission.com"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Savannah Hull Wilkins",
     "phone": "304-478-3511 ext.7003",
+    "fax": "304-478-3674",
     "email": "swilkins@tuckercountycommission.com"
    },
    {
@@ -3029,12 +3232,13 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Tucker",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54095": {
   "county": "Tyler County",
   "body": "Tyler County Commission",
   "kind": "commission",
+  "boardFax": "304-758-2126",
   "boardAddress": "P.O. Box 66, Middlebourne, WV 26149",
   "seats": [
    {
@@ -3068,24 +3272,28 @@
     "office": "Circuit Clerk",
     "name": "Candy L. Warner",
     "phone": "304-758-4811 ext. 2",
+    "fax": "304-758-4008",
     "email": "candy.warner@courtswv.gov"
    },
    {
     "office": "Assessor",
     "name": "Lisa J. Jackson",
     "phone": "304-758-4781 ext. 1",
+    "fax": "304-758-4558",
     "email": "ljackson@wvassessor.com"
    },
    {
     "office": "Sheriff",
     "name": "Dean Pratt",
     "phone": "304-758-4201",
+    "fax": "304-758-0754",
     "email": "dpratt202@live.com"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "D. Luke Furbee",
     "phone": "304-758-2860",
+    "fax": "304-758-2895",
     "email": "dlfurbee@court.state.wv.us"
    },
    {
@@ -3098,13 +3306,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Tyler",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54097": {
   "county": "Upshur County",
   "body": "Upshur County Commission",
   "kind": "commission",
   "boardPhone": "(304) 472-0535",
+  "boardFax": "(304) 473-2802",
   "boardAddress": "91 W Main Street, Suite 101, Buckhannon, WV 26201",
   "seats": [
    {
@@ -3132,48 +3341,55 @@
     "office": "County Clerk",
     "name": "Carol Smith",
     "phone": "(304) 472-1068",
+    "fax": "(304) 472-1029",
     "email": "cjsmith@upshurcounty.org"
    },
    {
     "office": "Circuit Clerk",
     "name": "Brian Gaudet",
     "phone": "(304) 472-2370",
+    "fax": "(304) 473-2855",
     "email": "bpgaudet@upshurcounty.org"
    },
    {
     "office": "Assessor",
     "name": "Dustin Zickefoose",
     "phone": "(304) 472-4650",
+    "fax": "(304) 472-1421",
     "email": "dwzickefoose@upshurcounty.org"
    },
    {
     "office": "Sheriff",
     "name": "John Coffman",
     "phone": "(304) 472-1182",
+    "fax": "(304) 472-4547",
     "email": "jmcoffman@upshurcounty.org"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Bryan Hinkle",
     "phone": "(304) 472-9699",
+    "fax": "(304) 472-1452",
     "email": "bshinkle@upshurcounty.org"
    },
    {
     "office": "Surveyor",
     "name": "Dale Bennett",
-    "phone": "(304) 472-0817"
+    "phone": "(304) 472-0817",
+    "fax": "(304) 472-0469"
    }
   ],
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Upshur",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54099": {
   "county": "Wayne County",
   "body": "Wayne County Commission",
   "kind": "commission",
   "boardPhone": "304-272-6350",
+  "boardFax": "304-272-5318",
   "seats": [
    {
     "seat": "Commissioner",
@@ -3205,6 +3421,7 @@
     "office": "Circuit Clerk",
     "name": "Reggie Thompson",
     "phone": "304-272-6360",
+    "fax": "304-272-3496",
     "email": "regina.thompson@courtswv.gov"
    },
    {
@@ -3217,12 +3434,14 @@
     "office": "Sheriff",
     "name": "Charles \"Eddie\" Bradshaw",
     "phone": "304-272-6478",
+    "fax": "304-272-5200",
     "email": "ebradshawpdwv@gmail.com"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Richard Thompson",
     "phone": "304-272-6395",
+    "fax": "304-272-3296",
     "email": "waynepa@hotmail.com"
    },
    {
@@ -3235,13 +3454,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Wayne",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54101": {
   "county": "Webster County",
   "body": "Webster County Commission",
   "kind": "commission",
   "boardPhone": "(304) 847-5780",
+  "boardFax": "(304) 847-7755",
   "boardAddress": "2 Court Square, Room G-1, Webster Springs, WV 262881049",
   "seats": [
    {
@@ -3274,24 +3494,28 @@
     "office": "Circuit Clerk",
     "name": "Keith G. Stout",
     "phone": "(304) 847-2421",
+    "fax": "(304) 847-2062",
     "email": "webstercountycircuitclerk@yahoo.com"
    },
    {
     "office": "Assessor",
     "name": "Bruce M. Green",
     "phone": "(304) 847-2110",
+    "fax": "(304) 847-5371",
     "email": "green@assessor.state.wv.us"
    },
    {
     "office": "Sheriff",
     "name": "Richard J. Clayton",
     "phone": "(304) 847-2006",
+    "fax": "(304) 847-2647",
     "email": "webcosd300@yahoo.com"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Mary E. Snead",
     "phone": "(304) 847-7164",
+    "fax": "(304) 847-2173",
     "email": "Beth.Snead@webstercountywv.com"
    },
    {
@@ -3302,13 +3526,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Webster",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54103": {
   "county": "Wetzel County",
   "body": "Wetzel County Commission",
   "kind": "commission",
   "boardPhone": "304-455-8801",
+  "boardFax": "304-455-4450",
   "boardAddress": "255 Main Street, New Martinsville, WV 26155",
   "seats": [
    {
@@ -3336,24 +3561,28 @@
     "office": "County Clerk",
     "name": "Jessica Davis",
     "phone": "304-455-8205",
+    "fax": "304-455-5256",
     "email": "jdavis@wetzelwv.com"
    },
    {
     "office": "Circuit Clerk",
     "name": "Lori Mccoy",
     "phone": "304-455-8234",
+    "fax": "304-455-1069",
     "email": "lori.mccoy@courtswv.gov"
    },
    {
     "office": "Assessor",
     "name": "Scott Lemley",
     "phone": "304-455-8216",
+    "fax": "304-455-6823",
     "email": "slemley@wvassessor.com"
    },
    {
     "office": "Sheriff",
     "name": "Eric Daugherty",
     "phone": "304-455-8231",
+    "fax": "304-447-2055",
     "email": "edaugherty@wetzelsheriff.com"
    },
    {
@@ -3370,13 +3599,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Wetzel",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54105": {
   "county": "Wirt County",
   "body": "Wirt County Commission",
   "kind": "commission",
   "boardPhone": "304-275-4271",
+  "boardFax": "304-275-3418",
   "boardAddress": "Washington Street, Elizabeth, WV 26143",
   "seats": [
    {
@@ -3403,22 +3633,26 @@
    {
     "office": "Circuit Clerk",
     "name": "Carol Frame",
-    "phone": "304-275-6597"
+    "phone": "304-275-6597",
+    "fax": "304-275-3230"
    },
    {
     "office": "Assessor",
     "name": "D. Keith Wilson",
-    "phone": "304-275-3192"
+    "phone": "304-275-3192",
+    "fax": "304-275-3653"
    },
    {
     "office": "Sheriff",
     "name": "Michael Mcfee",
-    "phone": "304-275-4222"
+    "phone": "304-275-4222",
+    "fax": "304-275-3500"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Austin Grimmett",
-    "phone": "304-275-8901"
+    "phone": "304-275-8901",
+    "fax": "304-275-3759"
    },
    {
     "office": "Surveyor",
@@ -3428,13 +3662,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Wirt",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54107": {
   "county": "Wood County",
   "body": "Wood County Commission",
   "kind": "commission",
   "boardPhone": "304-424-1984",
+  "boardFax": "304-424-0194",
   "boardAddress": "1 Court Square Suite 203, Parkersburg, WV 26101",
   "seats": [
    {
@@ -3460,30 +3695,35 @@
    {
     "office": "County Clerk",
     "name": "Joe Gonzales",
-    "phone": "304-424-1850"
+    "phone": "304-424-1850",
+    "fax": "304-424-1982"
    },
    {
     "office": "Circuit Clerk",
     "name": "Celeste Ridgway",
     "phone": "304-424-1700",
+    "fax": "304-424-1804",
     "email": "cridgway@woodcountywv.com"
    },
    {
     "office": "Assessor",
     "name": "John Kelly",
     "phone": "304-424-1888",
+    "fax": "304-424-0185",
     "email": "jrkelly@woodcountywv.com"
    },
    {
     "office": "Sheriff",
     "name": "Rick Woodyard",
     "phone": "304-424-1834",
+    "fax": "304-424-1832",
     "email": "rwoodyard@woodcountywv.com"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Pat Lefebure",
     "phone": "304-424-1776",
+    "fax": "304-424-1785",
     "email": "plefebure@woodcountywv.com"
    },
    {
@@ -3495,13 +3735,14 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Wood",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  },
  "54109": {
   "county": "Wyoming County",
   "body": "Wyoming County Commission",
   "kind": "commission",
   "boardPhone": "304-732-8000",
+  "boardFax": "304-732-9659",
   "boardAddress": "24 Main Avenue, Pineville, WV 24849",
   "seats": [
    {
@@ -3532,23 +3773,27 @@
    },
    {
     "office": "Circuit Clerk",
-    "name": "Tony Paynter"
+    "name": "Tony Paynter",
+    "fax": "304-732-7262"
    },
    {
     "office": "Assessor",
     "name": "Mike E Cook",
     "phone": "304-732-8000 EXT 2330",
+    "fax": "304-732-7158",
     "email": "mecook@assessor.state.wv.us"
    },
    {
     "office": "Sheriff",
     "name": "Bradley G Ellison",
     "phone": "304-732-8000 EXT 101",
+    "fax": "304-732-5158",
     "email": "brad.ellison@wycowv.com"
    },
    {
     "office": "Prosecuting Attorney",
     "name": "Gregory Bishop",
+    "fax": "304-732-6052",
     "email": "greg.bishop@wyomingcountyprosecutor.com"
    },
    {
@@ -3561,6 +3806,6 @@
   "year": 2025,
   "source": "the West Virginia Secretary of State's 2025 directory of county officials",
   "sourceUrl": "https://apps.sos.wv.gov/elections/Officials/?Year=2025&County=Wyoming",
-  "read": "2026-12-17"
+  "read": "2026-12-31"
  }
 }

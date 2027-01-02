@@ -239,8 +239,11 @@ ROLE = re.compile(r"\b(Chair(?:man|woman|person)?(?:\s+Pro[- ]Tem(?:pore)?)?|"
 # a one-letter "C:" or "(c)" is written out as the word). The first number is
 # `phone`, any further ones `phonesExtra`, in the page's order. What stays out:
 #
-#   - a number labelled as a fax, and every number of that person printed both
-#     as a fax and as something else (one line cannot be both);
+#   - a number labelled as a fax, from `phone` and `phonesExtra`, and every
+#     number of that person printed both as a fax and as something else (one
+#     line cannot be both). Since Adam's ruling of 2026-12-29 ("publish fax
+#     numbers", every state) the fax itself ships as the member's `fax`, under
+#     the same office test (settle_phones);
 #   - every number of a member whose tel: link dials something other than the
 #     number printed beside it, because the page then says two different
 #     things and nothing here can tell which one is meant;
@@ -290,6 +293,14 @@ _TOKEN = re.compile(
 
 class Withheld(str):
     """Why a member's printed numbers are not kept; never a number itself."""
+
+
+class Phones(list):
+    """read_phones' answer: the telephone numbers, with the fax numbers the
+    same fragment prints as `.fax`, which member() keeps as the record's fax.
+    A parser that joins two answers into a plain list drops the faxes, and
+    the member then carries none rather than a wrong one."""
+    fax = ()
 
 
 def _phone_text(fragment):
@@ -416,7 +427,7 @@ def read_phones(fragment, strict=False):
         if pending is not None and strict:
             raise ValueError("a phone label with no number after it")
     faxes = [n for label, n in found if label == "fax"]
-    out, seen = [], []
+    out, seen = Phones(), []
     for label, number in found:
         if label == "fax" or any(same_number(number, f) for f in faxes):
             continue
@@ -424,6 +435,13 @@ def read_phones(fragment, strict=False):
             continue
         seen.append(number)
         out.append("%s %s" % (label, number) if label else number)
+    # A number printed as a fax and as something else is neither (above).
+    kept = []
+    for f in faxes:
+        if not any(same_number(f, n) for lab, n in found if lab != "fax") \
+                and not any(same_number(f, k) for k in kept):
+            kept.append(f)
+    out.fax = tuple(kept)
     return out
 
 
@@ -465,10 +483,18 @@ def settle_phones(parsed, office_lines=()):
     def numbers(r):
         return [x for x in [r.get("phone")] + list(r.get("phonesExtra") or []) if x]
 
-    held = {id(r): numbers(r) for _, r in rows}
+    held = {id(r): numbers(r) + ([r["fax"]] if r.get("fax") else []) for _, r in rows}
+    for where, r in rows:
+        fax = r.get("fax")
+        if fax and (any(same_number(fax, o) for o in office_lines)
+                    or any(o is not r and any(same_number(fax, q) for q in held[id(o)])
+                           for _, o in rows)):
+            notes.append("%s, %s: a fax that is an office's, or printed for another "
+                         "member too, is left out" % (where, r.get("name")))
+            r.pop("fax")
     for where, r in rows:
         keep = []
-        for p in held[id(r)]:
+        for p in numbers(r):
             if any(same_number(p, o) for o in office_lines):
                 notes.append("%s, %s: a number that is an office's own line is left out"
                              % (where, r.get("name")))
@@ -560,6 +586,10 @@ def member(name, seat=None, role=None, email=None, phone=None, profileUrl=None,
         out["_email_withheld"] = str(email)
         email = None
     numbers = ([phone] if phone else []) + list(phones or [])
+    # One fax: a fragment printing two is not read for either.
+    faxes = getattr(phones, "fax", ())
+    if len(faxes) == 1:
+        out["fax"] = faxes[0]
     for k, v in (("seat", seat), ("role", role), ("email", email),
                  ("phone", numbers[0] if numbers else None), ("profileUrl", profileUrl)):
         if v:
@@ -581,8 +611,10 @@ def add_phones(record, phones):
         held = Withheld(record.get("_withheld") or phones)
         return member(record["name"], seat=record.get("seat"), role=record.get("role"),
                       email=email, profileUrl=record.get("profileUrl"), phones=held)
-    numbers = ([record["phone"]] if record.get("phone") else []) + \
-        list(record.get("phonesExtra") or []) + list(phones or [])
+    numbers = Phones(([record["phone"]] if record.get("phone") else []) +
+                     list(record.get("phonesExtra") or []) + list(phones or []))
+    numbers.fax = tuple(([record["fax"]] if record.get("fax") else []) +
+                        list(getattr(phones, "fax", ())))
     return member(record["name"], seat=record.get("seat"), role=record.get("role"),
                   email=email, profileUrl=record.get("profileUrl"), phones=numbers)
 
@@ -592,3 +624,31 @@ def vacant(seat=None):
     if seat:
         out["seat"] = seat
     return out
+
+
+def unnamed(seat=None):
+    """A seat the county counts as filled without naming who holds it; the
+    card prints it "Not listed" (Adam, 2026-12-18, Henry)."""
+    out = {"unnamed": True}
+    if seat:
+        out["seat"] = seat
+    return out
+
+
+def fax_selftest():
+    """The fax rules on made-up numbers; the scraper runs this before every
+    read, so a change that breaks them stops the weekly job, not a reader."""
+    p = read_phones("Cell: 931-555-0100<br>Fax: 931-555-0199")
+    assert list(p) == ["cell 931-555-0100"] and p.fax == ("931-555-0199",), "a labelled fax"
+    p = read_phones("Home 931-555-0100 Fax 931-555-0100")
+    assert list(p) == [] and p.fax == (), "a number printed as a fax and a phone is neither"
+    a = member("A B", phones=read_phones("931-555-0101 Fax: 931-555-0198"))
+    b = member("C D", phones=read_phones("931-555-0102 Fax: 931-555-0198"))
+    c = member("E F", phones=read_phones("931-555-0103 Fax: 931-555-0197"))
+    d = member("G H", phones=read_phones("931-555-0104 Fax: 931-555-0300"))
+    settle_phones({"districts": {"1": [a, b], "2": [c, d]}}, office_lines=["931-555-0300"])
+    assert "fax" not in a and "fax" not in b, "a fax two members print is the office's"
+    assert c.get("fax") == "931-555-0197", "a member's own fax is kept"
+    assert "fax" not in d, "a fax equal to an office line is the office's"
+    assert add_phones(member("X Y"), read_phones("Fax 615-555-0111")).get("fax") == \
+        "615-555-0111", "a fax on a member's own page is kept"

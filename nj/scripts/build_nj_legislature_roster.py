@@ -41,8 +41,10 @@ order, the status, the mailbox, and the office the Legislature labels
 office. A member can list a second office (address code S); it is not read,
 because the card holds one district office, and the member's page lists it.
 The committees, the photograph and the biography are never read. The contact
-link on the roster opens a web form, which is not carried. The fax number is
-never read. Every office ships only if it is labelled a District Office, has a
+link on the roster opens a web form, which is not carried. The main district
+office's fax ships as a "Fax: ..." line after its telephone (Adam, 2026-12-29:
+fax numbers are published in every state; a card prints it as text, never a
+telephone link). Every office ships only if it is labelled a District Office, has a
 street, a city in New Jersey and a five-digit ZIP code, so nothing that is not
 an office can ride along.
 
@@ -291,6 +293,13 @@ def main_office(offices, where, notes):
                      % where)
     if phone:
         lines.append(phone)
+    fax = (o.get("Fax_Number") or "").strip()
+    if PHONE_RE.match(fax):
+        if lines:
+            lines.append("Fax: " + fax)
+    elif fax:
+        notes.append("%s: the district office's fax is not printed as one number, so "
+                     "it was not carried" % where)
     return lines or None
 
 

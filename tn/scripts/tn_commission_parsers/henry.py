@@ -88,9 +88,19 @@ district this page gives (Monte Starks and Patrick Burns are given no
 appointment in it, which says nothing against them). District 2's two
 clear winners, Wiles and Elizondo, are the two names here; its third seat
 goes to the 3 November 2026 ballot described above, and until a winner is
-certified and seated it is vacant on the county's own count of 14."""
+certified and seated it is vacant on the county's own count of 14.
+
+By 16 December 2026 the site was redeployed (new bundle name) and the tab
+reads "each represented by 3 County Commissioners for a total of 15", while
+District 2 still lists Elizondo and Wiles alone. The county now counts the
+3 November seat as filled and does not say who holds it, so the short seat is
+recorded unnamed, which the card prints "Not listed" (Adam, 2026-12-18).
+The rule the parse applies: a stated total below sum(SEATS) is that many
+vacancies, as before; a stated total of sum(SEATS) over fewer names is that
+many unnamed seats; and the short districts must account for exactly the
+difference either way."""
 import re
-from ._common import member, vacant, member_email, ROLE, read_phones, Withheld
+from ._common import member, vacant, unnamed, member_email, ROLE, read_phones, Withheld
 
 COUNTY = "Henry"; FIPS = "079"
 DOMAINS = ("henrycountytn.gov", "henrycountytn.org")
@@ -173,14 +183,19 @@ def parse(pages):
                          "Commissioners' (found %r)" % total)
     stated = int(total[0])
     named = sum(len(v) for v in districts.values())
-    if stated != named:
+    full = sum(SEATS.values())
+    if stated == named:
+        fill = vacant           # the county's total leaves these seats empty
+    elif stated == full and named < stated:
+        fill = unnamed          # counted as filled, holder not named
+    else:
         raise ValueError("the tab says %d commissioners and the roster lists %d" % (stated, named))
     short = {d: SEATS[d] - len(v) for d, v in districts.items() if len(v) < SEATS[d]}
     if any(len(v) > SEATS[d] for d, v in districts.items()):
         raise ValueError("a district lists more members than it elects")
-    if sum(short.values()) != sum(SEATS.values()) - stated:
-        raise ValueError("short districts %s do not account for the %d unfilled seats"
-                         % (short, sum(SEATS.values()) - stated))
+    if sum(short.values()) != full - named:
+        raise ValueError("short districts %s do not account for the %d seats not named"
+                         % (short, full - named))
     for d, n in short.items():
-        districts[d].extend(vacant() for _ in range(n))
+        districts[d].extend(fill() for _ in range(n))
     return {"districts": districts, "atLarge": []}

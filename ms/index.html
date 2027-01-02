@@ -14810,9 +14810,15 @@ function initMississippiExplorer() {
     a.href = "tel:" + dial;
     return a;
   }
+  // "Fax 217-555-0100" for a fax as the source printed it, a leading "Fax"
+  // or "F:" label dropped so the word is not said twice; null when empty.
+  function cardFaxText(fax) {
+    var text = fax == null ? "" : String(fax).replace(/^\s*\(?(?:fax|f)\s*[:.)\-]?\s*/i, "").trim();
+    return /\d/.test(text) ? "Fax " + text.replace(/-/g, "‑") : null;
+  }
   function cardContactLine(spec) {
-    // spec: { phone?, phonesExtra?: [string], email?, links?: [{label, url}] }
-    // -> one wrapping line of phones / Email / external links separated by
+    // spec: { phone?, phonesExtra?: [string], fax?, email?, links?: [{label, url}] }
+    // -> one wrapping line of phones / fax / Email / external links separated by
     // middots; null when empty. phonesExtra are further numbers the source
     // prints for the same person, each as printed: a label the source gives
     // ("cell 519-3104") stays in the text, and only the digits reach the
@@ -14823,6 +14829,11 @@ function initMississippiExplorer() {
       var p = cardPhoneLink(phone);
       if (p) items.push(p);
     });
+    // A fax a government source prints ships since Adam's ruling of
+    // 2026-12-29 ("Fax all", every state), as plain text: a fax is never a
+    // tel: link, because a phone that dials a fax machine reaches nobody.
+    var fax = cardFaxText(spec.fax);
+    if (fax) items.push(cardEl("span", "card-fax", fax));
     if (spec.email) {
       var e = document.createElement("a");
       e.href = "mailto:" + String(spec.email);
@@ -14922,7 +14933,7 @@ function initMississippiExplorer() {
     return cardEl("div", "card-section-label", text);
   }
   function renderOfficeGroup(spec) {
-    // { label?, open?, offices: [{label, lines, phone?}] } — the kicker-
+    // { label?, open?, offices: [{label, lines, phone?, fax?}] } — the kicker-
     // labelled office blocks behind one <details> group (Handoff 2 §4a).
     var det = cardEl("details", "card-office-group card-row-b");
     if (spec.open === true) det.open = true; // expanders default closed
@@ -14965,6 +14976,9 @@ function initMississippiExplorer() {
           block.appendChild(phoneLine);
         }
       }
+      // a fax as text, never a tel: link (see cardContactLine)
+      var officeFax = cardFaxText(office.fax);
+      if (officeFax) block.appendChild(cardEl("div", "card-office-line", officeFax));
       list.appendChild(block);
     });
     det.appendChild(list);
@@ -15034,7 +15048,7 @@ function initMississippiExplorer() {
     return frag;
   }
   function renderLinkRow(spec) {
-    // { title?, note?, mapAddress?, mapText?, phone?, email?, links?: [{label, url}] } — a name +
+    // { title?, note?, mapAddress?, mapText?, phone?, fax?, email?, links?: [{label, url}] } — a name +
     // contact line (Handoff 2 §4c; note is a muted context line under the
     // title, and phone/email serve office-like rows such as a CAPS desk,
     // rendered under the same rules as a person's contact line).
@@ -15056,7 +15070,7 @@ function initMississippiExplorer() {
       }
       el.appendChild(noteEl);
     }
-    var contact = cardContactLine({ phone: spec.phone, email: spec.email, links: spec.links });
+    var contact = cardContactLine({ phone: spec.phone, fax: spec.fax, email: spec.email, links: spec.links });
     if (contact) el.appendChild(contact);
     return el;
   }
@@ -16427,6 +16441,8 @@ function initMississippiExplorer() {
       if (member.phonesExtra && member.phonesExtra.length) {
         person.phonesExtra = member.phonesExtra.map(String);
       }
+      // A fax the chamber prints for the member, as text (Adam, 2026-12-29).
+      if (member.fax) person.fax = String(member.fax);
       // THE MEMBER'S E-MAIL ADDRESS, where the roster carries one. Before
       // 2026-10-17 this card showed no legislator's address at all, though
       // eight states' rosters carried one for nearly every seat. Measured
@@ -17268,8 +17284,8 @@ function initMississippiExplorer() {
   }
   // A list of five seats, as person rows and the seats the directory prints
   // as vacant, each named in `label`'s word ("District 3", "Beat 3"). A
-  // person's own telephone is the one the directory prints beside that person
-  // and not the board's, which the board's office block shows instead.
+  // person's own telephone or fax is the one the directory prints beside that
+  // person and not the board's, which the board's office block shows instead.
   function msSeats(seats, label, badge) {
     var people = [];
     var vacant = [];
@@ -17281,7 +17297,8 @@ function initMississippiExplorer() {
       }
       if (!s.name) return;
       people.push({ name: String(s.name), badge: badge, note: msDistrictName(label, s.district),
-                    phone: s.phone ? String(s.phone) : null });
+                    phone: s.phone ? String(s.phone) : null,
+                    fax: s.fax ? String(s.fax) : null });
     });
     return { people: people, vacant: vacant };
   }
@@ -17306,14 +17323,15 @@ function initMississippiExplorer() {
   // The board's shared office as one office block, or null where the
   // directory prints none the builder could keep.
   function msBoardOffice(o) {
-    if (!o || !(o.boardAddress || o.boardPhone)) return null;
+    if (!o || !(o.boardAddress || o.boardPhone || o.boardFax)) return null;
     return renderOfficeGroup({
       label: "Board of supervisors' office",
       open: true,
       offices: [{
         label: "Board of supervisors",
         lines: o.boardAddress ? [String(o.boardAddress)] : [],
-        phone: o.boardPhone ? String(o.boardPhone) : null
+        phone: o.boardPhone ? String(o.boardPhone) : null,
+        fax: o.boardFax ? String(o.boardFax) : null
       }]
     });
   }
@@ -17559,7 +17577,8 @@ function initMississippiExplorer() {
         });
       } else if (seat && seat.name) {
         people.push({ name: String(seat.name), badge: "Supervisor",
-                      phone: seat.phone ? String(seat.phone) : null });
+                      phone: seat.phone ? String(seat.phone) : null,
+                      fax: seat.fax ? String(seat.fax) : null });
       } else {
         notes.push({
           label: "Supervisor",
@@ -18118,6 +18137,7 @@ function initMississippiExplorer() {
         if (m.note) notes.push(String(m.note));
         if (notes.length) person.note = notes.join(" · ");
         if (m.phone) person.phone = String(m.phone);
+        if (m.fax) person.fax = String(m.fax);
         if (m.email) person.email = String(m.email);
         return person;
       })));
@@ -19111,7 +19131,10 @@ function initMississippiExplorer() {
         rows.push(bench.elected ? {
           label: "Where these names come from",
           value: "The Secretary of State's certification of the election of 3 November " +
-            "2026" + (dated ? ", signed " + dated : "") + ", linked beside each name. " +
+            "2026" + (dated ? ", signed " + dated : "") + ", linked beside each name" +
+            (bench.members.some(function (m) { return !!m.note; })
+              ? " it names; a name with a note of its own comes from the source " +
+                "linked beside that note. " : ". ") +
             "The State of Mississippi Judiciary's " + opts.list + " still describes the " +
             "districts as they were before 1 January 2027, so its names are not used " +
             "here. " + msCourtChecked(bench.refused) + " This app names judges from " +

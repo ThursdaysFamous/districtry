@@ -317,15 +317,6 @@ ACCEPTED_DROPS = {
         50, "2026-12-03 -- six Alabama counties' commission districts are drawn on the "
             "County Commission District layer (al/scripts/build_al_commission_districts.py); "
             "50 counties still carry the flag"),
-    # Mississippi, 2026-12-15: a judge's `note` said how they came to the bench
-    # since the Judiciary's list was printed (CHANGES in
-    # ms/scripts/build_ms_judges.py). The lists of 24 November 2026 print all five
-    # such judges, so the five notes left with the entries; the one that stays is
-    # the Governor's appointee named for a 2027 district (ELECTED_2027).
-    "ms/data/app/ms-judge-roster.json:note": (
-        1, "2026-12-15 -- the Judiciary's lists of 24 November 2026 print the five "
-           "judges the builder's CHANGES table had added, so their notes left with "
-           "the table's entries; one 2027 appointee's note stays"),
     # Utah, 2026-12-03: the flag left both counties whose members are partly
     # elected by district, Salt Lake and Grand, when the County Commission
     # District layer started drawing them (ut/scripts/build_ut_commission_districts.py).
@@ -401,6 +392,15 @@ ACCEPTED_DROPS.update({
                   "24047")
 })
 
+
+# Montgomery County IL, 2026-12-31: the board page (montgomerycountyil.gov/
+# county-board/), read that day through the scraper's own robots gate, prints
+# ONE number for each of its 14 members; on the base two members carried a
+# second. The county now prints a single number per member (two of them the
+# old second number); nothing failed to fetch.
+ACCEPTED_DROPS["il/data/app/montgomery-county-board-members.json:phonesExtra"] = (
+    "2026-12-31 -- the county's board page now prints one number per member "
+    "(14 of 14 read with one number)")
 
 def records_in(payload):
     """Every dict that looks like a person/place record — one with a name.

@@ -256,9 +256,13 @@ HAND = {
         "url": "https://www.nnschools.org/board/members.html", "read": "2026-10-30",
         "why": "the results showed three current terms in South District"},
     ("735", "board", "51735-eastern"): {
-        "members": [{"name": "Carey L. Freeman"}, {"name": "Anjie Emmett"}],
-        "url": _POQUOSON, "read": "2026-10-30",
-        "why": "the results showed three current terms in the Eastern District"},
+        "members": [{"name": "Joshua Blount"}, {"name": "Anjie Emmett"}],
+        "url": _POQUOSON, "read": "2026-12-31",
+        "why": "the results showed three current terms in the Eastern District. The page, read "
+               "2026-12-31, gives Carey L. Freeman's term as ending 31 December 2026 and Anjie "
+               "Emmett's as ending in 2028; Joshua Blount won the Eastern seat on 3 November "
+               "2026 and takes office on 1 January 2027 (the page: council members take office "
+               "on the first day of January after the election)"},
     ("735", "board", "51735-western"): {
         "members": [{"name": "Debra Bunting", "role": "Vice-Mayor"},
                     {"name": "Jeanne Darby Hubbard"}],
@@ -440,10 +444,15 @@ HAND = {
         "why": "a special election filled one of the seats and the results do not say whose term"
                " it finished"},
     ("750", "board", ""): {
-        "members": [{"name": "Seth Gillespie", "role": "Vice-Mayor"}, {"name": "Kellie Artrip"},
-                    {"name": "Jessie Foster"}, {"name": "Guy Wohlford"}],
-        "url": "https://www.radfordva.gov/179/City-Council", "read": "2026-10-30",
-        "why": "the results showed four seats in 2022 and two a term before"},
+        "members": [{"name": "Kellie Artrip"}, {"name": "Guy Wohlford"},
+                    {"name": "P. Doug Kanipe"}, {"name": "Jonathan E. Stewart"}],
+        "url": "https://www.radfordva.gov/179/City-Council", "read": "2027-01-01",
+        "note": ("The city's page names Kellie Artrip and Guy Wohlford. P. Doug Kanipe and "
+                 "Jonathan E. Stewart won the council's two seats on 3 November 2026, and Seth "
+                 "Gillespie was elected mayor; all three took office on 1 January 2027."),
+        "why": "the results showed four seats in 2022 and two a term before; re-read on "
+               "2027-01-01 because the October list named the new mayor as a council member, "
+               "which left the mayor's seat empty"},
     ("750", "school", ""): {
         "members": [{"name": "Gloria Boyd", "role": "Chairperson"},
                     {"name": "Jane Swing", "role": "Vice-Chairperson"}, {"name": "Chris Calfee"},
@@ -458,6 +467,19 @@ HAND = {
                     {"name": "Joe Foley"}],
         "url": "https://www.salemva.gov/458/Council", "read": "2026-10-30",
         "why": "the results showed one seat in 2024 and three a term before"},
+    ("810", "mayor", ""): {
+        "members": [{"name": "Robert M. \"Bobby\" Dyer", "role": "Mayor"}],
+        "url": "https://clerk.virginiabeach.gov/city-council/city-council-members",
+        "read": "2027-01-01",
+        "why": "the results' mayoral history (2018, 2020, 2024) reads as a two-year term; the "
+               "page says the next mayor's election is in 2028"},
+    ("600", "board", ""): {
+        "members": [{"name": "Anthony T. Amos"}, {"name": "Stacy R. Hall"},
+                    {"name": "Rachel M. McQuillen"}, {"name": "Sandra Weber Slappey Brown"},
+                    {"name": "Kelly O'Brien"}, {"name": "María José Padmore"}],
+        "url": "https://www.fairfaxva.gov/government/mayor-city-council", "read": "2027-01-01",
+        "why": "the council's six seats are all elected every two years (the page), which the "
+               "results read as two classes of four-year terms"},
     ("810", "school", ""): {
         "members": [{"name": "Sharon Felton"}],
         "by": "Virginia Beach City Public Schools",
@@ -562,6 +584,67 @@ HAND = {
         "url": "https://www.townofluray.com/government/town-council", "read": "2026-10-30",
         "why": "the page names Ryan Dean, appointed to a seat whose elected member the results "
                "still name"},
+    # READ 2026-12-31 (Adam, 31 Dec 2026, "fix Virginia"): six towns whose
+    # seat count changed in the November 2026 results. Each list is who sits
+    # from 1 January 2027. Where the town's page still shows the council
+    # before the new terms, the members whose terms ended are replaced by the
+    # November 2026 winners of the same seats, and the card's note says so.
+    # Blacksburg's site answered 403 to this builder's client; Adam read its
+    # biographies page on 2026-12-31 and gave the list in the project thread.
+    ("Blacksburg", "town", ""): {
+        "members": [{"name": "Susan Anderson"}, {"name": "Lauren Colliver"},
+                    {"name": "Jerry R. Ford Jr."}, {"name": "Darryl Campbell"},
+                    {"name": "Joel L. Goodhart"}, {"name": "Leslie C. Harwood"}],
+        "url": "https://www.blacksburg.gov/town-council/town-council/biographies",
+        "read": "2026-12-31",
+        "note": ("The town's page names Andrew Kassoff, appointed to the council for the rest "
+                 "of a term. Leslie C. Harwood won that seat on 3 November 2026 and takes "
+                 "office on 1 January 2027."),
+        "why": "the mayor elected in 2025 left a council seat mid-term, and the 2026 election "
+               "filled two seats the results cannot place"},
+    ("Colonial Beach", "town", ""): {
+        "members": [{"name": "Tom Larson"}, {"name": "Lisa Grandstaff"},
+                    {"name": "Maggie Sanford"}, {"name": "William Henry \"Will\" Nuckols III"},
+                    {"name": "Rebecca J. \"Becky\" Stuart"},
+                    {"name": "Robert C. \"Bobby\" Duke, Jr"}],
+        "url": "https://colonialbeachva.gov/Directory.aspx?did=17", "read": "2026-12-31",
+        "note": ("The town's page names Tom Larson, Lisa Grandstaff and Maggie Sanford. The "
+                 "other three won the council's three seats on 3 November 2026 and take office "
+                 "on 1 January 2027."),
+        "why": "the 2024 council results name no winners; the page still lists the three "
+               "members elected in 2022, whose seats the 2026 winners take"},
+    ("Edinburg", "town", ""): {
+        "members": [{"name": "Steve Wood", "role": "Vice Mayor"}, {"name": "Steve Crisman"},
+                    {"name": "Brad Dellinger"}, {"name": "Luis Krug"}, {"name": "Barbara Strong"},
+                    {"name": "Fay Wymer-Hollar"}],
+        "url": "https://townofedinburg.com/government/", "read": "2026-12-31",
+        "why": "special elections filled seats in 2022 and 2026; the page's six match the 2026 "
+               "winners and the 2024 class"},
+    ("Louisa", "town", ""): {
+        "members": [{"name": "Roger W. Henry", "role": "Vice Mayor"}, {"name": "Graven Craig"},
+                    {"name": "Vicky A. Harte"}, {"name": "David Purcell"},
+                    {"name": "Sylvia Rigsby"}],
+        "url": "https://louisava.gov/government/", "read": "2026-12-31",
+        "why": "a one-seat 2026 contest filled an unexpired term; the page already gives the "
+               "2026 winners' new terms"},
+    ("Mount Crawford", "town", ""): {
+        "members": [{"name": "Dennis Driver"}, {"name": "Toni Ray"}, {"name": "Bobby Taylor"},
+                    {"name": "Alfred Cook"}, {"name": "Kathleen Campbell"},
+                    {"name": "Alexander Miller Erskine"}],
+        "url": "https://mountcrawford.us/", "read": "2026-12-31",
+        "note": ("The town's page names Dennis Driver as mayor and Tasha Hoover as vice mayor. "
+                 "Tasha Hoover was elected mayor on 3 November 2026, and Dennis Driver to the "
+                 "council, both taking office on 1 January 2027."),
+        "why": "the page fills itself in from assets/content/directory.json, read here; it "
+               "spells the sixth member \"Zan Erksine\", whom the results name Alexander "
+               "Miller Erskine"},
+    ("Pearisburg", "town", ""): {
+        "members": [{"name": "Kristi Eaton", "role": "Vice Mayor"}, {"name": "Cathy Clark"},
+                    {"name": "Zachary B. Smith"}, {"name": "Eric Sharp"}, {"name": "Robert Parks"},
+                    {"name": "Mark Upton"}],
+        "url": "https://pearisburg.org/1200/Town-Council", "read": "2026-12-31",
+        "why": "appointments and a 2026 special election filled seats; Robert Parks and Mark "
+               "Upton are named by no result"},
     ("Marion", "town", ""): {
         "members": [{"name": "Jim Gates", "role": "Vice Mayor"}, {"name": "Suzanne Jennings"},
                     {"name": "Tricia Spencer"}, {"name": "Hunter Atwell"}, {"name": "Todd May"},
@@ -569,12 +652,16 @@ HAND = {
         "url": "https://www.marionva.org/1426/Mayor-Town-Council", "read": "2026-10-30",
         "why": "a special election filled one of its seats"},
     ("Purcellville", "town", ""): {
-        "members": [{"name": "Erin Rayner"}, {"name": "Carol Luke"}, {"name": "Kevin Wright"},
-                    {"name": "Caleb Stought"}, {"name": "Brian Dean"}],
-        "url": "https://www.purcellvilleva.gov/524/Council-Bios", "read": "2026-10-30",
-        "note": ("The town's page lists five council members. Its charter gives the council six "
-                 "members besides the mayor, so one seat is not named here."),
-        "why": "a special election filled one of its seats"},
+        "members": [{"name": "Caleb Stought"}, {"name": "Brian Dean"}, {"name": "Mitch S. Seipt"},
+                    {"name": "Paul E. McCray"}, {"name": "Kevin B. Wright"}],
+        "url": "https://www.purcellvilleva.gov/524/Council-Bios", "read": "2027-01-01",
+        "note": ("The town's page names Caleb Stought and Brian Dean, whose terms run to 2028. "
+                 "Mitch S. Seipt, Paul E. McCray and Kevin B. Wright won three seats on 3 "
+                 "November 2026 and Erin Rayner was elected mayor; all took office on 1 January "
+                 "2027. The charter gives the council six members besides the mayor, so one "
+                 "seat is not named here."),
+        "why": "a special election filled one of its seats; re-read on 2027-01-01 because the "
+               "October list named the new mayor as a council member"},
     ("Smithfield", "town", ""): {
         "members": [{"name": "Michael G. Smith", "role": "Mayor"},
                     {"name": "Bill Harris", "role": "Vice Mayor"}, {"name": "Steven G. Bowman"},
@@ -1224,10 +1311,10 @@ def build(source, today, precincts_path=vl.PRECINCTS):
         for key, d in list(ds.items()) + list(extra.get(fips, {}).items()):
             entry["districts"][key] = {"name": d["name"]}
         for (body, key), (got, lab) in sorted(composed.items()):
-            if got.get("obsolete"):
+            hand = HAND.get((fips, body, key))
+            if got.get("obsolete") and not hand:  # a page read by hand outranks a stale term
                 report["obsolete"] += 1
                 continue
-            hand = HAND.get((fips, body, key))
             seat = {}
             if hand:
                 seat = hand_seat(hand)

@@ -242,7 +242,7 @@ All 95 counties and 38 independent cities: each county's board and each city's c
 - [Virginia district lookup](https://districtry.com/va/): 17 layers, all 133 counties and cities.
 - [Who is my U.S. representative?](https://districtry.com/va/congress.html)
 - [2026 precinct election results](https://districtry.com/va/election-results.html)
-- [Who runs my county or city?](https://districtry.com/va/local-government.html): links a page per county or city, 127 of them, each naming every member with the election, or the county's or city's own page, that names each one, and no contact details yet.
+- [Who runs my county or city?](https://districtry.com/va/local-government.html): links a page per county or city, 128 of them, each naming every member with the election, or the county's or city's own page, that names each one, and no contact details yet.
 - [Sources & data layers](https://districtry.com/va/sources.html)
 - [Who is my Virginia legislator?](https://districtry.com/va/state-legislature.html)
 - [Virginia district questions](https://districtry.com/va/faq.html)

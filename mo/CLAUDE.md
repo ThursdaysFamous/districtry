@@ -103,7 +103,8 @@ ROSTER PRINTS IS NOT SHIPPED**: Jackson County's voters recalled County Executiv
 is not named; the entry stops the build once an edition no longer prints the name. A telephone or
 e-mail address printed in one official's own entry ships on that official; one printed beside two
 or more members of the governing body is the body's; an address ships only as the body's office,
-where two or more members print it word for word. Fax numbers never ship.
+where two or more members print it word for word. A fax follows the telephone's rule (Adam, 2026-12-29), and
+the card prints it as text.
 
 **THE COMMISSION DISTRICTS ARE DRAWN COUNTY BY COUNTY, FROM EACH COUNTY'S OWN MAP.** A county's
 two commission districts are drawn by its commission "without dividing municipal townships"
@@ -278,8 +279,8 @@ four different ways, one of which hung for five hours.
 **Sandboxed environments (Claude Code web):** the headless browser cannot reach the Leaflet
 CDN. The repo root's `.claude/settings.json` SessionStart hook runs `scripts/vendor_leaflet.sh`,
 which vendors Leaflet into `mo/scripts/vendor/leaflet/` (gitignored);
-`mo/scripts/smoke_test.mjs` serves it same-origin. Production and GitHub Actions CI reach the
-CDN directly.
+`mo/scripts/smoke_test.mjs` serves it same-origin. Production reaches the CDN directly; CI runs the
+same script.
 
 ## Architecture: stable core + pluggable layer modules
 

@@ -198,7 +198,9 @@ def main():
             print("FATAL: two clerk rows resolved to county %s" % key, file=sys.stderr)
             sys.exit(1)
         entry = {"name": name}
-        for field in ("address", "phone", "email"):
+        # fax too since Adam's ruling of 2026-12-29 (fax numbers are published
+        # in every state); the card prints it as text, never a telephone link
+        for field in ("address", "phone", "fax", "email"):
             value = (r.get(field) or "").strip()
             if not value:
                 continue

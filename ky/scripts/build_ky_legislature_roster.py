@@ -44,7 +44,9 @@ WHAT IS READ FROM A MEMBER'S PAGE, AND WHAT IS NOT.
     number rides the member's own row with its label ("home 502-555-0100"),
     the first as `phone` and the rest as `phonesExtra`. A number printed for
     two or more members is an office's and rides no member's row. A number
-    labelled as a fax is not carried.
+    marked as a fax ("Work: 502-555-0100 (fax)") ships as the member's `fax`
+    under the same rule (Adam, 2026-12-29: fax numbers are published in every
+    state), never as a telephone.
   * EMAIL is carried as printed.
 
 The list and the member's own page must agree about the district and the
@@ -221,15 +223,24 @@ def read_profile(body, where, listed_name, district, notes):
         elif lines:
             notes.append("%s: the Legislative Address is not in Frankfort, not carried" % where)
     # One <p> holds every number, one per line: "LRC: ...<br>Work: ...<br>
-    # Work: ... (fax)". Each line is one entry; a fax line is not carried.
+    # Work: ... (fax)". Each line is one entry; a fax line is carried as
+    # ("fax", number), never as a telephone.
     entries = []
     for para in re.findall(r"<p>(.*?)</p>", sections.get("Phone Number(s)") or "", re.S):
         entries.extend(clean(part) for part in re.split(r"<br\s*/?>", para))
     for entry in entries:
-        if not entry or re.search(r"fax", entry, re.I):
+        if not entry:
             continue
+        fax = bool(re.search(r"fax", entry, re.I))
         label, _, number = entry.rpartition(":")
         label, number = label.strip(), number.strip()
+        if fax:
+            number = re.sub(r"\s*\(?\bfax\b\)?\s*", " ", number, flags=re.I).strip()
+            if PHONE_RE.match(number):
+                own.append(("fax", number))
+            else:
+                notes.append("%s: a fax entry is not one whole number, not carried" % where)
+            continue
         if not PHONE_RE.match(number):
             notes.append("%s: a telephone entry is not one whole number, not carried" % where)
             continue
@@ -304,12 +315,17 @@ def build(pages, previous, today):
     out = {}
     for chamber, cfg in CHAMBERS.items():
         for member in seats[chamber].values():
-            seen, numbers = set(), []
+            seen, numbers, faxes = set(), [], []
             for label, number in member.pop("_own"):
                 if digits(number) in shared or digits(number) in seen:
                     continue
                 seen.add(digits(number))
+                if label == "fax":
+                    faxes.append(number)
+                    continue
                 numbers.append(("%s %s" % (label, number)).strip())
+            if faxes:
+                member["fax"] = faxes[0]
             if numbers:
                 member["phone"] = numbers[0]
             if len(numbers) > 1:

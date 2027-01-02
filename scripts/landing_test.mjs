@@ -49,8 +49,8 @@ function check(name, ok, detail) {
 // environment cannot reach (see CLAUDE.md — Chromium does not use the agent
 // proxy). scripts/vendor_leaflet.sh mirrors it via curl, which can; serve that
 // copy same-origin when it is present, exactly as each instance's own
-// smoke_test.mjs does. In CI the dir is absent and the real CDN answers, so
-// this route never installs and nothing about the test changes.
+// smoke_test.mjs does. CI runs that script too; where the dir is absent the
+// real CDN answers, this route never installs and nothing about the test changes.
 const LEAFLET_VENDOR = join(HERE, "vendor", "leaflet");
 async function serveVendoredLeaflet(page) {
   if (!existsSync(LEAFLET_VENDOR)) return false;
@@ -2418,6 +2418,29 @@ try {
       const frame = page.frames().find((f) => f.url().startsWith(BASE));
       const inFrame = frame ? await frame.$(".first-use") : "no frame";
       check("inside a frame the tip is not shown", inFrame === null, String(inFrame));
+      await ctx.close();
+    }
+    // The How to use page's "Show the tip and tour again" (2026-12-22, Adam:
+    // "a way to manually reset the guided tour"): it forgets both tips and
+    // opens the map used last, or the front page when no map was.
+    for (const [last, want] of [["il", "/il/"], [null, "/"]]) {
+      const ctx = await browser.newContext({ firstUse: true, serviceWorkers: "block" });
+      const page = await ctx.newPage();
+      await page.route("**/gc.zgo.at/**", (r) => r.abort());
+      await page.route(BASE + want, (r) => r.fulfill({ contentType: "text/html", body: "<p>landed</p>" }));
+      await page.goto(BASE + "/help.html", { waitUntil: "domcontentloaded" });
+      await page.evaluate((l) => {
+        localStorage.setItem("districtry-first-use", "2");
+        localStorage.setItem("districtry-first-use-front", "1");
+        if (l) localStorage.setItem("districtry-last-app", l);
+      }, last);
+      await Promise.all([page.waitForURL(BASE + want, { timeout: 5000 }).catch(() => {}),
+                         page.click("#restart-tour")]);
+      const after = await page.evaluate(() => [localStorage.getItem("districtry-first-use"),
+                                               localStorage.getItem("districtry-first-use-front")]);
+      check(`How to use's reset forgets both tips and opens ${want}`,
+        page.url() === BASE + want && after[0] === null && after[1] === null,
+        JSON.stringify({ url: page.url(), after }));
       await ctx.close();
     }
   }

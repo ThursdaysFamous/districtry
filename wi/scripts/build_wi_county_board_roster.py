@@ -291,6 +291,13 @@ def read_on_for(entry):
 # eight weekly misses is not a firewall having a bad week.
 CARRY_MAX_DAYS = 60
 
+# A county whose robots.txt refuses the pages this scraper needs is carried with
+# no ceiling: the refusal is the county's standing rule, not a bad week, and
+# re-reading is not ours to force (Adam's ruling for Tennessee, 2026-12-18).
+# Dodge's robots.txt began disallowing its ?const_page= member pages by
+# 2026-12-25, when its last read was 63 days old.
+ROBOTS_REFUSED = "robots.txt refuses"
+
 
 def last_read(rows):
     return max((r.get("readOn") or "") for r in rows.values()) or "never"
@@ -303,7 +310,7 @@ def failure_for(county, raw):
     return "no failure recorded"
 
 
-def carried_counties(live, allowed_drops, today=None):
+def carried_counties(live, allowed_drops, raw=None, today=None):
     """{county: {key: row}} for every county the shipped file holds and this
     run did not read, unless it was dropped on purpose with --allow-drop.
 
@@ -328,6 +335,16 @@ def carried_counties(live, allowed_drops, today=None):
             raise RuntimeError("%s cannot be carried: its shipped rows carry no "
                                "readOn, so nothing says how old they are" % county)
         age = (today - datetime.date.fromisoformat(stamp)).days
+        if ROBOTS_REFUSED in failure_for(county, raw or {}):
+            # The card would otherwise say "re-read every week", which stopped
+            # being true the day the county asked us not to read the page.
+            for row in rows.values():
+                if "asOf" not in row:
+                    row["asOf"] = "the county's own page, captured %s" % row.get("readOn", stamp)
+                    row["asOfWhy"] = ("The county asks automated readers not to crawl its "
+                                      "site, so this name is a dated capture rather than "
+                                      "the weekly re-read the other named counties get.")
+            continue
         if age > CARRY_MAX_DAYS:
             raise RuntimeError(
                 "%s was last read %s, %d days ago, past the %d-day carry ceiling — "
@@ -362,7 +379,7 @@ def main():
     # the counties the SHIPPED FILE will hold; what bounds a carried county is
     # its age (CARRY_MAX_DAYS below), not the week's luck with a firewall.
     carry = carried_counties(set(e["county"] for e in counties.values()),
-                             allowed_drops)
+                             allowed_drops, raw)
     if len(counties) + len(carry) < MIN_COUNTIES:
         raise RuntimeError("only %d counties scraped and %d carried, floor is %d — %s"
                            % (len(counties), len(carry), MIN_COUNTIES,

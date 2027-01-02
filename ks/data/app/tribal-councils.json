@@ -6,7 +6,8 @@
     "role": "Chairperson",
     "phone": "785-966-4008",
     "email": "josephrupnick@pbpnation.org",
-    "termEnds": "2030"
+    "termEnds": "2030",
+    "fax": "785-966-4009"
    },
    {
     "name": "Zach Pahmahmie",
@@ -20,7 +21,8 @@
     "role": "Treasurer",
     "phone": "785-966-4005",
     "email": "WadePahmahmie@pbpnation.org",
-    "termEnds": "2028"
+    "termEnds": "2028",
+    "fax": "785-966-4006"
    },
    {
     "name": "Lorrie Melchior",
@@ -55,10 +57,10 @@
    }
   ],
   "rosterWhy": null,
-  "rosterNote": "From the nation's own council page, read 2026-12-16.",
+  "rosterNote": "From the nation's own council page, read 2026-12-30.",
   "rosterSource": "nation",
   "rosterPage": "https://www.pbpindiantribe.com/tribal-council",
-  "rosterRead": "2026-12-16",
+  "rosterRead": "2026-12-30",
   "rosterHost": null,
   "rosterMeasured": null
  }

@@ -15,6 +15,7 @@ Usage:
 output_dir defaults to the repo's data/app/ directory.
 """
 
+import datetime
 import json
 import os
 import sys
@@ -51,7 +52,17 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_OUT_DIR = os.path.join(REPO_ROOT, "il", "data", "app")
 
 
-def resolve_roster(records):
+# A profile page that could not be read this run (the scraper's `error`) is
+# not a member who stopped publishing contacts: the member keeps the phone,
+# e-mail and committees the last good read found, with the date of that read
+# (Adam's ruling of 2026-09-19). On 2026-12-31 six pages failed to load and
+# the weekly refresh dropped all six members' contacts.
+CARRIED = ("phone", "email", "committees")
+
+
+def resolve_roster(records, previous=None, today=None):
+    today = today or datetime.date.today().isoformat()
+    prior = {(d, m["name"]): m for d, v in (previous or {}).items() for m in v.get("members", [])}
     roster = {}
     for rec in records:
         district = rec.get("district")
@@ -64,6 +75,14 @@ def resolve_roster(records):
                 member[k] = rec[k]
         if rec.get("committees"):
             member["committees"] = rec["committees"]
+        if not rec.get("error"):
+            member["contactsReadOn"] = today
+        else:
+            old = prior.get((str(district), name), {})
+            member.update({k: old[k] for k in CARRIED + ("contactsReadOn",) if old.get(k)})
+            print(f"  District {district} {name}: profile unreadable this run; "
+                  f"kept the contacts read on {old.get('contactsReadOn', 'an earlier run')}",
+                  file=sys.stderr)
         roster.setdefault(str(district), {"members": [], "seats": SEATS_PER_DISTRICT,
                                           "sourceUrl": SOURCE_URL})
         roster[str(district)]["members"].append(member)
@@ -79,7 +98,12 @@ def main():
         records = json.load(f)
     out_dir = sys.argv[2] if len(sys.argv) == 3 else DEFAULT_OUT_DIR
 
-    roster = resolve_roster(records)
+    out_path = os.path.join(out_dir, "will-county-board-members.json")
+    previous = None
+    if os.path.exists(out_path):
+        with open(out_path) as f:
+            previous = json.load(f)
+    roster = resolve_roster(records, previous)
     total_members = sum(len(v["members"]) for v in roster.values())
     total_emails = sum(1 for v in roster.values() for m in v["members"] if m.get("email"))
 
@@ -98,7 +122,6 @@ def main():
 
     ordered = {d: roster[d] for d in sorted(roster, key=int)}
     os.makedirs(out_dir, exist_ok=True)
-    out_path = os.path.join(out_dir, "will-county-board-members.json")
     with open(out_path, "w") as f:
         json.dump(ordered, f, ensure_ascii=False, indent=2)
         f.write("\n")

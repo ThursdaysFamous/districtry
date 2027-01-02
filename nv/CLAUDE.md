@@ -55,8 +55,8 @@ head gives the chamber's mailing address for the session, which every card carri
 e-mail address and a Carson City room, and the floors sit under that. The e-mail addresses are
 hidden with Cloudflare's e-mail protection, which the builder decodes exactly as a visitor's
 browser does. An address or work telephone printed for two or more members is an office's and
-ships on nobody. The Las Vegas room (no building named), the fax line, the term and the counties
-are never read. robots.txt read 2026-11-10: its `*` group disallows report, exhibit, fiscal-note,
+ships on nobody. A fax the list prints beside a member ships as the member's `fax` (Adam, 2026-12-29),
+under the same rule. The Las Vegas room (no building named), the term and the counties are never read. robots.txt read 2026-11-10: its `*` group disallows report, exhibit, fiscal-note,
 lobbyist and opinion paths and nothing under `/App/Legislator/`, and states no Crawl-delay; the
 host is paced at one request a second regardless.
 
@@ -262,8 +262,8 @@ four different ways, one of which hung for five hours.
 **Sandboxed environments (Claude Code web):** the headless browser cannot reach the Leaflet
 CDN. The repo root's `.claude/settings.json` SessionStart hook runs `scripts/vendor_leaflet.sh`,
 which vendors Leaflet into `nv/scripts/vendor/leaflet/` (gitignored);
-`nv/scripts/smoke_test.mjs` serves it same-origin. Production and GitHub Actions CI reach the
-CDN directly.
+`nv/scripts/smoke_test.mjs` serves it same-origin. Production reaches the CDN directly; CI runs the
+same script.
 
 ## Architecture: stable core + pluggable layer modules
 

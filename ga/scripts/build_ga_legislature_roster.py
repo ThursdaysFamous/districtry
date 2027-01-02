@@ -50,8 +50,9 @@ something the General Assembly prints beside a member, and they do not ship.
 The district address is displayed, but on 2026-10-29 96 of the 236 were post
 office boxes and others plainly homes, and the card pins a district office on
 the map, which a post office box or a home would misplace; none ships until
-each is read as an office (recorded in ga/WATCH.md). The fax number, the
-occupation, the committees and the biography are not read either.
+each is read as an office (recorded in ga/WATCH.md). The Capitol office's fax
+is read since Adam's ruling of 2026-12-29 that fax numbers are published in
+every state. The occupation, the committees and the biography are not read.
 
 THE CARD LINKS THE MEMBER'S OWN PAGE on www.legis.ga.gov
 (members/senate/<id> or members/house/<id>), whose robots.txt answers with
@@ -268,7 +269,9 @@ def phone_text(raw):
 
 def capitol_lines(addr, where, notes):
     """The Capitol office as the page prints it: room and building, city line,
-    telephone. No fax."""
+    telephone, then its fax as a "Fax: ..." line (Adam, 2026-12-29: fax numbers
+    are published in every state; a card prints it as text, never a telephone
+    link)."""
     if not isinstance(addr, dict):
         return []
     lines = []
@@ -285,6 +288,12 @@ def capitol_lines(addr, where, notes):
                      "not carried" % where)
     elif phone:
         lines.append(phone)
+    fax = phone_text(addr.get("fax"))
+    if fax is False:
+        notes.append("%s: the Capitol fax is not one ten-digit number, so it was "
+                     "not carried" % where)
+    elif fax and lines:
+        lines.append("Fax: " + fax)
     return lines
 
 

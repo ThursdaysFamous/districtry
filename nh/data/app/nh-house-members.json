@@ -3,10 +3,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Tom Ploszaj",
-        "party": "Independent",
-        "email": "tom.ploszaj@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9860"
+        "name": "Amber Schaefer",
+        "party": "Democratic",
+        "email": "amber.schaefer@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11619"
       }
     ]
   },
@@ -18,18 +18,23 @@
         "party": "Republican",
         "email": "matthew.coker@gc.nh.gov",
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=10733"
+      },
+      {
+        "name": "Seth Wheeler",
+        "party": "Democratic",
+        "email": "seth.wheeler@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11620"
       }
-    ],
-    "asOf": "2026-11-11"
+    ]
   },
   "Belknap 3": {
     "seats": 1,
     "members": [
       {
-        "name": "Juliet Harvey-Bolia",
-        "party": "Republican",
-        "email": "juliet.harveybolia@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9865"
+        "name": "Bill Lawrence",
+        "party": "Democratic",
+        "email": "william.lawrence@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11621"
       }
     ]
   },
@@ -37,10 +42,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Travis Toner",
+        "name": "Kevin Nugent",
         "party": "Republican",
-        "email": "travis.toner@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11309"
+        "email": "kevin.nugent@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11778"
       }
     ]
   },
@@ -48,47 +53,58 @@
     "seats": 4,
     "members": [
       {
-        "name": "Steve Bogert",
-        "party": "Republican",
-        "email": "steven.bogert@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10573"
-      },
-      {
         "name": "Mike Bordes",
         "party": "Republican",
         "email": "mike.bordes@gc.nh.gov",
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=9861"
       },
       {
-        "name": "Sheri Minor",
-        "party": "Republican",
-        "email": "sheri.minor@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11310"
+        "name": "Marcia Hayward",
+        "party": "Democratic",
+        "email": "marcia.hayward@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10209"
+      },
+      {
+        "name": "Eric Hoffman",
+        "party": "Democratic",
+        "email": "eric.hoffman@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10735"
+      },
+      {
+        "name": "Denise Riley",
+        "party": "Democratic",
+        "email": "denise.riley@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11624"
       }
-    ],
-    "asOf": "2026-11-11"
+    ]
   },
   "Belknap 6": {
     "seats": 4,
     "members": [
       {
-        "name": "Glen Aldrich",
-        "party": "Republican",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=806"
-      },
-      {
-        "name": "Russ Dumais",
-        "party": "Republican",
-        "email": "russell.dumais@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=377221"
+        "name": "Bob McLean",
+        "party": "Democratic",
+        "email": "bob.mclean@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10739"
       },
       {
         "name": "Dave Nagel",
         "party": "Democratic",
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=10574"
+      },
+      {
+        "name": "Lisa Rivard",
+        "party": "Democratic",
+        "email": "lisa.rivard@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11626"
+      },
+      {
+        "name": "Jade Wood",
+        "party": "Republican",
+        "email": "jade.wood@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11784"
       }
-    ],
-    "asOf": "2026-11-11"
+    ]
   },
   "Belknap 7": {
     "seats": 3,
@@ -122,9 +138,10 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=8324"
       },
       {
-        "name": "Douglas Trottier",
+        "name": "Cameron Thompson",
         "party": "Republican",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9867"
+        "email": "cameron.thompson@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11785"
       }
     ]
   },
@@ -132,21 +149,22 @@
     "seats": 3,
     "members": [
       {
-        "name": "Tom Buco",
+        "name": "Ben Colbath",
         "party": "Democratic",
-        "email": "tom.buco@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=376645"
+        "email": "benjamin.colbath@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11631"
+      },
+      {
+        "name": "Ellin Leonard",
+        "party": "Democratic",
+        "email": "ellin.leonard@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11632"
       },
       {
         "name": "David Paige",
         "party": "Democratic",
         "email": "david.paige@gc.nh.gov",
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=10741"
-      },
-      {
-        "name": "Steve Woodcock",
-        "party": "Democratic",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9046"
       }
     ]
   },
@@ -160,10 +178,10 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?member=408822"
       },
       {
-        "name": "Chris McAleer",
+        "name": "Adam Heard",
         "party": "Democratic",
-        "email": "chris.mcaleer@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9871"
+        "email": "adam.heard@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11633"
       }
     ]
   },
@@ -177,10 +195,10 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?member=377087"
       },
       {
-        "name": "Joe Hamblen",
-        "party": "Republican",
-        "email": "joseph.hamblen@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11313"
+        "name": "Todd Milliken",
+        "party": "Democratic",
+        "email": "todd.milliken@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11634"
       }
     ]
   },
@@ -205,10 +223,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Jonathan Smith",
+        "name": "Steven Brown",
         "party": "Republican",
-        "email": "jonathan.smith@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9869"
+        "email": "steven.brown@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11790"
       }
     ]
   },
@@ -222,10 +240,10 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=9411"
       },
       {
-        "name": "Katy Peternel",
-        "party": "Republican",
-        "email": "katy.peternel@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10579"
+        "name": "Deirdre McEachern",
+        "party": "Democratic",
+        "email": "deirdre.mceachern@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11638"
       }
     ]
   },
@@ -233,10 +251,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Bobbi Boudman",
-        "party": "Democratic",
-        "email": "bobbi.boudman@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10746"
+        "name": "Dale Fincher",
+        "party": "Republican",
+        "email": "dale.fincher@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11792"
       }
     ]
   },
@@ -244,23 +262,29 @@
     "seats": 2,
     "members": [
       {
-        "name": "Richard Brown",
+        "name": "Colin Mitchell",
         "party": "Republican",
-        "email": "richard.brown@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10577"
+        "email": "colin.mitchell@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11878"
       },
       {
-        "name": "Brian Taylor",
-        "party": "Republican",
-        "email": "brian.taylor@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11314"
+        "name": "George Randell",
+        "party": "Democratic",
+        "email": "george.randell@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11867"
       }
     ]
   },
   "Cheshire 1": {
     "seats": 1,
-    "members": [],
-    "asOf": "2026-11-11"
+    "members": [
+      {
+        "name": "Dylan Germana",
+        "party": "Democratic",
+        "email": "dylan.germana@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11166"
+      }
+    ]
   },
   "Cheshire 2": {
     "seats": 1,
@@ -338,10 +362,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Lucius Parshall",
+        "name": "Christine Parshall",
         "party": "Democratic",
-        "email": "lucius.parshall@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9874"
+        "email": "christine.parshall@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11641"
       }
     ]
   },
@@ -349,10 +373,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Rich Nalevanko",
-        "party": "Republican",
-        "email": "rich.nalevanko@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10030"
+        "name": "Jim Gruber",
+        "party": "Democratic",
+        "email": "james.gruber@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11171"
       }
     ]
   },
@@ -360,15 +384,16 @@
     "seats": 2,
     "members": [
       {
-        "name": "Barry Faulkner",
+        "name": "Alan Gross",
         "party": "Democratic",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=407628"
+        "email": "alan.gross@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11168"
       },
       {
-        "name": "Sly Karasinski",
-        "party": "Republican",
-        "email": "sly.karasinski@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10037"
+        "name": "Steve Russell",
+        "party": "Democratic",
+        "email": "steve.russell@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=7735"
       }
     ]
   },
@@ -376,10 +401,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Denis Murphy",
-        "party": "Republican",
-        "email": "denis.murphy@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11452"
+        "name": "Lindseigh Picard",
+        "party": "Democratic",
+        "email": "lindseigh.picard@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11642"
       }
     ]
   },
@@ -387,9 +412,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Dick Thackston",
-        "party": "Republican",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=6938"
+        "name": "Kristan Tilton",
+        "party": "Democratic",
+        "email": "kristan.tilton@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11172"
       }
     ]
   },
@@ -397,9 +423,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Dick Ames",
+        "name": "Tom Ahlborn-Hsu",
         "party": "Democratic",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=377061"
+        "email": "tom.ahlbornhsu@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11174"
       }
     ]
   },
@@ -434,10 +461,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Jim Gruber",
+        "name": "Lucius Parshall",
         "party": "Democratic",
-        "email": "james.gruber@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11171"
+        "email": "lucius.parshall@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11641"
       }
     ]
   },
@@ -445,10 +472,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Jennifer Rhodes",
-        "party": "Republican",
-        "email": "jennifer.rhodes@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9878"
+        "name": "Jennie Gomarlo",
+        "party": "Democratic",
+        "email": "jennie.gomarlo@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9055"
       }
     ]
   },
@@ -456,16 +483,16 @@
     "seats": 2,
     "members": [
       {
-        "name": "Rita Mattson",
-        "party": "Republican",
-        "email": "rita.mattson@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10034"
+        "name": "Allen Davis",
+        "party": "Democratic",
+        "email": "allen.davis@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11644"
       },
       {
-        "name": "Jim Qualey",
-        "party": "Republican",
-        "email": "jim.qualey@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9875"
+        "name": "Rory Lovett",
+        "party": "Democratic",
+        "email": "rory.sherman@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11645"
       }
     ]
   },
@@ -473,15 +500,16 @@
     "seats": 2,
     "members": [
       {
-        "name": "Sean Durkin",
+        "name": "Sam Hoehn",
         "party": "Republican",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11118"
+        "email": "sam.hoehn@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10210"
       },
       {
-        "name": "James Tierney",
+        "name": "Amy Norris",
         "party": "Republican",
-        "email": "james.tierney@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=8023"
+        "email": "amy.norris@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11798"
       }
     ]
   },
@@ -522,32 +550,38 @@
     "seats": 2,
     "members": [
       {
+        "name": "Mark Evans",
+        "party": "Republican",
+        "email": "mark.evans@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10045"
+      },
+      {
         "name": "Pete Morency",
         "party": "Republican",
         "email": "peter.morency@gc.nh.gov",
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=8401"
-      },
-      {
-        "name": "Marc Tremblay",
-        "party": "Republican",
-        "email": "marc.tremblay@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=6469"
       }
     ]
   },
   "Coos 6": {
     "seats": 1,
-    "members": [],
-    "asOf": "2026-11-11"
+    "members": [
+      {
+        "name": "Richard Umiker",
+        "party": "Democratic",
+        "email": "richard.umiker@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11648"
+      }
+    ]
   },
   "Coos 7": {
     "seats": 1,
     "members": [
       {
-        "name": "Lori Korzen",
-        "party": "Republican",
-        "email": "lori.korzen@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10612"
+        "name": "Corinne Cascadden",
+        "party": "Democratic",
+        "email": "corinne.cascadden@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9754"
       }
     ]
   },
@@ -555,22 +589,22 @@
     "seats": 3,
     "members": [
       {
-        "name": "Joseph Barton",
+        "name": "Andrew Dorsett",
         "party": "Republican",
-        "email": "joseph.barton@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11320"
+        "email": "andrew.dorsett@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=7792"
       },
       {
-        "name": "Calvin Beaulier",
-        "party": "Republican",
-        "email": "calvin.beaulier@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9140"
+        "name": "Tim Egan",
+        "party": "Democratic",
+        "email": "timothy.egan@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=8830"
       },
       {
-        "name": "Darrell Louis",
-        "party": "Republican",
-        "email": "darrell.louis@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11321"
+        "name": "Linda Massimilla",
+        "party": "Democratic",
+        "email": "linda.massimilla@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=746"
       }
     ]
   },
@@ -617,10 +651,10 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=11326"
       },
       {
-        "name": "Rick Ladd",
+        "name": "Greg Mathieson",
         "party": "Republican",
-        "email": "rick.ladd@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=582"
+        "email": "greg.mathieson@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11327"
       }
     ]
   },
@@ -628,10 +662,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Linda Franz",
-        "party": "Republican",
-        "email": "linda.franz@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11328"
+        "name": "Paul Goundrey",
+        "party": "Democratic",
+        "email": "paul.goundrey@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11650"
       }
     ]
   },
@@ -671,17 +705,23 @@
   },
   "Grafton 9": {
     "seats": 1,
-    "members": [],
-    "asOf": "2026-11-11"
+    "members": [
+      {
+        "name": "Ella Barrett",
+        "party": "Democratic",
+        "email": "ella.barrett@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11651"
+      }
+    ]
   },
   "Grafton 10": {
     "seats": 1,
     "members": [
       {
-        "name": "John Sellers",
-        "party": "Republican",
-        "email": "john.sellers@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10620"
+        "name": "Marc Bourassa",
+        "party": "Democratic",
+        "email": "marc.bourassa@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11652"
       }
     ]
   },
@@ -689,10 +729,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Lex Berezhny",
+        "name": "Jake Abuhav",
         "party": "Republican",
-        "email": "lex.berezhny@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9887"
+        "email": "jake.abuhav@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11803"
       }
     ]
   },
@@ -740,10 +780,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "George Sykes",
+        "name": "Katie Brennan",
         "party": "Democratic",
-        "email": "george.sykes@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=377176"
+        "email": "kathryn.brennan@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11654"
       }
     ]
   },
@@ -751,10 +791,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Tom Cormen",
+        "name": "Zoe Hill",
         "party": "Democratic",
-        "email": "thomas.cormen@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10769"
+        "email": "zoe.hill@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11655"
       }
     ]
   },
@@ -773,9 +813,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Susan Almy",
+        "name": "Tom Cormen",
         "party": "Democratic",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=376095"
+        "email": "thomas.cormen@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10769"
       }
     ]
   },
@@ -783,10 +824,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Donald McFarlane",
-        "party": "Republican",
-        "email": "donald.mcfarlane@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10913"
+        "name": "Marko Kloos",
+        "party": "Democratic",
+        "email": "marko.kloos@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11656"
       }
     ]
   },
@@ -794,10 +835,10 @@
     "seats": 4,
     "members": [
       {
-        "name": "Tim Mannion",
+        "name": "Debbie Kruzel",
         "party": "Republican",
-        "email": "tim.mannion@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11332"
+        "email": "deborah.kruzel@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11804"
       },
       {
         "name": "Tom Mannion",
@@ -806,46 +847,50 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=10622"
       },
       {
+        "name": "Diane Rogers",
+        "party": "Republican",
+        "email": "diane.rogers@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11881"
+      },
+      {
         "name": "Jeff Tenczar",
         "party": "Republican",
         "email": "jeffrey.tenczar@gc.nh.gov",
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=10624"
       }
-    ],
-    "asOf": "2026-11-11"
+    ]
   },
   "Hillsborough 2": {
     "seats": 7,
     "members": [
       {
-        "name": "Loren Foxx",
+        "name": "Todd Fahey",
         "party": "Democratic",
-        "email": "loren.foxx@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10773"
+        "email": "todd.fahey@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11658"
       },
       {
-        "name": "Ted Gorski",
-        "party": "Republican",
-        "email": "ted.gorski@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9898"
+        "name": "John Fitzgerald",
+        "party": "Democratic",
+        "email": "john.fitzgerald@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10772"
       },
       {
-        "name": "Linda Gould",
-        "party": "Republican",
-        "email": "linda.gould@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=377299"
+        "name": "Jeff Kerr",
+        "party": "Democratic",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10774"
       },
       {
-        "name": "Brian Labrie",
-        "party": "Republican",
-        "email": "brian.labrie@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11336"
+        "name": "Ryan Nugent",
+        "party": "Democratic",
+        "email": "ryan.nugent@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11659"
       },
       {
-        "name": "Kristin Noble",
-        "party": "Republican",
-        "email": "kristin.noble@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10626"
+        "name": "Sheila Quick",
+        "party": "Democratic",
+        "email": "sheila.quick@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11660"
       },
       {
         "name": "Catherine Rombeau",
@@ -854,10 +899,10 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=10407"
       },
       {
-        "name": "John Schneller",
-        "party": "Republican",
-        "email": "john.schneller@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=4027"
+        "name": "Geoff Wellington",
+        "party": "Democratic",
+        "email": "geoffrey.wellington@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11661"
       }
     ]
   },
@@ -865,10 +910,10 @@
     "seats": 3,
     "members": [
       {
-        "name": "Paige Beauchemin",
+        "name": "Suzanne Beaulieu",
         "party": "Democratic",
-        "email": "paige.beauchemin@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11100"
+        "email": "suzanne.beaulieu@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11663"
       },
       {
         "name": "Fred Davis",
@@ -877,10 +922,10 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=9109"
       },
       {
-        "name": "Marc Plamondon",
+        "name": "Michael Joseph",
         "party": "Democratic",
-        "email": "marc.plamondon@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10998"
+        "email": "michael.joseph@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11885"
       }
     ]
   },
@@ -888,16 +933,16 @@
     "seats": 3,
     "members": [
       {
-        "name": "Ray Newman",
+        "name": "Renae Lias",
         "party": "Democratic",
-        "email": "ray.newman@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9107"
+        "email": "renae.lias@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11664"
       },
       {
-        "name": "Sue Newman",
+        "name": "Camille Pattison",
         "party": "Democratic",
-        "email": "sue.newman@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=408537"
+        "email": "camille.pattison@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11665"
       },
       {
         "name": "Linda Ryan",
@@ -934,29 +979,28 @@
     "seats": 3,
     "members": [
       {
+        "name": "Michele Roussel Buckley",
+        "party": "Democratic",
+        "email": "michele.buckley@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11666"
+      },
+      {
         "name": "Lee Ann Kluger",
         "party": "Democratic",
         "email": "leeann.kluger@gc.nh.gov",
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=11191"
       },
       {
-        "name": "Carry Spier",
+        "name": "Adam Thompson",
         "party": "Democratic",
-        "email": "carry.spier@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10780"
+        "email": "adam.thompson@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11667"
       }
-    ],
-    "asOf": "2026-11-11"
+    ]
   },
   "Hillsborough 7": {
     "seats": 3,
     "members": [
-      {
-        "name": "Alicia Gregg",
-        "party": "Democratic",
-        "email": "alicia.gregg@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10781"
-      },
       {
         "name": "Lou Juris",
         "party": "Democratic",
@@ -964,9 +1008,16 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=10782"
       },
       {
-        "name": "Catherine Sofikitis",
+        "name": "Jim Mahoney",
         "party": "Democratic",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=408546"
+        "email": "jim.mahoney@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11669"
+      },
+      {
+        "name": "Charlene Pedersen",
+        "party": "Democratic",
+        "email": "charlene.pedersen@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11668"
       }
     ]
   },
@@ -986,10 +1037,10 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=10783"
       },
       {
-        "name": "Kevin Scully",
-        "party": "Republican",
-        "email": "kevin.scully@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=8351"
+        "name": "Fran Nutter-Upham",
+        "party": "Democratic",
+        "email": "frances.nutterupham@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9112"
       }
     ]
   },
@@ -997,10 +1048,10 @@
     "seats": 3,
     "members": [
       {
-        "name": "Bill Dolan",
+        "name": "Rich Green",
         "party": "Democratic",
-        "email": "william.dolan@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10784"
+        "email": "rich.green@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11670"
       },
       {
         "name": "Sanjeev Manohar",
@@ -1032,10 +1083,10 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?member=377126"
       },
       {
-        "name": "Bill Ohm",
-        "party": "Republican",
-        "email": "bill.ohm@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=968"
+        "name": "Samantha O'Loughlin",
+        "party": "Democratic",
+        "email": "samantha.oloughlin@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11671"
       }
     ]
   },
@@ -1055,10 +1106,10 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=10785"
       },
       {
-        "name": "Laura Telerski",
+        "name": "Arya Shams",
         "party": "Democratic",
-        "email": "laura.telerski@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9117"
+        "email": "arya.shams@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11672"
       }
     ]
   },
@@ -1066,22 +1117,16 @@
     "seats": 8,
     "members": [
       {
-        "name": "Bill Boyd",
-        "party": "Republican",
-        "email": "bill.boyd@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10347"
+        "name": "Rebecca Boutin",
+        "party": "Democratic",
+        "email": "rebecca.boutin@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11195"
       },
       {
-        "name": "Julie Miles",
-        "party": "Republican",
-        "email": "julie.miles@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11345"
-      },
-      {
-        "name": "Maureen Mooney",
-        "party": "Republican",
-        "email": "maureen.mooney@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=5772"
+        "name": "Matthew Brown",
+        "party": "Democratic",
+        "email": "matthew.brown@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11673"
       },
       {
         "name": "Nancy Murphy",
@@ -1090,16 +1135,22 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=9089"
       },
       {
-        "name": "Jeanine Notter",
-        "party": "Republican",
-        "email": "jeanine.notter@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=376991"
+        "name": "Marc Nozell",
+        "party": "Democratic",
+        "email": "marc.nozell@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11199"
       },
       {
-        "name": "Adam Presa",
-        "party": "Republican",
-        "email": "adam.presa@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11346"
+        "name": "Mary Beth Raven",
+        "party": "Democratic",
+        "email": "marybeth.raven@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11674"
+      },
+      {
+        "name": "Heather Robitaille",
+        "party": "Democratic",
+        "email": "heather.robitaille@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11675"
       },
       {
         "name": "Rosemarie Rung",
@@ -1119,6 +1170,12 @@
     "seats": 6,
     "members": [
       {
+        "name": "Jim Caron",
+        "party": "Democratic",
+        "email": "james.caron@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=7903"
+      },
+      {
         "name": "Dillon Dumont",
         "party": "Republican",
         "email": "dillon.dumont@gc.nh.gov",
@@ -1131,26 +1188,21 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=10640"
       },
       {
-        "name": "Andrew Prout",
-        "party": "Republican",
-        "email": "andrew.prout@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=408359"
+        "name": "Kate Messner",
+        "party": "Democratic",
+        "email": "kate.messner@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=8551"
       },
       {
-        "name": "Jeremy Slottje",
+        "name": "Tom Trost",
         "party": "Republican",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11349"
+        "email": "tom.trost@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11815"
       },
       {
         "name": "Jordan Ulery",
         "party": "Republican",
         "url": "https://gc.nh.gov/house/members/member.aspx?member=376635"
-      },
-      {
-        "name": "Robert Wherry",
-        "party": "Republican",
-        "email": "robert.wherry@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10641"
       }
     ]
   },
@@ -1175,16 +1227,16 @@
     "seats": 2,
     "members": [
       {
-        "name": "Mark McLean",
-        "party": "Republican",
-        "email": "mark.mclean@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=377251"
+        "name": "Mike Farley",
+        "party": "Democratic",
+        "email": "michael.farley@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=8007"
       },
       {
-        "name": "Mark Proulx",
-        "party": "Republican",
-        "email": "mark.proulx@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=377007"
+        "name": "Mike Fitzell",
+        "party": "Democratic",
+        "email": "michael.fitzell@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11678"
       }
     ]
   },
@@ -1192,15 +1244,16 @@
     "seats": 2,
     "members": [
       {
-        "name": "Dan Bergeron",
+        "name": "Benjamin Baroody",
         "party": "Democratic",
-        "email": "dan.bergeron@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11203"
+        "email": "ben.baroody@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=977"
       },
       {
-        "name": "Larry Gagne",
-        "party": "Republican",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=573"
+        "name": "Maxine Mosley",
+        "party": "Democratic",
+        "email": "maxine.mosley@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10796"
       }
     ]
   },
@@ -1208,16 +1261,16 @@
     "seats": 2,
     "members": [
       {
-        "name": "Linda DiSilvestro",
+        "name": "Rob Fox",
         "party": "Democratic",
-        "email": "linda.disilvestro@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=377091"
+        "email": "rob.fox@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11679"
       },
       {
-        "name": "David Preece",
+        "name": "Sean Parr",
         "party": "Democratic",
-        "email": "david.preece@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=2458"
+        "email": "sean.parr@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11680"
       }
     ]
   },
@@ -1231,10 +1284,10 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=10797"
       },
       {
-        "name": "Steve Kesselring",
-        "party": "Republican",
-        "email": "steven.kesselring@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11354"
+        "name": "Jim Normand",
+        "party": "Democratic",
+        "email": "james.normand@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11681"
       }
     ]
   },
@@ -1242,16 +1295,16 @@
     "seats": 2,
     "members": [
       {
-        "name": "Suzanne Chretien",
+        "name": "Jane Beaulieu",
         "party": "Democratic",
-        "email": "suzanne.chretien@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11204"
+        "email": "jane.beaulieu@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=501"
       },
       {
-        "name": "Matt Drew",
-        "party": "Republican",
-        "email": "matt.drew@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11355"
+        "name": "Chrissy Simonds",
+        "party": "Democratic",
+        "email": "chrissy.simonds@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11682"
       }
     ]
   },
@@ -1259,10 +1312,10 @@
     "seats": 2,
     "members": [
       {
-        "name": "Pierre DuPont",
-        "party": "Republican",
-        "email": "pierre.dupont@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10644"
+        "name": "Pauline Martineau",
+        "party": "Democratic",
+        "email": "pauline.martineau@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11683"
       },
       {
         "name": "Alissandra Murray",
@@ -1276,16 +1329,16 @@
     "seats": 2,
     "members": [
       {
+        "name": "Jeffrey Goley",
+        "party": "Democratic",
+        "email": "jeff.goley@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?member=376227"
+      },
+      {
         "name": "Christine Seibert",
         "party": "Democratic",
         "email": "christine.seibert@gc.nh.gov",
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=9077"
-      },
-      {
-        "name": "Matt Wilhelm",
-        "party": "Democratic",
-        "email": "matt.wilhelm@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9134"
       }
     ]
   },
@@ -1293,10 +1346,10 @@
     "seats": 2,
     "members": [
       {
-        "name": "Patricia Cornell",
+        "name": "Greg Erskine",
         "party": "Democratic",
-        "email": "patricia.cornell@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=377289"
+        "email": "greg.erskine@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11684"
       },
       {
         "name": "Nicole Leapley",
@@ -1327,22 +1380,27 @@
     "seats": 2,
     "members": [
       {
-        "name": "Chris Herbert",
+        "name": "Frank Anthony",
         "party": "Democratic",
-        "email": "chris.herbert@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=856"
+        "email": "frank.anthony@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11685"
+      },
+      {
+        "name": "Jessica Margeson",
+        "party": "Democratic",
+        "email": "jessica.margeson@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11884"
       }
-    ],
-    "asOf": "2026-11-11"
+    ]
   },
   "Hillsborough 25": {
     "seats": 2,
     "members": [
       {
-        "name": "Kathi Paquette",
-        "party": "Republican",
-        "email": "kathleen.paquette@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10648"
+        "name": "Heather Deiner",
+        "party": "Democratic",
+        "email": "heather.deiner@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11687"
       },
       {
         "name": "Kathy Staub",
@@ -1356,10 +1414,10 @@
     "seats": 2,
     "members": [
       {
-        "name": "Brian Cole",
-        "party": "Republican",
-        "email": "brian.cole@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=7267"
+        "name": "Mary Freitas",
+        "party": "Democratic",
+        "email": "mary.freitas@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=847"
       },
       {
         "name": "Patrick Long",
@@ -1400,44 +1458,51 @@
     "seats": 4,
     "members": [
       {
-        "name": "Joe Alexander",
-        "party": "Republican",
-        "email": "joe.alexander@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9165"
+        "name": "Karyn Battey",
+        "party": "Democratic",
+        "email": "karyn.battey@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11689"
       },
       {
-        "name": "Henry Giasson",
-        "party": "Republican",
-        "email": "henry.giasson@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11363"
+        "name": "Chris Calhoun",
+        "party": "Democratic",
+        "email": "christopher.calhoun@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11690"
       },
       {
-        "name": "Sherri Reinfurt",
-        "party": "Republican",
-        "email": "sherri.reinfurt@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11364"
+        "name": "Judi Lanza",
+        "party": "Democratic",
+        "email": "judi.lanza@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=8505"
+      },
+      {
+        "name": "Marie Morgan",
+        "party": "Democratic",
+        "email": "marie.morgan@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11227"
       }
-    ],
-    "asOf": "2026-11-11"
+    ]
   },
   "Hillsborough 30": {
     "seats": 3,
     "members": [
       {
-        "name": "Riché Colcombe",
-        "party": "Republican",
-        "email": "riche.colcombe@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10099"
+        "name": "Gordon Allen",
+        "party": "Democratic",
+        "email": "gordon.allen@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=7782"
       },
       {
-        "name": "Jim Creighton",
-        "party": "Republican",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9917"
+        "name": "Janet McEwen",
+        "party": "Democratic",
+        "email": "janet.mcewen@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11691"
       },
       {
-        "name": "Jim Fedolfi",
+        "name": "Tim Morehouse",
         "party": "Republican",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=408299"
+        "email": "tim.morehouse@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11825"
       }
     ]
   },
@@ -1518,16 +1583,16 @@
     "seats": 2,
     "members": [
       {
-        "name": "Liz Barbour",
-        "party": "Republican",
-        "email": "liz.barbour@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10659"
-      },
-      {
         "name": "Kat McGhee",
         "party": "Democratic",
         "email": "kat.mcghee@gc.nh.gov",
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=6966"
+      },
+      {
+        "name": "Ben Ming",
+        "party": "Democratic",
+        "email": "ben.ming@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10288"
       }
     ]
   },
@@ -1535,16 +1600,16 @@
     "seats": 2,
     "members": [
       {
-        "name": "Diane Pauer",
-        "party": "Republican",
-        "email": "diane.pauer@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9910"
+        "name": "Mike Pellerito",
+        "party": "Democratic",
+        "email": "michael.pellerito@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11446"
       },
       {
-        "name": "John Suiter",
-        "party": "Republican",
-        "email": "john.suiter@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11369"
+        "name": "Steve Spratt",
+        "party": "Democratic",
+        "email": "stephen.spratt@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=564"
       }
     ]
   },
@@ -1563,15 +1628,16 @@
     "seats": 2,
     "members": [
       {
-        "name": "Ralph Boehm",
+        "name": "Adam Haverstock",
         "party": "Republican",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=502"
+        "email": "adam.haverstock@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11828"
       },
       {
-        "name": "Kim Rice",
-        "party": "Republican",
-        "email": "kimberly.rice@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=863"
+        "name": "Heidi Jakoby",
+        "party": "Democratic",
+        "email": "heidi.jakoby@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11886"
       }
     ]
   },
@@ -1579,13 +1645,18 @@
     "seats": 2,
     "members": [
       {
-        "name": "Mark Warden",
-        "party": "Republican",
-        "email": "mark.warden@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=662"
+        "name": "Ellen Boudreau",
+        "party": "Democratic",
+        "email": "ellen.boudreau@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11692"
+      },
+      {
+        "name": "Tom Katsiantonis",
+        "party": "Democratic",
+        "email": "tommy.katsiantonis@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=499"
       }
-    ],
-    "asOf": "2026-11-11"
+    ]
   },
   "Hillsborough 40": {
     "seats": 4,
@@ -1603,13 +1674,18 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?member=408516"
       },
       {
+        "name": "Robert Richard-Snipes",
+        "party": "Democratic",
+        "email": "robert.richardsnipes@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11894"
+      },
+      {
         "name": "Trinidad Tellez",
         "party": "Democratic",
         "email": "trinidad.tellez@gc.nh.gov",
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=10820"
       }
-    ],
-    "asOf": "2026-11-11"
+    ]
   },
   "Hillsborough 41": {
     "seats": 3,
@@ -1621,33 +1697,39 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=11219"
       },
       {
-        "name": "Karen Hegner",
+        "name": "Bishwa Shah",
         "party": "Democratic",
-        "email": "karen.hegner@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11221"
+        "email": "bishwa.shah@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11693"
+      },
+      {
+        "name": "Tom Stewart",
+        "party": "Democratic",
+        "email": "tom.stewart@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11694"
       }
-    ],
-    "asOf": "2026-11-11"
+    ]
   },
   "Hillsborough 42": {
     "seats": 3,
     "members": [
       {
-        "name": "Keith Ammon",
-        "party": "Republican",
-        "email": "keith.ammon@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=836"
+        "name": "Teri Harkins",
+        "party": "Democratic",
+        "email": "teri.harkins@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11695"
       },
       {
-        "name": "Gerry Griffin",
-        "party": "Republican",
-        "email": "gerald.griffin@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=8314"
+        "name": "Lee Nyquist",
+        "party": "Democratic",
+        "email": "lee.nyquist@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11696"
       },
       {
-        "name": "Lisa Post",
-        "party": "Republican",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9896"
+        "name": "Pete Ryder",
+        "party": "Democratic",
+        "email": "peter.ryder@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11697"
       }
     ]
   },
@@ -1655,10 +1737,10 @@
     "seats": 4,
     "members": [
       {
-        "name": "Gary Daniels",
-        "party": "Republican",
-        "email": "gary.daniels@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=423"
+        "name": "Ethan Aho",
+        "party": "Democratic",
+        "email": "ethan.aho@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11698"
       },
       {
         "name": "Paul Dargie",
@@ -1667,15 +1749,16 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=9097"
       },
       {
-        "name": "Peter Petrigno",
+        "name": "Claire Holston",
         "party": "Democratic",
-        "email": "peter.petrigno@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9099"
+        "email": "claire.holston@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11699"
       },
       {
-        "name": "Vanessa Sheehan",
-        "party": "Republican",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9907"
+        "name": "Maria Perez",
+        "party": "Independent",
+        "email": "maria.perez@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9908"
       }
     ]
   },
@@ -1683,10 +1766,10 @@
     "seats": 2,
     "members": [
       {
-        "name": "Ross Berry",
-        "party": "Republican",
-        "email": "ross.berry@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9919"
+        "name": "Chris Conroy",
+        "party": "Democratic",
+        "email": "chris.conroy@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11700"
       },
       {
         "name": "Lisa Mazur",
@@ -1700,10 +1783,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Jack Flanagan",
-        "party": "Republican",
-        "email": "jack.flanagan@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=623"
+        "name": "Jerry Roche",
+        "party": "Democratic",
+        "email": "jerry.roche@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11702"
       }
     ]
   },
@@ -1711,10 +1794,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Rick Devoid",
-        "party": "Republican",
-        "email": "rick.devoid@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10669"
+        "name": "Lorrie Carey",
+        "party": "Democratic",
+        "email": "lorrie.carey@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=688"
       }
     ]
   },
@@ -1732,16 +1815,15 @@
     "seats": 2,
     "members": [
       {
-        "name": "Ernesto Gonzalez",
-        "party": "Republican",
-        "email": "ernesto.gonzalez@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11377"
+        "name": "Scott A. Burns",
+        "party": "Democratic",
+        "email": "scott.burns@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=684"
       },
       {
-        "name": "Bryan Morse",
-        "party": "Republican",
-        "email": "bryan.morse@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11378"
+        "name": "Vivian Hall",
+        "party": "Democratic",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11703"
       }
     ]
   },
@@ -1749,15 +1831,16 @@
     "seats": 2,
     "members": [
       {
-        "name": "Jose Cambrils",
-        "party": "Republican",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9925"
-      },
-      {
         "name": "Mike Moffett",
         "party": "Republican",
         "email": "michael.moffett@gc.nh.gov",
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=7144"
+      },
+      {
+        "name": "Cody York",
+        "party": "Democratic",
+        "email": "cody.york@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11704"
       }
     ]
   },
@@ -1765,16 +1848,16 @@
     "seats": 2,
     "members": [
       {
-        "name": "Louise Andrus",
-        "party": "Republican",
-        "email": "louise.andrus@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9920"
+        "name": "Lorna Carlisle",
+        "party": "Democratic",
+        "email": "lorna.carlisle@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10831"
       },
       {
-        "name": "Deborah Aylward",
-        "party": "Republican",
-        "email": "deborah.aylward@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10670"
+        "name": "Thomas Ware",
+        "party": "Democratic",
+        "email": "thomas.ware@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11705"
       }
     ]
   },
@@ -1861,21 +1944,22 @@
     "seats": 4,
     "members": [
       {
-        "name": "Stephen Boyd",
-        "party": "Republican",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9929"
+        "name": "Lucas Coriaty",
+        "party": "Democratic",
+        "email": "lucas.coriaty@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11706"
       },
       {
-        "name": "John Leavitt",
-        "party": "Republican",
-        "email": "john.leavitt@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=8381"
+        "name": "Will Lynch",
+        "party": "Democratic",
+        "email": "william.lynch@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11233"
       },
       {
-        "name": "Yury Polozov",
-        "party": "Republican",
-        "email": "yury.polozov@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10676"
+        "name": "Germano Martins",
+        "party": "Democratic",
+        "email": "germano.martins@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11234"
       },
       {
         "name": "Thomas Walsh",
@@ -1889,10 +1973,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Matthew Pitaro",
-        "party": "Republican",
-        "email": "matthew.pitaro@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9928"
+        "name": "Alisson Turcotte",
+        "party": "Democratic",
+        "email": "al.turcotte@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11083"
       }
     ]
   },
@@ -1900,16 +1984,16 @@
     "seats": 2,
     "members": [
       {
-        "name": "Peter Mehegan",
-        "party": "Republican",
-        "email": "peter.mehegan@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11382"
+        "name": "Mariana Beer",
+        "party": "Democratic",
+        "email": "mariana.beer@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11708"
       },
       {
-        "name": "Brian Seaworth",
-        "party": "Republican",
-        "email": "brian.seaworth@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=377023"
+        "name": "Ken Nivison",
+        "party": "Democratic",
+        "email": "kenneth.nivison@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11709"
       }
     ]
   },
@@ -1917,10 +2001,10 @@
     "seats": 2,
     "members": [
       {
-        "name": "Cy Aures",
-        "party": "Republican",
-        "email": "cyril.aures@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10677"
+        "name": "Becky Berk",
+        "party": "Independent",
+        "email": "becky.berk@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11874"
       },
       {
         "name": "Clayton Wood",
@@ -1934,10 +2018,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Dan McGuire",
+        "name": "Gary Matteson",
         "party": "Republican",
-        "email": "dan.mcguire@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=376984"
+        "email": "gary.matteson@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11838"
       }
     ]
   },
@@ -1977,9 +2061,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Jim MacKay",
+        "name": "Lisa Beaudoin",
         "party": "Democratic",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=376028"
+        "email": "lisa.beaudoin@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=8531"
       }
     ]
   },
@@ -1998,10 +2083,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Eric Gallager",
+        "name": "Nate Giffard",
         "party": "Democratic",
-        "email": "eric.gallager@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9926"
+        "email": "nathan.giffard@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11711"
       }
     ]
   },
@@ -2020,10 +2105,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "James Roesener",
+        "name": "Alison Murphy",
         "party": "Democratic",
-        "email": "james.roesener@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10840"
+        "email": "alison.murphy@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11712"
       }
     ]
   },
@@ -2031,10 +2116,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Merryl Gibbs",
+        "name": "Kris Levesque",
         "party": "Democratic",
-        "email": "merryl.gibbs@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10843"
+        "email": "kristopher.levesque@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11713"
       }
     ]
   },
@@ -2064,10 +2149,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Alvin See",
-        "party": "Republican",
-        "email": "alvin.see@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10682"
+        "name": "Hal Tuttle",
+        "party": "Democratic",
+        "email": "harold.tuttle@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11715"
       }
     ]
   },
@@ -2075,15 +2160,16 @@
     "seats": 2,
     "members": [
       {
-        "name": "Carol McGuire",
+        "name": "Vanessa Poulin",
         "party": "Republican",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=376841"
+        "email": "vanessa.poulin@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11842"
       },
       {
-        "name": "Ray Plante",
-        "party": "Republican",
-        "email": "ray.plante@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10121"
+        "name": "Phillip Walker",
+        "party": "Democratic",
+        "email": "phillip.walker@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11237"
       }
     ]
   },
@@ -2091,10 +2177,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Jim Snodgrass",
+        "name": "Lisa Brown",
         "party": "Democratic",
-        "email": "jim.snodgrass@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11238"
+        "email": "lisa.brown@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=3259"
       }
     ]
   },
@@ -2113,10 +2199,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Gary Woods",
+        "name": "Jason Quinno",
         "party": "Democratic",
-        "email": "gary.woods@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9167"
+        "email": "jason.quinno@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11716"
       }
     ]
   },
@@ -2124,27 +2210,34 @@
     "seats": 3,
     "members": [
       {
-        "name": "Scott Bryer",
-        "party": "Republican",
-        "email": "scott.bryer@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11392"
+        "name": "Donna Danis",
+        "party": "Democratic",
+        "email": "donna.danis@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11717"
       },
       {
-        "name": "Jim Guzofski",
-        "party": "Republican",
-        "email": "james.guzofski@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11393"
+        "name": "Hal Rafter",
+        "party": "Democratic",
+        "email": "hal.rafter@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=7705"
       },
       {
-        "name": "Paul Tudor",
-        "party": "Republican",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9930"
+        "name": "Pam Sanderson",
+        "party": "Democratic",
+        "email": "pamela.sanderson@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11240"
       }
     ]
   },
   "Rockingham 2": {
     "seats": 3,
     "members": [
+      {
+        "name": "Will Huebner",
+        "party": "Republican",
+        "email": "will.huebner@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11843"
+      },
       {
         "name": "Jason Osborne",
         "party": "Republican",
@@ -2154,12 +2247,6 @@
         "name": "Jim Spillane",
         "party": "Republican",
         "url": "https://gc.nh.gov/house/members/member.aspx?member=377264"
-      },
-      {
-        "name": "Kevin Verville",
-        "party": "Republican",
-        "email": "kevin.verville@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=408388"
       }
     ]
   },
@@ -2201,13 +2288,18 @@
     "seats": 2,
     "members": [
       {
+        "name": "John Scully",
+        "party": "Republican",
+        "email": "john.scully@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11845"
+      },
+      {
         "name": "Mark Vallone",
         "party": "Democratic",
         "email": "mark.vallone@gc.nh.gov",
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=9210"
       }
-    ],
-    "asOf": "2026-11-11"
+    ]
   },
   "Rockingham 6": {
     "seats": 1,
@@ -2246,16 +2338,16 @@
     "seats": 2,
     "members": [
       {
-        "name": "Donald Selby",
+        "name": "Matt Brooks",
         "party": "Republican",
-        "email": "donald.selby@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11402"
+        "email": "matthew.brooks@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11846"
       },
       {
-        "name": "Vicki Wilson",
+        "name": "Kevin Major",
         "party": "Republican",
-        "email": "vicki.wilson@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11403"
+        "email": "kevin.major@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11847"
       }
     ]
   },
@@ -2269,15 +2361,15 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?member=377079"
       },
       {
+        "name": "Charlotte DiLorenzo",
+        "party": "Democratic",
+        "email": "charlotte.dilorenzo@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=8612"
+      },
+      {
         "name": "Ellen Read",
         "party": "Democratic",
         "url": "https://gc.nh.gov/house/members/member.aspx?member=408613"
-      },
-      {
-        "name": "Toni Weinstein",
-        "party": "Democratic",
-        "email": "toni.weinstein@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11252"
       }
     ]
   },
@@ -2291,10 +2383,16 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?member=408615"
       },
       {
-        "name": "Gaby Grossman",
+        "name": "Enna Grazier",
         "party": "Democratic",
-        "email": "gaby.grossman@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9218"
+        "email": "enna.grazier@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11721"
+      },
+      {
+        "name": "Steven Jones",
+        "party": "Democratic",
+        "email": "steven.jones@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11722"
       },
       {
         "name": "Mark Paige",
@@ -2302,8 +2400,7 @@
         "email": "mark.paige@gc.nh.gov",
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=9942"
       }
-    ],
-    "asOf": "2026-11-11"
+    ]
   },
   "Rockingham 12": {
     "seats": 2,
@@ -2326,63 +2423,64 @@
     "seats": 10,
     "members": [
       {
+        "name": "Haley Carreau",
+        "party": "Democratic",
+        "email": "haley.carreau@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11724"
+      },
+      {
+        "name": "Jamie Carreau",
+        "party": "Democratic",
+        "email": "jamie.carreau@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11254"
+      },
+      {
+        "name": "Brian Chirichiello",
+        "party": "Republican",
+        "email": "brian.chirichiello@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=617"
+      },
+      {
         "name": "Charlie Foote",
         "party": "Republican",
         "email": "charles.foote@gc.nh.gov",
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=10691"
       },
       {
-        "name": "Phyllis Katsakiores",
-        "party": "Republican",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=332247"
+        "name": "Matt Glavin",
+        "party": "Democratic",
+        "email": "matthew.glavin@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11726"
       },
       {
-        "name": "Erica Layon",
-        "party": "Republican",
-        "email": "erica.layon@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9935"
+        "name": "Hollie Hesse",
+        "party": "Democratic",
+        "email": "hollie.hesse@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11727"
       },
       {
-        "name": "David Love",
-        "party": "Republican",
-        "email": "david.love@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=8407"
+        "name": "Jim Marshall",
+        "party": "Democratic",
+        "email": "jim.marshall@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11728"
       },
       {
-        "name": "David Milz",
-        "party": "Republican",
-        "email": "david.milz@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=377147"
+        "name": "David Provencher",
+        "party": "Democratic",
+        "email": "david.provencher@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11729"
       },
       {
-        "name": "Jodi Nelson",
-        "party": "Republican",
-        "email": "jodi.nelson@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10440"
+        "name": "Krissi Trow",
+        "party": "Democratic",
+        "email": "kristine.trow@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11730"
       },
       {
-        "name": "Steve Pearson",
-        "party": "Republican",
-        "email": "steve.pearson@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9269"
-      },
-      {
-        "name": "John Potucek",
-        "party": "Republican",
-        "email": "john.potucek@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=377257"
-      },
-      {
-        "name": "Katherine Prudhomme-O'Brien",
-        "party": "Republican",
-        "email": "kpo@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=377258"
-      },
-      {
-        "name": "Richard Tripp",
-        "party": "Republican",
-        "email": "richard.tripp@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=8408"
+        "name": "Paula Mahon d'Entremont",
+        "party": "Democratic",
+        "email": "paula.mahondentremont@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11725"
       }
     ]
   },
@@ -2390,10 +2488,10 @@
     "seats": 2,
     "members": [
       {
-        "name": "Pam Brown",
-        "party": "Republican",
-        "email": "pam.brown@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11407"
+        "name": "Paul Paone",
+        "party": "Democratic",
+        "email": "paul.paone@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11731"
       },
       {
         "name": "Ken Weyler",
@@ -2423,16 +2521,34 @@
     "seats": 7,
     "members": [
       {
-        "name": "Tom Dolan",
-        "party": "Republican",
-        "email": "tom.dolan@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9268"
+        "name": "Ted Combes",
+        "party": "Democratic",
+        "email": "ted.combes@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=8589"
       },
       {
-        "name": "Ron Dunn",
-        "party": "Republican",
-        "email": "ron.dunn@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10693"
+        "name": "Jane Cooper",
+        "party": "Democratic",
+        "email": "jane.cooper@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11732"
+      },
+      {
+        "name": "Bob Cote",
+        "party": "Democratic",
+        "email": "bob.cote@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11733"
+      },
+      {
+        "name": "Isaac Fernandez",
+        "party": "Democratic",
+        "email": "isaac.fernandez@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11734"
+      },
+      {
+        "name": "Michela Hites",
+        "party": "Democratic",
+        "email": "michela.hites@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10866"
       },
       {
         "name": "David Lundgren",
@@ -2440,26 +2556,10 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?member=376972"
       },
       {
-        "name": "Wayne MacDonald",
-        "party": "Republican",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9951"
-      },
-      {
-        "name": "Sherm Packard",
-        "party": "Republican",
-        "email": "sherman.packard@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=375453"
-      },
-      {
-        "name": "Kristine Perez",
-        "party": "Republican",
-        "email": "kristine.perez@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10694"
-      },
-      {
-        "name": "Doug Thomas",
-        "party": "Republican",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=377267"
+        "name": "Paul Skudlarek",
+        "party": "Democratic",
+        "email": "paul.skudlarek@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=7033"
       }
     ]
   },
@@ -2522,16 +2622,16 @@
     "seats": 3,
     "members": [
       {
+        "name": "Rick Faulconer",
+        "party": "Democratic",
+        "email": "rick.faulconer@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11738"
+      },
+      {
         "name": "Bob Harb",
         "party": "Republican",
         "email": "robert.harb@gc.nh.gov",
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=9293"
-      },
-      {
-        "name": "Charlie Melvin",
-        "party": "Republican",
-        "email": "charlie.melvin@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=8419"
       },
       {
         "name": "Jim Summers",
@@ -2545,16 +2645,23 @@
     "seats": 1,
     "members": [
       {
-        "name": "Jennifer Mandelbaum",
+        "name": "Anna Howard",
         "party": "Democratic",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11135"
+        "email": "anna.howard@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11739"
       }
     ]
   },
   "Rockingham 22": {
     "seats": 1,
-    "members": [],
-    "asOf": "2026-11-11"
+    "members": [
+      {
+        "name": "Rebecca Audet",
+        "party": "Democratic",
+        "email": "rebecca.audet@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11740"
+      }
+    ]
   },
   "Rockingham 23": {
     "seats": 1,
@@ -2575,9 +2682,14 @@
         "party": "Democratic",
         "email": "dennis.malloy@gc.nh.gov",
         "url": "https://gc.nh.gov/house/members/member.aspx?member=377137"
+      },
+      {
+        "name": "Michael Moody",
+        "party": "Democratic",
+        "email": "michael.moody@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11741"
       }
-    ],
-    "asOf": "2026-11-11"
+    ]
   },
   "Rockingham 25": {
     "seats": 9,
@@ -2589,16 +2701,22 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=10702"
       },
       {
-        "name": "Tanya Donnelly",
-        "party": "Republican",
-        "email": "tanya.donnelly@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10704"
-      },
-      {
         "name": "John Janigian",
         "party": "Republican",
         "email": "john.janigian@gc.nh.gov",
         "url": "https://gc.nh.gov/house/members/member.aspx?member=408412"
+      },
+      {
+        "name": "George Kassas",
+        "party": "Republican",
+        "email": "george.kassas@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=8413"
+      },
+      {
+        "name": "Donna Loranger",
+        "party": "Democratic",
+        "email": "donna.loranger@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9983"
       },
       {
         "name": "Dennis Mannion",
@@ -2629,8 +2747,7 @@
         "party": "Republican",
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=9938"
       }
-    ],
-    "asOf": "2026-11-11"
+    ]
   },
   "Rockingham 26": {
     "seats": 1,
@@ -2668,28 +2785,28 @@
     "seats": 4,
     "members": [
       {
-        "name": "Nicholas Bridle",
-        "party": "Republican",
-        "email": "nicholas.bridle@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11419"
+        "name": "Ward Galanis",
+        "party": "Democratic",
+        "email": "ward.galanis@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11744"
       },
       {
-        "name": "Michael Edgar",
+        "name": "Becca LaPierre",
         "party": "Democratic",
-        "email": "michael.edgar@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=377778"
+        "email": "rebecca.lapierre@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11745"
       },
       {
-        "name": "Chris Muns",
+        "name": "Molly McCoy",
         "party": "Democratic",
-        "email": "chris.muns@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=755"
+        "email": "molly.mccoy@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11746"
       },
       {
-        "name": "Erica de Vries",
+        "name": "Nate Riggs",
         "party": "Democratic",
-        "email": "erica.devries@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10887"
+        "email": "nathan.riggs@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11747"
       }
     ]
   },
@@ -2697,10 +2814,10 @@
     "seats": 2,
     "members": [
       {
-        "name": "Matt Sabourin dit Choinière",
+        "name": "Jason Janvrin",
         "party": "Republican",
-        "email": "matt.sabourin@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11420"
+        "email": "jason.janvrin@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=8422"
       },
       {
         "name": "Aboul Khan",
@@ -2764,9 +2881,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Julius Soti",
-        "party": "Republican",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9936"
+        "name": "Michelle Stith",
+        "party": "Democratic",
+        "email": "michelle.stith@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11447"
       }
     ]
   },
@@ -2784,10 +2902,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "David Meuse",
+        "name": "Kate Cook",
         "party": "Democratic",
-        "email": "david.meuse@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9226"
+        "email": "kate.cook@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11752"
       }
     ]
   },
@@ -2806,10 +2924,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Ned Raynolds",
+        "name": "Barbara Ward",
         "party": "Democratic",
-        "email": "ned.raynolds@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10886"
+        "email": "barbara.ward@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11753"
       }
     ]
   },
@@ -2817,10 +2935,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Linda McGrath",
-        "party": "Republican",
-        "email": "linda.mcgrath@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11421"
+        "name": "Justin Packard",
+        "party": "Democratic",
+        "email": "justin.packard@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11270"
       }
     ]
   },
@@ -2828,16 +2946,16 @@
     "seats": 2,
     "members": [
       {
-        "name": "Sue DeLemus",
+        "name": "Packy Campbell",
         "party": "Republican",
-        "email": "susan.delemus@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=947"
+        "email": "packy.campbell@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=4437"
       },
       {
-        "name": "Robley Hall",
+        "name": "Andy Dow",
         "party": "Republican",
-        "email": "robley.hall@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11423"
+        "email": "andy.dow@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11891"
       }
     ]
   },
@@ -2850,10 +2968,10 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=9946"
       },
       {
-        "name": "Claudine Burnham",
-        "party": "Republican",
-        "email": "claudine.burnham@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10713"
+        "name": "Larry Brown",
+        "party": "Democratic",
+        "email": "larry.brown@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=7099"
       },
       {
         "name": "Michael Granger",
@@ -2878,21 +2996,22 @@
     "seats": 3,
     "members": [
       {
-        "name": "Heath Howard",
+        "name": "Kimberly McGlinchey",
         "party": "Democratic",
-        "email": "heath.howard@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10004"
+        "email": "kimberly.mcglinchey@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11287"
       },
       {
-        "name": "Cassandra Levesque",
+        "name": "Ginna Schonwald",
         "party": "Democratic",
-        "email": "cassandra.levesque@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9425"
+        "email": "ginna.schonwald@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11757"
       },
       {
-        "name": "Len Turcotte",
-        "party": "Republican",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=920"
+        "name": "Scott Shepard",
+        "party": "Democratic",
+        "email": "scott.shepard@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11758"
       }
     ]
   },
@@ -2900,10 +3019,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Thomas Kaczynski",
-        "party": "Republican",
-        "email": "thomas.kaczynski@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=915"
+        "name": "Will Fessenden",
+        "party": "Democratic",
+        "email": "william.fessenden@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11876"
       }
     ]
   },
@@ -2911,10 +3030,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Denise DeDe-Poulin",
-        "party": "Republican",
-        "email": "denise.dedepoulin@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11425"
+        "name": "Dan Fitzpatrick",
+        "party": "Democratic",
+        "email": "daniel.fitzpatrick@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10901"
       }
     ]
   },
@@ -2922,10 +3041,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Aidan Ankarberg",
-        "party": "Independent",
-        "email": "aidan.ankarberg@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9947"
+        "name": "John Larochelle",
+        "party": "Democratic",
+        "email": "john.larochelle@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11288"
       }
     ]
   },
@@ -2933,10 +3052,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Sam Farrington",
-        "party": "Republican",
-        "email": "samuel.farrington@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11426"
+        "name": "Ty Wyman",
+        "party": "Democratic",
+        "email": "ty.wyman@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11760"
       }
     ]
   },
@@ -2944,10 +3063,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Amy Malone",
+        "name": "Nevin Dexter",
         "party": "Democratic",
-        "email": "amy.malone@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11278"
+        "email": "nevin.dexter@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10895"
       }
     ]
   },
@@ -2967,15 +3086,16 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?member=376826"
       },
       {
+        "name": "Siena Schaier",
+        "party": "Democratic",
+        "email": "siena.schaier@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11761"
+      },
+      {
         "name": "Loren Selig",
         "party": "Democratic",
         "email": "loren.selig@gc.nh.gov",
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=10896"
-      },
-      {
-        "name": "Marjorie Smith",
-        "party": "Democratic",
-        "url": "https://gc.nh.gov/house/members/member.aspx?member=376166"
       }
     ]
   },
@@ -3017,15 +3137,16 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=11281"
       },
       {
+        "name": "Will Hurley",
+        "party": "Democratic",
+        "email": "will.hurley@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11762"
+      },
+      {
         "name": "Wayne Pearson",
         "party": "Democratic",
         "email": "wayne.pearson@gc.nh.gov",
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=11283"
-      },
-      {
-        "name": "John Stone",
-        "party": "Democratic",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11284"
       }
     ]
   },
@@ -3054,10 +3175,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Alice Wade",
+        "name": "Sam Chouinard",
         "party": "Democratic",
-        "email": "alice.wade@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11286"
+        "email": "samuel.chouinard@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11763"
       }
     ]
   },
@@ -3097,22 +3218,22 @@
     "seats": 3,
     "members": [
       {
-        "name": "John Larochelle",
+        "name": "Jonathan King",
         "party": "Democratic",
-        "email": "john.larochelle@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11288"
+        "email": "jonathan.king@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11765"
       },
       {
-        "name": "Kelley Potenza",
-        "party": "Republican",
-        "email": "kelley.potenza@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10726"
+        "name": "Justin McIsaac",
+        "party": "Democratic",
+        "email": "justin.mcisaac@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11766"
       },
       {
-        "name": "David Walker",
-        "party": "Republican",
-        "email": "david.walker@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10716"
+        "name": "Nick Paul",
+        "party": "Democratic",
+        "email": "nick.paul@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11767"
       }
     ]
   },
@@ -3131,12 +3252,6 @@
     "seats": 3,
     "members": [
       {
-        "name": "Luz Bay",
-        "party": "Democratic",
-        "email": "luz.bay@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10904"
-      },
-      {
         "name": "Seth Miller",
         "party": "Democratic",
         "email": "seth.miller@gc.nh.gov",
@@ -3147,6 +3262,12 @@
         "party": "Democratic",
         "email": "geoff.smith@gc.nh.gov",
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=10905"
+      },
+      {
+        "name": "Alice Wade",
+        "party": "Democratic",
+        "email": "alice.wade@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11286"
       }
     ]
   },
@@ -3165,10 +3286,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Bill Palmer",
+        "name": "Jenny Ramsey",
         "party": "Democratic",
-        "email": "william.palmer@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10906"
+        "email": "jenny.ramsey@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11449"
       }
     ]
   },
@@ -3199,10 +3320,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Judy Aron",
+        "name": "Ron Rule",
         "party": "Republican",
-        "email": "judy.aron@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9429"
+        "email": "ron.rule@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11865"
       }
     ]
   },
@@ -3210,10 +3331,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "George Grant",
-        "party": "Republican",
-        "email": "george.grant@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10729"
+        "name": "Judy Thackaberry",
+        "party": "Democratic",
+        "email": "judith.thackaberry@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11772"
       }
     ]
   },
@@ -3226,16 +3347,16 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?member=375829"
       },
       {
-        "name": "Dale Girard",
-        "party": "Republican",
-        "email": "dale.girard@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11293"
+        "name": "Chris Cogswell",
+        "party": "Democratic",
+        "email": "chris.cogswell@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11773"
       },
       {
-        "name": "Wayne Hemingway",
-        "party": "Republican",
-        "email": "wayne.hemingway@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11439"
+        "name": "Lisa Gosselin",
+        "party": "Democratic",
+        "email": "lisa.gosselin@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11774"
       }
     ]
   },
@@ -3243,10 +3364,10 @@
     "seats": 1,
     "members": [
       {
-        "name": "Margaret Drye",
-        "party": "Republican",
-        "email": "margaret.drye@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=9284"
+        "name": "Larry Schissel",
+        "party": "Democratic",
+        "email": "lawrence.schissel@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11775"
       }
     ]
   },
@@ -3254,16 +3375,16 @@
     "seats": 2,
     "members": [
       {
-        "name": "Michael Aron",
-        "party": "Republican",
-        "email": "michael.aron@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11442"
-      },
-      {
         "name": "Hope Damon",
         "party": "Democratic",
         "email": "hope.damon@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10910"
+        "url": "https://gc.nh.gov/house/members/member.aspx?member=409085"
+      },
+      {
+        "name": "Sam Deering",
+        "party": "Democratic",
+        "email": "samuel.deering@gc.nh.gov",
+        "url": "https://gc.nh.gov/house/members/member.aspx?member=409347"
       }
     ]
   }

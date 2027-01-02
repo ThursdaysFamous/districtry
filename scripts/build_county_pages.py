@@ -123,20 +123,20 @@ from build_results_pages import (  # noqa: E402
 # other names are shared between the two states — a bare county name would let
 # an entry written about one state silence a real regression in another.
 NAMES_NOBODY = {
-    # Six Virginia cities whose councils are elected at large and whose
+    # Virginia cities whose councils are elected at large and whose
     # results do not settle who sits on them (va/scripts/
     # build_va_local_officials.py records each reason, and the County or City
     # card prints it). Recorded 2026-10-31, when Virginia went live; each
     # city's own website names its council, and reading those pages is the
     # remedy (gap va-county-board-members).
+    "va/Danville City": {
+        "date": "2027-01-01",
+        "reason": "1 council seat was on the ballot in 2026 and 4 a term "
+                  "before, so the number of seats seems to have changed"},
     "va/Falls Church City": {
         "date": "2026-10-31",
         "reason": "1 council seat was on the ballot in 2023 and 3 a term "
                   "before, so the number of seats seems to have changed"},
-    "va/Hampton City": {
-        "date": "2026-10-31",
-        "reason": "a special election filled one council seat and the results "
-                  "do not say whose term it finished"},
     "va/Lexington City": {
         "date": "2026-10-31",
         "reason": "3 council seats were on the ballot in 2022 and 1 a term "
@@ -149,10 +149,6 @@ NAMES_NOBODY = {
         "date": "2026-10-31",
         "reason": "3 council seats were on the ballot in 2024 and 1 a term "
                   "before, so the number of seats seems to have changed"},
-    "va/Staunton City": {
-        "date": "2026-10-31",
-        "reason": "a special election filled one council seat and the results "
-                  "do not say whose term it finished"},
     # Seven Georgia counties whose commission the Secretary of State's results
     # site names no one for (ga/scripts/build_ga_county_officials.py), recorded
     # 2026-11-10, when Georgia went live. The site carries county races only
@@ -2288,7 +2284,8 @@ def tn_commissioners(inst):
     members from one district, so a district holds a list; a member may carry
     the county's own seat label, which this page prints beside the name; and a
     seat the county says is vacant is a record marked `vacant`, counted as a
-    vacancy and never as a name.
+    vacancy and never as a name; one the county counts as filled without
+    naming its holder is marked `unnamed` and printed as a note.
 
     ONLY THE COUNTIES THE ROSTER HAS READ GET A PAGE. The roster grows county by
     county as each county's page is proven, so a county it has not reached has
@@ -2311,7 +2308,7 @@ def tn_commissioners(inst):
             continue
 
         def person(m):
-            p = {k: m[k].strip() for k in ("name", "email", "phone", "profileUrl")
+            p = {k: m[k].strip() for k in ("name", "email", "phone", "fax", "profileUrl")
                  if isinstance(m.get(k), str) and m[k].strip()}
             # The further numbers the county prints for the same member (a home
             # and a cell line), carried since Adam's ruling of 2026-10-17 that a
@@ -2337,9 +2334,22 @@ def tn_commissioners(inst):
         aliases = rec.get("districtLabels") or {}
         for label in sorted(named_districts, key=district_sort_key):
             ms = named_districts[label] or []
+            # `unnamed`: the county counts the seat filled and names nobody in
+            # it (Henry, 2026-12-18); printed as a note, never as a vacancy.
+            hidden = sum(1 for m in ms if m.get("unnamed"))
+            if hidden and any(m.get("vacant") for m in ms):
+                # the page prints a vacancy line or a note, not both
+                problems.append("tn %s County District %s has both a vacant and an "
+                                "unnamed seat, which these pages cannot say yet"
+                                % (name, label))
             districts.append(district(
-                label, [person(m) for m in ms if not m.get("vacant")],
+                label, [person(m) for m in ms if not (m.get("vacant") or m.get("unnamed"))],
                 vacancies=sum(1 for m in ms if m.get("vacant")),
+                note=("the county's own page counts %s here as filled but does not "
+                      "name who holds %s." % ("one seat" if hidden == 1 else
+                                              "%d seats" % hidden,
+                                              "it" if hidden == 1 else "them")
+                      if hidden else None),
                 alias=aliases.get(label)))
         countywide = rec.get("atLarge") or []
         if any(m.get("vacant") for m in countywide):
@@ -2950,6 +2960,8 @@ def ms_supervisors(inst):
                 # block), published since Adam's ruling of 2026-10-17.
                 if (s.get("phone") or "").strip():
                     member["phone"] = s["phone"].strip()
+                if (s.get("fax") or "").strip():
+                    member["fax"] = s["fax"].strip()
                 districts.append(district(label, [member]))
             else:
                 problems.append("ms %s County %s names nobody and is not marked "
@@ -6237,6 +6249,11 @@ def member_html(m):
     for phone in member_phones(m):
         contact.append('<a href="tel:%s">%s</a>'
                        % (esc(dial_digits(phone)), esc(phone)))
+    # A fax the roster carries (Adam, 2026-12-29: fax numbers are published in
+    # every state), as text: a fax is never a tel: link.
+    fax = (m.get("fax") or "").strip() if isinstance(m.get("fax"), str) else ""
+    if fax and re.search(r"\d", fax):
+        contact.append("Fax %s" % esc(fax))
     for field, label in (("url", "Official profile"),
                          ("profileUrl", "Official profile"),
                          ("documentUrl", "County directory")):
@@ -7400,12 +7417,12 @@ def _norm_county(name):
 
 
 def _contact(label, name=None, lines=(), phone=None, email=None, website=None,
-             note=None, seats=None):
+             note=None, seats=None, fax=None):
     lines = [l for l in lines if (l or "").strip()]
-    if not (name or lines or phone or email or note):
+    if not (name or lines or phone or email or note or fax):
         return None
     return dict(label=label, name=name, lines=lines, phone=phone, email=email,
-                website=website, note=note, seats=seats)
+                website=website, note=note, seats=seats, fax=fax)
 
 
 def il_clerk_contact(inst):
@@ -7524,7 +7541,8 @@ def ms_board_contact(inst):
         if not isinstance(rec, dict) or not (rec.get("county") or "").strip():
             continue
         c = _contact("Board of supervisors' office", None,
-                     [rec.get("boardAddress")], rec.get("boardPhone"))
+                     [rec.get("boardAddress")], rec.get("boardPhone"),
+                     fax=rec.get("boardFax"))
         if c:
             out[_norm_county(rec["county"])] = c
     return out, [path]
@@ -7544,7 +7562,8 @@ def mo_board_contact(inst):
             continue
         word = MO_KINDS[rec["kind"]][0]
         c = _contact("The %s's office" % word, None, [rec.get("boardAddress")],
-                     rec.get("boardPhone"), rec.get("boardEmail"))
+                     rec.get("boardPhone"), rec.get("boardEmail"),
+                     fax=rec.get("boardFax"))
         if c:
             name = re.sub(r"\s+County$", "", (rec.get("county") or "").strip())
             out[_norm_county(name)] = c
@@ -7565,7 +7584,8 @@ def wv_commission_contact(inst):
         if not isinstance(rec, dict) or rec.get("kind") != "commission":
             continue
         c = _contact("The commission's office", None, [rec.get("boardAddress")],
-                     rec.get("boardPhone"), rec.get("boardEmail"))
+                     rec.get("boardPhone"), rec.get("boardEmail"),
+                     fax=rec.get("boardFax"))
         if c:
             name = re.sub(r"\s+County$", "", (rec.get("county") or "").strip())
             out[_norm_county(name)] = c
@@ -7613,6 +7633,9 @@ def contact_html(c):
     if c["phone"]:
         details.append('<a href="tel:%s">%s</a>'
                        % (esc(dial_digits(c["phone"])), esc(c["phone"])))
+    # A fax is text, never a tel: link (Adam, 2026-12-29).
+    if c.get("fax"):
+        details.append("Fax %s" % esc(c["fax"]))
     if c["email"]:
         details.append('<a href="mailto:%s">%s</a>'
                        % (esc(c["email"]), esc(c["email"])))

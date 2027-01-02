@@ -57,13 +57,13 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 // would fail the console check on "L is not defined" — an environment fact, not
 // a page defect. The smoke tests already solve this by serving the vendored copy
 // same-origin; this does the same rather than exempting the pages, so the gate
-// tests the real thing everywhere. Absent (production, GitHub Actions) the
+// tests the real thing everywhere. CI runs that script too. Absent, the
 // browser loads Leaflet from the CDN exactly as a reader does.
 const VENDOR = join(ROOT, "scripts", "vendor", "leaflet");
 const LEAFLET = existsSync(join(VENDOR, "leaflet.js")) && existsSync(join(VENDOR, "leaflet.css"))
   ? { js: readFileSync(join(VENDOR, "leaflet.js")), css: readFileSync(join(VENDOR, "leaflet.css")) }
   : null;
-if (LEAFLET) console.log("  (serving Leaflet from scripts/vendor/leaflet — CDN unreachable in this env)");
+if (LEAFLET) console.log("  (serving Leaflet from scripts/vendor/leaflet, not the CDN)");
 const BASE = (process.env.BASE_URL || "http://localhost:8000").replace(/\/$/, "");
 const WHY = "https://overberg.co/why/one-place/";
 

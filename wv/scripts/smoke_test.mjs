@@ -25,21 +25,21 @@ import { stubBasemap } from "../../scripts/basemap_stub.mjs";
 // use the agent HTTPS proxy, so the request resets and the app never boots
 // ("L is not defined"). scripts/vendor_leaflet.sh populates this dir via curl,
 // which *can* reach the CDN through the proxy; when present we serve Leaflet
-// same-origin below so the app boots. Absent (production, GitHub Actions CI)
+// same-origin below so the app boots. CI runs that script too. Absent,
 // the browser loads Leaflet straight from the CDN exactly as before.
 const VENDOR_DIR = join(dirname(fileURLToPath(import.meta.url)), "vendor", "leaflet");
 const VENDORED_LEAFLET =
   existsSync(join(VENDOR_DIR, "leaflet.js")) && existsSync(join(VENDOR_DIR, "leaflet.css"))
     ? { js: readFileSync(join(VENDOR_DIR, "leaflet.js")), css: readFileSync(join(VENDOR_DIR, "leaflet.css")) }
     : null;
-if (VENDORED_LEAFLET) console.log("  (serving Leaflet from scripts/vendor/leaflet — CDN unreachable in this env)");
+if (VENDORED_LEAFLET) console.log("  (serving Leaflet from scripts/vendor/leaflet, not the CDN)");
 // MapLibre GL (the vector-basemap renderer) rides the same vendor dir: absent,
 // the app's own raster fallback keeps the boot alive, so this one is optional
 // where Leaflet's pair is required.
 const VENDORED_MAPLIBRE = existsSync(join(VENDOR_DIR, "maplibre-gl.min.js"))
   ? { js: readFileSync(join(VENDOR_DIR, "maplibre-gl.min.js")) }
   : null;
-if (VENDORED_MAPLIBRE) console.log("  (serving MapLibre GL from scripts/vendor/leaflet — CDN unreachable in this env)");
+if (VENDORED_MAPLIBRE) console.log("  (serving MapLibre GL from scripts/vendor/leaflet, not the CDN)");
 
 // Every same-origin file this test reads resolves against the INSTANCE, not
 // the process CWD — smoke-test.yml runs all four instances from the repo
@@ -1066,11 +1066,14 @@ try {
       const vacancies = people.filter((p) => p.vacant === true);
       const vacancyOk = !c.vacancy || (vacancies.length > 0 &&
         vacancies.every((p) => !p.name && !p.phone && !p.email) && text.includes("Vacant"));
-      const unphoned = people.filter((p) => p.phone && !shown.includes(p.phone)).map((p) => p.name);
+      // a fax shows as text after the telephone, never as a call link
+      const unphoned = people.filter((p) => (p.phone && !shown.includes(p.phone)) ||
+        (p.fax && !shown.includes("Fax " + p.fax))).map((p) => p.name);
       const unmailed = people.filter((p) => p.email && !got.mailto.includes(String(p.email).toLowerCase())).map((p) => p.name);
-      const officeOk = (o && (o.boardAddress || o.boardPhone || o.boardEmail))
+      const officeOk = (o && (o.boardAddress || o.boardPhone || o.boardFax || o.boardEmail))
         ? got.all.includes("The commission's office") && (!o.boardAddress || got.all.includes(o.boardAddress)) &&
             (!o.boardPhone || plain(got.all).includes(o.boardPhone)) &&
+            (!o.boardFax || plain(got.all).includes("Fax " + o.boardFax)) &&
             (!o.boardEmail || got.officeMail.includes(o.boardEmail.toLowerCase()))
         : !/The commission's office/.test(got.all);
       const wantSeats = c.geoid === "54003" || c.geoid === "54037" ? 5 : 3;

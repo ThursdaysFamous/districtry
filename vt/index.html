@@ -14803,9 +14803,15 @@ function initVermontExplorer() {
     a.href = "tel:" + dial;
     return a;
   }
+  // "Fax 217-555-0100" for a fax as the source printed it, a leading "Fax"
+  // or "F:" label dropped so the word is not said twice; null when empty.
+  function cardFaxText(fax) {
+    var text = fax == null ? "" : String(fax).replace(/^\s*\(?(?:fax|f)\s*[:.)\-]?\s*/i, "").trim();
+    return /\d/.test(text) ? "Fax " + text.replace(/-/g, "‑") : null;
+  }
   function cardContactLine(spec) {
-    // spec: { phone?, phonesExtra?: [string], email?, links?: [{label, url}] }
-    // -> one wrapping line of phones / Email / external links separated by
+    // spec: { phone?, phonesExtra?: [string], fax?, email?, links?: [{label, url}] }
+    // -> one wrapping line of phones / fax / Email / external links separated by
     // middots; null when empty. phonesExtra are further numbers the source
     // prints for the same person, each as printed: a label the source gives
     // ("cell 519-3104") stays in the text, and only the digits reach the
@@ -14816,6 +14822,11 @@ function initVermontExplorer() {
       var p = cardPhoneLink(phone);
       if (p) items.push(p);
     });
+    // A fax a government source prints ships since Adam's ruling of
+    // 2026-12-29 ("Fax all", every state), as plain text: a fax is never a
+    // tel: link, because a phone that dials a fax machine reaches nobody.
+    var fax = cardFaxText(spec.fax);
+    if (fax) items.push(cardEl("span", "card-fax", fax));
     if (spec.email) {
       var e = document.createElement("a");
       e.href = "mailto:" + String(spec.email);
@@ -14915,7 +14926,7 @@ function initVermontExplorer() {
     return cardEl("div", "card-section-label", text);
   }
   function renderOfficeGroup(spec) {
-    // { label?, open?, offices: [{label, lines, phone?}] } — the kicker-
+    // { label?, open?, offices: [{label, lines, phone?, fax?}] } — the kicker-
     // labelled office blocks behind one <details> group (Handoff 2 §4a).
     var det = cardEl("details", "card-office-group card-row-b");
     if (spec.open === true) det.open = true; // expanders default closed
@@ -14958,6 +14969,9 @@ function initVermontExplorer() {
           block.appendChild(phoneLine);
         }
       }
+      // a fax as text, never a tel: link (see cardContactLine)
+      var officeFax = cardFaxText(office.fax);
+      if (officeFax) block.appendChild(cardEl("div", "card-office-line", officeFax));
       list.appendChild(block);
     });
     det.appendChild(list);
@@ -15027,7 +15041,7 @@ function initVermontExplorer() {
     return frag;
   }
   function renderLinkRow(spec) {
-    // { title?, note?, mapAddress?, mapText?, phone?, email?, links?: [{label, url}] } — a name +
+    // { title?, note?, mapAddress?, mapText?, phone?, fax?, email?, links?: [{label, url}] } — a name +
     // contact line (Handoff 2 §4c; note is a muted context line under the
     // title, and phone/email serve office-like rows such as a CAPS desk,
     // rendered under the same rules as a person's contact line).
@@ -15049,7 +15063,7 @@ function initVermontExplorer() {
       }
       el.appendChild(noteEl);
     }
-    var contact = cardContactLine({ phone: spec.phone, email: spec.email, links: spec.links });
+    var contact = cardContactLine({ phone: spec.phone, fax: spec.fax, email: spec.email, links: spec.links });
     if (contact) el.appendChild(contact);
     return el;
   }
@@ -16420,6 +16434,8 @@ function initVermontExplorer() {
       if (member.phonesExtra && member.phonesExtra.length) {
         person.phonesExtra = member.phonesExtra.map(String);
       }
+      // A fax the chamber prints for the member, as text (Adam, 2026-12-29).
+      if (member.fax) person.fax = String(member.fax);
       // THE MEMBER'S E-MAIL ADDRESS, where the roster carries one. Before
       // 2026-10-17 this card showed no legislator's address at all, though
       // eight states' rosters carried one for nearly every seat. Measured
@@ -16923,6 +16939,7 @@ function initVermontExplorer() {
           note: by,
           phone: seat.phone,
           phonesExtra: seat.phonesExtra,
+          fax: seat.fax,
           email: seat.email
         });
       });

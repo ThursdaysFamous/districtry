@@ -91,13 +91,12 @@ look up. Measured 2026-09-03: 608 TIGER places, 609 WEC city/village records,
 605 matching directly, 3 through the aliases above, and ONE WEC village with
 no Census counterpart at all.
 
-THAT ONE IS ALREADY THIS INSTANCE'S RECORDED GAP. The Village of French Island
-(La Crosse County) incorporated out of the Town of Campbell; TIGERweb still
-carries neither name in its Places layer, which is gap `french-island-census-
-lag` with its own WATCH.md row. It is dropped here because the card has no
-polygon to draw for it — there is no City or Village card at that point to put
-a clerk row on — and every run PRINTS the unmatched list, so the day the
-Census catches up this build says so and the gap can be retired.
+THAT ONE WAS THE VILLAGE OF FRENCH ISLAND (La Crosse County), which
+incorporated out of the Town of Campbell. TIGERweb carried it in neither layer
+until December 2026; measured 2026-12-30, Places layer 4 holds "French Island
+village" (GEOID 5527890) and the subdivision fabric no longer holds Campbell
+town, so all 609 join and the `french-island-census-lag` gap is retired. Every
+run still PRINTS the unmatched list, so the next such lag shows here first.
 
 WHAT DELIBERATELY DOES NOT SHIP, both measured rather than assumed:
 
@@ -133,6 +132,10 @@ the build instead of being dropped unseen. Every value that ships is held to
 one telephone number by wi/scripts/wi_phone_shape.py, and a failure names the
 municipality, never the number. Phone 1 is read exactly as before: 49 records
 give a Phone 1 equal to their own Fax and those still ship as they did.
+
+THE FAX SHIPS SINCE 2026-12-30 (Adam, 2026-12-29, "publish fax numbers", every
+state), as the record's `fax`, which the cards print as text: see faxes() for
+what stays out.
 
 THE TOWN JOIN NEEDS THE COUNTY AND THE CITY JOIN DOES NOT, which is measured
 rather than a matter of taste: Wisconsin has a Town of Unity in Clark AND a
@@ -188,7 +191,7 @@ TIGER_PLACES = ("https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/"
 LSADC_KIND = {"25": "CITY", "47": "VILLAGE"}
 
 EXPECT_RECORDS = 1848        # the file's own municipality count, 8/4/2026
-EXPECT_PLACES = 608          # TIGER's WI cities + villages; the join must be total
+EXPECT_PLACES = 609          # TIGER's WI cities + villages; the join must be total
 EXPECT_MULTI_COUNTY = 58     # trap 4; the polling file's identical figure
 MIN_PHONES = 570             # measured 608 — a floor against the column emptying
 MIN_WEBSITES = 490           # measured 545, likewise (the Barron rule: a floor
@@ -201,7 +204,7 @@ MIN_WEBSITES = 490           # measured 545, likewise (the Barron rule: a floor
 COUSUB_LAYER = ("https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/"
                 "Places_CouSub_ConCity_SubMCD/MapServer/1/query")
 EXPECT_COUSUB = 1925         # the whole subdivision fabric, the card's own figure
-EXPECT_TOWN_RECORDS = 1242   # of which towns
+EXPECT_TOWN_RECORDS = 1241   # of which towns (1242 until TIGER retired Campbell for French Island, Dec 2026)
 EXPECT_WEC_TOWNS = 1239      # the directory's towns
 MIN_TOWN_PHONES = 1150       # measured 1,238 of 1,239 (the Town of Marion,
                              # Waushara, is the one with none)
@@ -252,19 +255,15 @@ EXPECT_TOWN_MULTI_COUNTY = 0
 #                               Bloomfield in Walworth and no town. (The Town
 #                               of Bloomfield in WAUSHARA is a different town
 #                               and does match.)
-#   Campbell town (La Crosse)   this is the Village of French Island under the
-#                               Census's own older name — gap
-#                               `french-island-census-lag`. Its clerk is NOT
-#                               attached here: doing so would assert an
-#                               identity the Census does not, which is exactly
-#                               what that gap record refuses to do.
+#   (Campbell town, La Crosse, was a third until December 2026: the Census's
+#   older name for the Village of French Island, which TIGER now carries as a
+#   place, with Campbell gone from the subdivision fabric.)
 #
-# All three are FUNCSTAT 'A', so the Census considers them current; this is a
+# Both are FUNCSTAT 'A', so the Census considers them current; this is a
 # disagreement between publishers, not a stale row.
 TOWNS_WITHOUT_A_CLERK = {
     ("015", "HARRISON"): "the Village of Harrison incorporated out of it; WEC files only the village",
     ("127", "BLOOMFIELD"): "the Village of Bloomfield incorporated out of it; WEC files only the village",
-    ("063", "CAMPBELL"): "the Census's own older name for the Village of French Island (gap french-island-census-lag)",
 }
 
 # Trap 3 again, on the town half. Both are the SAME municipalities the polling
@@ -477,6 +476,43 @@ def second_phones(parsed):
     return out, skipped
 
 
+def faxes(parsed):
+    """{WEC code: Fax as printed} for every record whose Fax ships (Adam,
+    2026-12-29, "publish fax numbers", every state). Left out: a Fax that is
+    the record's Phone 1 or Phone 2, which already ships as a telephone and
+    cannot be both; one printed under another municipality for a different
+    clerk, which is an office's line; and one that is not one number."""
+    owners = collections.defaultdict(set)
+    rows = []
+    for code, _kind, _name, _county, cols in parsed:
+        lines = cols["cell"]
+        row = {"code": code, "who": _clerk_key(lines),
+               "phones": [field_of(lines, "Phone 1"), field_of(lines, "Phone 2")],
+               "fax": field_of(lines, "Fax")}
+        rows.append(row)
+        for v in row["phones"] + [row["fax"]]:
+            if v:
+                owners[_digits(v)].add((code, row["who"]))
+    out, skipped = {}, collections.Counter()
+    for row in rows:
+        fax = row["fax"]
+        if not fax:
+            continue
+        if wi_phone_shape.problem(fax):
+            skipped["not one number"] += 1
+            continue
+        key = _digits(fax)
+        if any(v and _digits(v) == key for v in row["phones"]):
+            skipped["the record's own telephone"] += 1
+            continue
+        if any(o[0] != row["code"] and (o[1] is None or row["who"] is None or o[1] != row["who"])
+               for o in owners[key]):
+            skipped["printed for another municipality's clerk"] += 1
+            continue
+        out[row["code"]] = fax
+    return out, skipped
+
+
 def put_second_phone(entry, p2):
     """Phone 2 rides after Phone 1, or is the first number where there is no
     Phone 1."""
@@ -622,7 +658,7 @@ def cousub_towns():
     return towns
 
 
-def build_towns(parsed, counties, phones2):
+def build_towns(parsed, counties, phones2, fax_of):
     """{county FIPS: {cousub GEOID: entry}} for the County Subdivision card.
 
     PER COUNTY because the whole set is ~582 KB and this is a network-first
@@ -660,6 +696,8 @@ def build_towns(parsed, counties, phones2):
             if value:
                 entry[field] = person_case(value) if field != "phone" else value
         put_second_phone(entry, phones2.get(code))
+        if fax_of.get(code):
+            entry["fax"] = fax_of[code]
         web = "".join(cols["web"]).strip() or None
         if web:
             entry["url"] = web            # published, not authored — see above
@@ -733,6 +771,8 @@ def build(pdf_path):
              % (multi, EXPECT_MULTI_COUNTY))
 
     phones2, phones2_skipped = second_phones(parsed)
+    fax_of, fax_skipped = faxes(parsed)
+    print("faxes: %d ship; left out: %s" % (len(fax_of), dict(fax_skipped)), file=sys.stderr)
     counties = county_fips_map()
     places = tiger_places()
     if len(places) != EXPECT_PLACES:
@@ -773,6 +813,8 @@ def build(pdf_path):
         if phone:
             entry["phone"] = phone
         put_second_phone(entry, phones2.get(code))
+        if fax_of.get(code):
+            entry["fax"] = fax_of[code]
         if web:
             # `url` and not `website`: validate_card_links.py's PUBLISHED_KEYS
             # is {"url", "profileUrl"}, and a municipality's own site is exactly
@@ -813,7 +855,7 @@ def build(pdf_path):
     if second < MIN_PHONES_2:
         fail("only %d of %d records carry a Phone 2 (floor %d)"
              % (second, len(roster), MIN_PHONES_2))
-    towns, town_stats = build_towns(parsed, counties, phones2)
+    towns, town_stats = build_towns(parsed, counties, phones2, fax_of)
     return roster, towns, {
         "records": len(records), "unmatched": unmatched,
         "phones": phones, "phones2": second, "phones2_skipped": phones2_skipped,
@@ -899,8 +941,8 @@ def main():
           "phone %d, second phone %d, website %d"
           % (sum(len(v) for v in towns.values()), len(towns), t["clerks"],
              t["deputies"], t["phones"], t["phones2"], t["sites"]))
-    print("  3 of TIGER's %d town records have no clerk, all recorded: %s"
-          % (EXPECT_TOWN_RECORDS,
+    print("  %d of TIGER's %d town records have no clerk, all recorded: %s"
+          % (len(TOWNS_WITHOUT_A_CLERK), EXPECT_TOWN_RECORDS,
              "; ".join("%s (%s)" % (k[1].title(), v.split(";")[0])
                        for k, v in sorted(TOWNS_WITHOUT_A_CLERK.items()))))
     print("  NOT IN THIS FILE, BY MEASUREMENT: no e-mail (the clerks asked the "

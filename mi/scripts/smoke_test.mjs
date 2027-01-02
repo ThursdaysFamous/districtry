@@ -24,21 +24,21 @@ import { stubBasemap } from "../../scripts/basemap_stub.mjs";
 // use the agent HTTPS proxy, so the request resets and the app never boots
 // ("L is not defined"). scripts/vendor_leaflet.sh populates this dir via curl,
 // which *can* reach the CDN through the proxy; when present we serve Leaflet
-// same-origin below so the app boots. Absent (production, GitHub Actions CI)
+// same-origin below so the app boots. CI runs that script too. Absent,
 // the browser loads Leaflet straight from the CDN exactly as before.
 const VENDOR_DIR = join(dirname(fileURLToPath(import.meta.url)), "vendor", "leaflet");
 const VENDORED_LEAFLET =
   existsSync(join(VENDOR_DIR, "leaflet.js")) && existsSync(join(VENDOR_DIR, "leaflet.css"))
     ? { js: readFileSync(join(VENDOR_DIR, "leaflet.js")), css: readFileSync(join(VENDOR_DIR, "leaflet.css")) }
     : null;
-if (VENDORED_LEAFLET) console.log("  (serving Leaflet from scripts/vendor/leaflet — CDN unreachable in this env)");
+if (VENDORED_LEAFLET) console.log("  (serving Leaflet from scripts/vendor/leaflet, not the CDN)");
 // MapLibre GL (the vector-basemap renderer) rides the same vendor dir: absent,
 // the app's own raster fallback keeps the boot alive, so this one is optional
 // where Leaflet's pair is required.
 const VENDORED_MAPLIBRE = existsSync(join(VENDOR_DIR, "maplibre-gl.min.js"))
   ? { js: readFileSync(join(VENDOR_DIR, "maplibre-gl.min.js")) }
   : null;
-if (VENDORED_MAPLIBRE) console.log("  (serving MapLibre GL from scripts/vendor/leaflet — CDN unreachable in this env)");
+if (VENDORED_MAPLIBRE) console.log("  (serving MapLibre GL from scripts/vendor/leaflet, not the CDN)");
 
 // Every same-origin file this test reads resolves against the INSTANCE, not
 // the process CWD — smoke-test.yml runs all four instances from the repo
@@ -1088,8 +1088,8 @@ try {
     }
 
     for (const bc of [
-      { ward: "3", point: "42.33185,-85.15855", name: "Patrick O'Donnell", other: "Jenasia Morris" },
-      { ward: "2", point: "42.32441,-85.20775", name: "Jenasia Morris", other: "Patrick O'Donnell" }
+      { ward: "3", point: "42.33185,-85.15855", name: "Patrick O'Donnell", other: "Rochelle Hatcher" },
+      { ward: "2", point: "42.32441,-85.20775", name: "Rochelle Hatcher", other: "Patrick O'Donnell" }
     ]) {
       const page = await booted(context, `${BASE}#point=${bc.point}&layers=city-ward`);
       const card = await cardText(page, "city-ward");
@@ -1109,7 +1109,7 @@ try {
       // a card naming one of nine would understate it.
       check(`Battle Creek ward ${bc.ward} carries the four citywide seats`,
         /ELECTED BY THE WHOLE CITY/i.test(text) &&
-        ["Mark Behnke", "Sherry Sofia", "Carla Reynolds", "Paige Katsarsky-Smith"]
+        ["Mark Behnke", "Sherry Sofia", "Carole Davenport", "Joe Harris"]
           .every((n) => text.includes(n)), text.slice(0, 220));
       // No per-member e-mail exists; the card must SAY that rather than leave
       // a reader to notice the row is missing.

@@ -986,7 +986,7 @@ footer.site-footer a { color: var(--accent-deep); }
       <tr itemscope itemtype="https://schema.org/Person"><td>District 3</td><td class="who"><meta itemprop="jobTitle" content="Senator, District 3"><span itemprop="name">Rochelle T. Nguyen</span></td><td itemprop="affiliation">Democratic</td><td><a href="tel:7259992669">work (725) 999-2669</a></td></tr>
       <tr itemscope itemtype="https://schema.org/Person"><td>District 4</td><td class="who"><meta itemprop="jobTitle" content="Senator, District 4"><span itemprop="name">Dina Neal</span></td><td itemprop="affiliation">Democratic</td><td><a href="tel:7027385870">work (702) 738-5870</a></td></tr>
       <tr itemscope itemtype="https://schema.org/Person"><td>District 5</td><td class="who"><meta itemprop="jobTitle" content="Senator, District 5"><span itemprop="name">Carrie Ann Buck</span></td><td itemprop="affiliation">Republican</td><td></td></tr>
-      <tr><td>District 6</td><td class="who">Vacant</td><td></td><td></td></tr>
+      <tr itemscope itemtype="https://schema.org/Person"><td>District 6</td><td class="who"><meta itemprop="jobTitle" content="Senator, District 6"><span itemprop="name">Shea M. Backus</span></td><td itemprop="affiliation">Democratic</td><td></td></tr>
       <tr itemscope itemtype="https://schema.org/Person"><td>District 7</td><td class="who"><meta itemprop="jobTitle" content="Senator, District 7"><span itemprop="name">Roberta Lange</span></td><td itemprop="affiliation">Democratic</td><td></td></tr>
       <tr itemscope itemtype="https://schema.org/Person"><td>District 8</td><td class="who"><meta itemprop="jobTitle" content="Senator, District 8"><span itemprop="name">Marilyn Dondero Loop</span></td><td itemprop="affiliation">Democratic</td><td></td></tr>
       <tr itemscope itemtype="https://schema.org/Person"><td>District 9</td><td class="who"><meta itemprop="jobTitle" content="Senator, District 9"><span itemprop="name">Melanie Scheible</span></td><td itemprop="affiliation">Democratic</td><td></td></tr>
@@ -1052,7 +1052,7 @@ footer.site-footer a { color: var(--accent-deep); }
       <tr itemscope itemtype="https://schema.org/Person"><td>District 34</td><td class="who"><meta itemprop="jobTitle" content="Assembly member, District 34"><span itemprop="name">Hanadi Nadeem</span></td><td itemprop="affiliation">Democratic</td><td><a href="tel:7025081965">work (702) 508-1965</a></td></tr>
       <tr itemscope itemtype="https://schema.org/Person"><td>District 35</td><td class="who"><meta itemprop="jobTitle" content="Assembly member, District 35"><span itemprop="name">Joe Spica</span></td><td itemprop="affiliation">Democratic</td><td></td></tr>
       <tr itemscope itemtype="https://schema.org/Person"><td>District 36</td><td class="who"><meta itemprop="jobTitle" content="Assembly member, District 36"><span itemprop="name">Gregory T. Hafen, II</span></td><td itemprop="affiliation">Republican</td><td><a href="tel:7757271629">work (775) 727-1629</a></td></tr>
-      <tr itemscope itemtype="https://schema.org/Person"><td>District 37</td><td class="who"><meta itemprop="jobTitle" content="Assembly member, District 37"><span itemprop="name">Shea M. Backus</span></td><td itemprop="affiliation">Democratic</td><td></td></tr>
+      <tr itemscope itemtype="https://schema.org/Person"><td>District 37</td><td class="who"><meta itemprop="jobTitle" content="Assembly member, District 37"><span itemprop="name">Richmond Warnke</span></td><td itemprop="affiliation">Democratic</td><td></td></tr>
       <tr itemscope itemtype="https://schema.org/Person"><td>District 38</td><td class="who"><meta itemprop="jobTitle" content="Assembly member, District 38"><span itemprop="name">Gregory S. Koenig</span></td><td itemprop="affiliation">Republican</td><td></td></tr>
       <tr itemscope itemtype="https://schema.org/Person"><td>District 39</td><td class="who"><meta itemprop="jobTitle" content="Assembly member, District 39"><span itemprop="name">Blayne Osborn</span></td><td itemprop="affiliation">Republican</td><td></td></tr>
       <tr itemscope itemtype="https://schema.org/Person"><td>District 40</td><td class="who"><meta itemprop="jobTitle" content="Assembly member, District 40"><span itemprop="name">Julie Butler</span></td><td itemprop="affiliation">Republican</td><td><a href="tel:7752306587">work (775) 230-6587</a></td></tr>
@@ -1127,6 +1127,17 @@ footer.site-footer a { color: var(--accent-deep); }
             "@type": "Person",
             "name": "Carrie Ann Buck",
             "affiliation": "Republican"
+          }
+        },
+        {
+          "@type": "OrganizationRole",
+          "@id": "https://districtry.com/nv/state-legislature.html#role-1-6-district-6",
+          "roleName": "Senator",
+          "namedPosition": "District 6",
+          "member": {
+            "@type": "Person",
+            "name": "Shea M. Backus",
+            "affiliation": "Democratic"
           }
         },
         {
@@ -1351,7 +1362,10 @@ footer.site-footer a { color: var(--accent-deep); }
         {
           "@type": "ListItem",
           "position": 6,
-          "name": "District 6"
+          "name": "District 6",
+          "item": {
+            "@id": "https://districtry.com/nv/state-legislature.html#role-1-6-district-6"
+          }
         },
         {
           "@type": "ListItem",
@@ -1895,7 +1909,7 @@ footer.site-footer a { color: var(--accent-deep); }
           "namedPosition": "District 37",
           "member": {
             "@type": "Person",
-            "name": "Shea M. Backus",
+            "name": "Richmond Warnke",
             "affiliation": "Democratic"
           }
         },
