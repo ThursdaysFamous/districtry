@@ -1,0 +1,62 @@
+{
+  "note": "The elections districtry Kentucky tells readers about before they happen. scripts/build_election_notices.py reads this file and writes the line in the map's Elections section and the calendar reminders under calendar/; its docstring and il/data/source/election-calendar.json's note say what each key means. Every entry is kind \"official\" because this app has no election results page yet. Dates for 2027 are from the State Board of Elections' 2027 calendar; 2028 dates are worked out from KRS 118.025 and 118.561 (checked 2027-01-02). Kentucky spans two time zones and this file takes one, Eastern.",
+  "timeZone": "America/New_York",
+  "elections": [
+    {
+      "id": "kentucky-2027-05-18",
+      "date": "2027-05-18",
+      "place": "Kentucky",
+      "election": "primary election",
+      "ballot": "party nominations for governor and the other statewide offices elected in November 2027",
+      "area": "kentucky",
+      "office": "Kentucky State Board of Elections",
+      "officialResults": "https://elect.ky.gov/results/Pages/default.aspx",
+      "kind": "official",
+      "why": "districtry does not have a results page for Kentucky yet.",
+      "dateSource": "https://elect.ky.gov/Resources/Documents/2027%20Election%20Calendar.pdf",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "kentucky-2027-11-02",
+      "date": "2027-11-02",
+      "place": "Kentucky",
+      "election": "general election",
+      "ballot": "governor and the other statewide offices",
+      "area": "kentucky",
+      "office": "Kentucky State Board of Elections",
+      "officialResults": "https://elect.ky.gov/results/Pages/default.aspx",
+      "kind": "official",
+      "why": "districtry does not have a results page for Kentucky yet.",
+      "dateSource": "https://elect.ky.gov/Resources/Documents/2027%20Election%20Calendar.pdf",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "kentucky-2028-05-16",
+      "date": "2028-05-16",
+      "place": "Kentucky",
+      "election": "primary election",
+      "ballot": "party choices for president, and nominations for the offices elected in November 2028",
+      "area": "kentucky",
+      "office": "Kentucky State Board of Elections",
+      "officialResults": "https://elect.ky.gov/results/Pages/default.aspx",
+      "kind": "official",
+      "why": "districtry does not have a results page for Kentucky yet.",
+      "dateSource": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=27658",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "kentucky-2028-11-07",
+      "date": "2028-11-07",
+      "place": "Kentucky",
+      "election": "general election",
+      "ballot": "president, U.S. Senate, U.S. House, and state and local offices",
+      "area": "kentucky",
+      "office": "Kentucky State Board of Elections",
+      "officialResults": "https://elect.ky.gov/results/Pages/default.aspx",
+      "kind": "official",
+      "why": "districtry does not have a results page for Kentucky yet.",
+      "dateSource": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=51687",
+      "checked": "2027-01-02"
+    }
+  ]
+}

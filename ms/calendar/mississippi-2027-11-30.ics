@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ms-mississippi-2027-11-30@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20271201
+DTEND;VALUE=DATE:20271202
+SUMMARY:Mississippi election results
+DESCRIPTION:Official results for Mississippi's general runoff election of N
+ ovember 30\, 2027 are on the Mississippi Secretary of State's own page: ht
+ tps://www.sos.ms.gov/elections-voting/election-results\n\nhttps://www.sos.
+ ms.gov/elections-voting/election-results
+URL:https://www.sos.ms.gov/elections-voting/election-results
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

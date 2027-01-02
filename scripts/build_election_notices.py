@@ -369,6 +369,11 @@ def after_label(e):
     return "Official results" if e["kind"] == "official" else "Results not posted yet"
 
 
+def owns(office):
+    """"the Board of Elections' own page", not "Elections's"."""
+    return office + ("'" if office.endswith("s") else "'s")
+
+
 def has_results_page(tag):
     return os.path.exists(os.path.join(REPO_ROOT, tag, RESULTS_PAGE))
 
@@ -385,7 +390,7 @@ def sentence(e, where, results_href=None):
     office = e["office"]
     place = e["place"]
     kind = e["kind"]
-    official = '<a href="%s">the %s\'s own page</a>' % (esc(e["officialResults"]), esc(office))
+    official = '<a href="%s">the %s own page</a>' % (esc(e["officialResults"]), esc(owns(office)))
     link = (lambda words: '<a href="%s">%s</a>' % (esc(results_href), esc(words))
             if results_href else esc(words))
     day = "<strong>%s's %s is %s.</strong> " % (esc(place), esc(e["election"]), esc(when(e)))
@@ -441,7 +446,7 @@ def sentence(e, where, results_href=None):
             return day + "Official results will be on %s." % official
         if where in ("map", "card"):
             return ("districtry cannot post results for this election. Official results "
-                    "will be on the %s's own page." % office)
+                    "will be on the %s own page." % owns(office))
     raise NoticeError("no wording for kind %r in place %r" % (kind, where))
 
 
@@ -621,10 +626,14 @@ def landing_line():
 
 def landing_tile_note():
     """What the "How did my area vote?" tile adds while an election is ahead:
-    the soonest one a calendar names. Shown by the script landing_tile_script
+    the soonest one a calendar names in an app with a results page. Shown by the script landing_tile_script
     returns. "" when no calendar names one."""
     items = []
     for tag, e, tz, start in _front_entries():
+        # the tile lists the places with a results page, so an election in a
+        # state with none would read as a promise of results there
+        if not has_results_page(tag):
+            continue
         items.append('<span %s hidden>Next: %s, %s</span>'
                      % (_item_attrs(e, tz, e["date"], start), esc(e["place"]), esc(short_when(e))))
     if not items:
@@ -701,8 +710,10 @@ def put_app_region(tag, text):
 
 
 def registered_areas(text, path):
-    m = re.search(r"\bregisterNextElection\(\{\s*calendar:\s*ELECTION_CALENDAR\s*,"
-                  r"\s*areas:\s*\{([^}]*)\}\s*\}\);", text)
+    # anchored at the start of a line, so the example call in engine
+    # next-election's own comment (which names chicago) is never the one read
+    m = re.search(r"^[ \t]*registerNextElection\(\{\s*calendar:\s*ELECTION_CALENDAR\s*,"
+                  r"\s*areas:\s*\{([^}]*)\}\s*\}\);", text, re.M)
     if not m:
         raise NoticeError("%s has an election calendar and makes no call of the shape "
                           "registerNextElection({ calendar: ELECTION_CALENDAR, areas: { ... } });"
@@ -755,8 +766,9 @@ def reminder_ics(tag, e, host):
                 % (e["place"], e["election"], short_when(e), e["office"], e["officialResults"]))
     else:
         summary = "%s election results" % e["place"]
-        text = ("Official results for %s's %s of %s are on the %s's own page: %s"
-                % (e["place"], e["election"], short_when(e), e["office"], e["officialResults"]))
+        text = ("Official results for %s's %s of %s are on the %s own page: %s"
+                % (e["place"], e["election"], short_when(e), owns(e["office"]),
+                   e["officialResults"]))
     lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",

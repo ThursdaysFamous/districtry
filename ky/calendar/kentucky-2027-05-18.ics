@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ky-kentucky-2027-05-18@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+SUMMARY:Kentucky election results
+DESCRIPTION:Official results for Kentucky's primary election of May 18\, 20
+ 27 are on the Kentucky State Board of Elections' own page: https://elect.k
+ y.gov/results/Pages/default.aspx\n\nhttps://elect.ky.gov/results/Pages/def
+ ault.aspx
+URL:https://elect.ky.gov/results/Pages/default.aspx
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

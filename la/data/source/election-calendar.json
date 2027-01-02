@@ -1,0 +1,64 @@
+{
+  "note": "The elections districtry Louisiana tells readers about before they happen. scripts/build_election_notices.py reads this file and writes the line in the map's Elections section and the calendar reminders under calendar/; its docstring and il/data/source/election-calendar.json's note say what each key means. Every entry is kind \"official\" because this app has no election results page yet. Dates are from the Jefferson Parish Clerk of Court's 2027 calendar, which R.S. 18:402 agrees with (checked 2027-01-02). 2028 is left out until the dates are compared with the Secretary of State's own 2028 calendar, which this project's client may not read (its robots.txt disallows the site's PDF files).",
+  "timeZone": "America/Chicago",
+  "elections": [
+    {
+      "id": "louisiana-2027-04-17",
+      "date": "2027-04-17",
+      "place": "Louisiana",
+      "election": "spring primary election",
+      "ballot": "party primaries for the state education board and any other office that uses them in 2027, and city and town offices in places that vote in spring",
+      "area": "louisiana",
+      "office": "Louisiana Secretary of State",
+      "officialResults": "https://voterportal.sos.la.gov/Graphical",
+      "kind": "official",
+      "why": "districtry does not have a results page for Louisiana yet.",
+      "dateSource": "https://jeffparishclerk.gov/elections/elections-calendar/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "louisiana-2027-05-29",
+      "date": "2027-05-29",
+      "place": "Louisiana",
+      "election": "spring general election",
+      "ballot": "second party primaries where needed, and city and town offices not settled on April 17",
+      "area": "louisiana",
+      "office": "Louisiana Secretary of State",
+      "officialResults": "https://voterportal.sos.la.gov/Graphical",
+      "kind": "official",
+      "why": "districtry does not have a results page for Louisiana yet.",
+      "after": "louisiana-2027-04-17",
+      "dateSource": "https://jeffparishclerk.gov/elections/elections-calendar/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "louisiana-2027-10-09",
+      "date": "2027-10-09",
+      "place": "Louisiana",
+      "election": "fall primary election",
+      "ballot": "governor and the other statewide offices, the Legislature, the state education board, and parish offices in most parishes",
+      "area": "louisiana",
+      "office": "Louisiana Secretary of State",
+      "officialResults": "https://voterportal.sos.la.gov/Graphical",
+      "kind": "official",
+      "why": "districtry does not have a results page for Louisiana yet.",
+      "dateSource": "https://jeffparishclerk.gov/elections/elections-calendar/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "louisiana-2027-11-20",
+      "date": "2027-11-20",
+      "place": "Louisiana",
+      "election": "fall general election",
+      "ballot": "the races not settled on October 9",
+      "area": "louisiana",
+      "office": "Louisiana Secretary of State",
+      "officialResults": "https://voterportal.sos.la.gov/Graphical",
+      "kind": "official",
+      "why": "districtry does not have a results page for Louisiana yet.",
+      "after": "louisiana-2027-10-09",
+      "dateSource": "https://jeffparishclerk.gov/elections/elections-calendar/",
+      "checked": "2027-01-02"
+    }
+  ]
+}

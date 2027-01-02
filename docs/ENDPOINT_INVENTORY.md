@@ -12,8 +12,8 @@ which file each figure is read from, and why none of them is restated here.
 
 Hosts are extracted from each instance's own `index.html` and `sw.js` and
 classified by **path shape**, which is what separates a request this site
-makes from a link a reader clicks. Of **381 distinct hosts** those files
-name, **45 are fetched by the browser**; the other 336 are links.
+makes from a link a reader clicks. Of **383 distinct hosts** those files
+name, **45 are fetched by the browser**; the other 338 are links.
 
 ### Geocoder — 3 host(s)
 
